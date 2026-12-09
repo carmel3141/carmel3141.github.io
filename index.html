@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matthew Lukacs — Mathematics, Technical Tooling &amp; Tutoring</title>
-<meta name="description" content="Matthew Lukacs — pure mathematics and physics at ANU, Python workflow tooling, and asynchronous or online maths and physics tutoring from Canberra, Australia.">
+<title>Matthew Lukacs | Mathematics, Technical Tooling &amp; Tutoring</title>
+<meta name="description" content="Matthew Lukacs: pure mathematics and physics at ANU, Python workflow tooling, and asynchronous or online maths and physics tutoring from Canberra, Australia.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='88' fill='%23d4a853'>λ</text></svg>">
 <style>
 :root{
@@ -23,7 +23,6 @@ body{
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 
-/* NAV */
 nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.92);border-bottom:1px solid var(--border)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;max-width:820px;margin:0 auto;gap:16px}
 .nav-name{font-weight:700;font-size:.95rem;white-space:nowrap}
@@ -31,7 +30,6 @@ nav{position:sticky;top:0;z-index:10;background:rgba(13,17,23,.92);border-bottom
 .nav-links a{color:var(--muted)}
 .nav-links a:hover{color:var(--text);text-decoration:none}
 
-/* HERO */
 header{padding:72px 0 56px;text-align:center}
 .headshot{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid var(--border);box-shadow:0 0 0 7px rgba(212,168,83,.09)}
 h1{font-size:2.1rem;letter-spacing:-.02em;margin-top:26px;line-height:1.2}
@@ -43,7 +41,6 @@ h1{font-size:2.1rem;letter-spacing:-.02em;margin-top:26px;line-height:1.2}
 .btn-primary{background:var(--gold);color:#0d1117;border-color:var(--gold)}
 .btn-ghost{color:var(--text)}
 
-/* SECTIONS */
 section{padding:54px 0;border-top:1px solid var(--border)}
 h2{font-size:1.4rem;letter-spacing:-.015em}
 .section-sub{color:var(--muted);font-size:.95rem;margin-top:6px;margin-bottom:26px}
@@ -52,14 +49,12 @@ h2{font-size:1.4rem;letter-spacing:-.015em}
 p{color:var(--body);margin-bottom:15px}
 p:last-child{margin-bottom:0}
 
-/* LISTS */
 ul.plain{list-style:none;margin:0 0 14px}
 ul.plain li{color:var(--body);padding:10px 0 10px 26px;position:relative;border-bottom:1px solid rgba(33,38,45,.6)}
 ul.plain li:last-child{border-bottom:none}
 ul.plain li::before{content:"◆";position:absolute;left:2px;top:10px;color:var(--gold);font-size:.7rem}
 ul.plain strong{color:var(--text);font-weight:600}
 
-/* CARDS */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:20px 20px 18px}
 .card h3{font-size:1rem;letter-spacing:-.01em;margin-bottom:7px}
@@ -75,7 +70,6 @@ ul.plain strong{color:var(--text);font-weight:600}
 .offer-card ol li{margin-bottom:6px}
 .offer-badge{display:inline-block;font-size:.72rem;color:var(--gold);border:1px solid rgba(212,168,83,.45);border-radius:999px;padding:2px 10px;margin-bottom:10px}
 
-/* CONTACT */
 .contact-grid{display:grid;gap:9px;margin-top:4px}
 .contact-line{display:flex;gap:12px;align-items:baseline;font-size:.98rem;flex-wrap:wrap}
 .contact-line .k{color:var(--muted);min-width:82px;font-size:.88rem}
@@ -111,7 +105,7 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--muted)
     <img class="headshot" src="pfp.jpg" alt="Portrait of Matthew Lukacs">
     <h1>Matthew Lukacs</h1>
     <div class="tagline">Pure Mathematics &amp; Physics (ANU) · Technical Tooling · Maths &amp; Physics Tutoring</div>
-    <div class="location">Canberra, Australia — asynchronous written work &amp; remote sessions</div>
+    <div class="location">Canberra, Australia (remote and asynchronous work available)</div>
     <div class="hero-cta">
       <a class="btn btn-primary" href="tutoring.html">Maths &amp; Physics Tutoring</a>
       <a class="btn btn-ghost" href="#work">Projects &amp; tooling</a>
@@ -123,30 +117,30 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--muted)
 <section id="work">
   <div class="container">
     <h2>Projects &amp; technical tooling</h2>
-    <div class="section-sub">Python automation, verification workflows, and mathematical software built from clear specifications.</div>
+    <div class="section-sub">Python automation, data verification workflows, and mathematical software written to clear specs.</div>
     <div class="grid">
       <div class="card">
         <h3>Proof by Minecraft</h3>
-        <p>Team hackathon project that compiles Boolean expressions into Minecraft redstone circuits. Won Best Newcomers at the UQ Computing Society Hackathon 2025 — I built the original Tkinter interface and wrote the LaTeX report. <a href="https://github.com/pajorn/proofbyminecraft">Repository</a></p>
+        <p>Team hackathon project that compiles Boolean expressions into Minecraft redstone circuits. Won Best Newcomers at the UQ Computing Society Hackathon 2025. I built the original Tkinter interface and wrote the LaTeX report. <a href="https://github.com/pajorn/proofbyminecraft">Repository</a></p>
         <span class="tag">Hackathon · Best Newcomers 2025</span>
       </div>
       <div class="card">
         <h3>Data &amp; Ledger Verification</h3>
-        <p>Python tooling for matching bank exports against ledgers, validating messy spreadsheets, flagging duplicates, and generating auditable exception reports before human sign-off.</p>
+        <p>Python tools for matching bank exports against ledgers, validating messy spreadsheets, flagging duplicates, and producing exception reports before sign-off.</p>
         <span class="tag">Python · Verification</span>
       </div>
       <div class="card">
         <h3>Quantitative &amp; Evaluation Scripts</h3>
-        <p>Held-out scoring harnesses, numerical checks, and time-series decomposition prototypes for testing models and reproducing figures cleanly from structured inputs.</p>
+        <p>Held-out scoring harnesses, numerical checks, and time-series decomposition prototypes for testing models and reproducing figures from structured data.</p>
         <span class="tag">Python · Evaluation</span>
       </div>
       <div class="card">
         <h3>Document &amp; Workflow Pipelines</h3>
-        <p>Repeatable local pipelines converting calendar exports, CSV tables, or structured records into formatted LaTeX reports, fillable PDFs, or invoice batches.</p>
+        <p>Local scripts converting calendar exports, CSV tables, or structured records into formatted LaTeX reports, fillable PDFs, or invoice batches.</p>
         <span class="tag">Automation · LaTeX</span>
       </div>
     </div>
-    <p class="note">Public code and repositories: <a href="https://github.com/carmel3141">github.com/carmel3141</a>. Private workflow samples available on request.</p>
+    <p class="note">Public repositories: <a href="https://github.com/carmel3141">github.com/carmel3141</a>. Private workflow samples available on request.</p>
   </div>
 </section>
 
@@ -154,25 +148,25 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--muted)
   <div class="container">
     <img class="section-logo" src="logo.png" alt="Matt's Tutoring logo">
     <h2>Maths &amp; physics tutoring</h2>
-    <div class="section-sub">High school (Years 7–12) and first-year university — asynchronous written marking or online sessions</div>
-    <p>I study pure mathematics and physics at the Australian National University and was <strong>Senior Dux</strong> of my graduating cohort in 2022. Most marks in senior maths and physics are lost in written reasoning, domain checks, proof structure, and exam technique — the exact gaps AI homework tools routinely miss.</p>
+    <div class="section-sub">High school (Years 7 to 12) and first-year university, via written feedback or live sessions</div>
+    <p>I study pure mathematics and physics at the Australian National University and was <strong>Senior Dux</strong> of my graduating cohort in 2022. In senior maths and physics, most lost marks come from written reasoning, missed domain checks, proof layout, and exam technique. Those are the same details automated study tools tend to skip.</p>
 
     <div class="offer-grid">
       <div class="offer-card primary">
-        <span class="offer-badge">Asynchronous · Complements AI tools</span>
+        <span class="offer-badge">Asynchronous · Works alongside AI tools</span>
         <h3>Written Marking &amp; Feedback</h3>
-        <p>Built for exam prep, problem sets, and past papers without fitting a fixed weekly time slot.</p>
+        <p>Useful for practice papers, problem sets, and exam prep without locking in a weekly call.</p>
         <ol>
           <li>Send photos or a PDF of your closed-book working, past paper, or stuck questions.</li>
-          <li>Get line-by-line written feedback showing exact mark losses, clean worked corrections, and matched drill sheets from my resource library within 48–72 hours.</li>
-          <li>Ask written follow-up questions by email until the method clicks.</li>
+          <li>Get detailed written marking showing where marks were lost, clean worked corrections, and matched practice sheets from my resource library within 48 to 72 hours.</li>
+          <li>Follow up by email on any step that still feels unclear.</li>
         </ol>
       </div>
       <div class="offer-card">
-        <span class="offer-badge">Live · Google Meet</span>
-        <h3>1-on-1 Online Sessions</h3>
-        <p>Structured around your current topic or upcoming assessment. We diagnose gaps directly on worked problems and you keep all notes and worked examples afterwards.</p>
-        <p>Best paired with written feedback on practice papers ahead of assessments.</p>
+        <span class="offer-badge">Live · Google Meet or Canberra</span>
+        <h3>1-on-1 Sessions</h3>
+        <p>Built around your current syllabus and upcoming assessments. We work through problems directly and you keep all notes and practice sheets.</p>
+        <p>Available online via Google Meet, or in person in Canberra (library or home visits by arrangement).</p>
       </div>
     </div>
 
@@ -182,43 +176,43 @@ footer{padding:34px 0 44px;border-top:1px solid var(--border);color:var(--muted)
     </div>
 
     <ul class="plain">
-      <li><strong>Mathematics</strong> — Years 7–12 (General, Methods, Specialist, Advanced &amp; Extension) and first-year university</li>
-      <li><strong>Physics</strong> — high-school and first-year university level</li>
-      <li><strong>Exam preparation</strong> — past-paper marking, proof structure, and targeted revision plans</li>
+      <li><strong>Mathematics:</strong> Years 7 to 12 (General, Methods, Specialist, Advanced, Extension) and first-year university</li>
+      <li><strong>Physics:</strong> high-school and first-year university level</li>
+      <li><strong>Exam preparation:</strong> past-paper marking, proof structure, and targeted revision plans</li>
     </ul>
-    <p class="note">Rates depend on year level and format (per paper/pack for written feedback, or per hour for live sessions). Email with your year level and subject for details.</p>
+    <p class="note">See <a href="tutoring.html">tutoring.html</a> for current rates and curriculum coverage.</p>
   </div>
 </section>
 
 <section id="background">
   <div class="container">
     <h2>Background &amp; credentials</h2>
-    <div class="section-sub">Verified qualifications and scope boundaries</div>
+    <div class="section-sub">Verified qualifications and scope</div>
     <ul class="plain">
-      <li><strong>Australian National University</strong> — Mathematics and Physics (pure mathematics focus)</li>
-      <li><strong>Senior Dux (2022)</strong> — top of graduating cohort</li>
-      <li><strong>Certificate IV in Accounting &amp; Bookkeeping (FNS40222)</strong> — conferred March 2025 (TAFE)</li>
-      <li><strong>UQ Computing Society Hackathon (2025)</strong> — Best Newcomers award</li>
+      <li><strong>Australian National University:</strong> Mathematics and Physics (pure mathematics focus)</li>
+      <li><strong>Senior Dux (2022):</strong> top of graduating cohort</li>
+      <li><strong>Certificate IV in Accounting &amp; Bookkeeping (FNS40222):</strong> conferred March 2025 (TAFE)</li>
+      <li><strong>UQ Computing Society Hackathon (2025):</strong> Best Newcomers award</li>
     </ul>
-    <p class="scope">Financial data work is strictly limited to one-off mechanical reconciliation, spreadsheet cleanup, and custom tooling — no ongoing monthly bookkeeping, tax advice, or BAS lodgment.</p>
+    <p class="scope">Financial data and bookkeeping work covers reconciliations, data cleanup, financial reporting, and workflow tooling on an asynchronous or flexible cycle. No tax advice or BAS lodgment.</p>
   </div>
 </section>
 
 <section id="contact">
   <div class="container">
     <h2>Get in touch</h2>
-    <div class="section-sub">Written enquiries preferred — email with what you're working on and I'll reply when I have capacity.</div>
+    <div class="section-sub">Email with what you are working on and I will get back to you when I have capacity.</div>
     <div class="contact-grid">
       <div class="contact-line"><span class="k">Email</span><a href="mailto:mattstutoringhb@gmail.com">mattstutoringhb@gmail.com</a></div>
       <div class="contact-line"><span class="k">GitHub</span><a href="https://github.com/carmel3141">github.com/carmel3141</a></div>
-      <div class="contact-line"><span class="k">Based in</span><span>Canberra, Australia — remote &amp; asynchronous work Australia-wide and internationally</span></div>
+      <div class="contact-line"><span class="k">Based in</span><span>Canberra, Australia (remote and asynchronous work worldwide)</span></div>
     </div>
-    <p class="note">Tutoring: include your year level, subject, and whether you want written feedback or live sessions. Technical tooling: include a brief description of the input format, desired output, and timeline.</p>
+    <p class="note">For tutoring, include your year level, subject, and whether you want written feedback or live sessions. For technical or financial data work, include the input format, desired output, and timeframe.</p>
   </div>
 </section>
 
 <footer>
-  <div class="container">© 2026 Matthew Lukacs · Static single-file HTML — no trackers, no cookies · <a href="privacy.html">Privacy</a></div>
+  <div class="container">© 2026 Matthew Lukacs · Static HTML (no trackers or cookies) · <a href="privacy.html">Privacy</a></div>
 </footer>
 </body>
 </html>
