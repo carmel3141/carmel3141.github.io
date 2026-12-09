@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matt's Tutoring — Asynchronous Exam Marking &amp; Maths/Physics Tutoring (Canberra &amp; Online)</title>
+<meta name="description" content="Line-by-line written exam marking and maths &amp; physics tutoring by Matthew Lukacs (Senior Dux 2022, Pure Mathematics &amp; Physics at ANU, Canberra). Complements AI study tools.">
+<link rel="canonical" href="https://carmel3141.github.io/tutoring.html">
+<meta property="og:title" content="Matt's Tutoring — Asynchronous Maths &amp; Physics Exam Marking">
+<meta property="og:description" content="Line-by-line written marking for senior maths &amp; physics practice papers (48–72h turnaround) + matched drill sheets. Senior Dux 2022, ANU Pure Maths &amp; Physics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://carmel3141.github.io/tutoring.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Matt's Tutoring",
+  "url": "https://carmel3141.github.io/tutoring.html",
+  "email": "mattstutoringhb@gmail.com",
+  "description": "Asynchronous written exam marking and online maths and physics tutoring for Years 7-12 (ACT, HSC, VCE, QCE, IB, A-Level) and first-year university students.",
+  "founder": {
+    "@type": "Person",
+    "name": "Matthew Lukacs",
+    "affiliation": "Australian National University"
+  },
+  "areaServed": ["Canberra", "Australia", "Worldwide (Online)"]
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='88' fill='%239E7324'>λ</text></svg>">
+<style>
+:root{
+  --bg:#FAF9F6;
+  --surface:#FFFFFF;
+  --tint:#F2EFE9;
+  --border:#E3DFD6;
+  --ink:#161C26;
+  --body:#353E4D;
+  --muted:#646F80;
+  --navy:#1B365D;
+  --navy-soft:#EEF3F9;
+  --gold:#9E7324;
+  --red:#B42318;
+  --red-soft:#FEF3F2;
+  --green:#166534;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65;
+  font-size:16px;
+}
+.container{max-width:860px;margin:0 auto;padding:0 22px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(250,249,246,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:860px;margin:0 auto;padding:12px 22px;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.96rem}
+.brand img{width:30px;height:30px;object-fit:contain}
+.nav-links{display:flex;gap:18px;font-size:.9rem;align-items:center}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.nav-links .nav-pill{
+  background:var(--navy);color:#fff;padding:6px 13px;border-radius:7px;font-weight:600;font-size:.85rem;
+}
+.nav-links .nav-pill:hover{opacity:.92;color:#fff}
+
+/* HERO */
+header{padding:56px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--gold);background:var(--tint);border:1px solid var(--border);
+  padding:4px 11px;border-radius:999px;margin-bottom:14px;
+}
+h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:2.25rem;line-height:1.18;letter-spacing:-.02em;color:var(--ink);
+  margin-bottom:14px;
+}
+.lead{font-size:1.06rem;color:var(--body);max-width:560px;margin-bottom:24px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted);margin-bottom:26px}
+.hero-meta span strong{color:var(--ink)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;font-size:.94rem;
+  border:1px solid var(--border);transition:transform .12s ease,opacity .15s ease;
+}
+.btn:hover{text-decoration:none;opacity:.93}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--border)}
+.portrait-wrap{text-align:center}
+.headshot{
+  width:156px;height:156px;border-radius:50%;object-fit:cover;
+  border:4px solid var(--surface);box-shadow:0 8px 24px rgba(22,28,38,.10);
+}
+.portrait-cap{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.4}
+
+/* SECTIONS */
+section{padding:48px 0;border-top:1px solid var(--border)}
+h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.55rem;letter-spacing:-.015em;color:var(--ink);margin-bottom:8px;
+}
+.section-sub{color:var(--muted);font-size:.96rem;margin-bottom:26px;max-width:660px}
+p{color:var(--body);margin-bottom:14px}
+p:last-child{margin-bottom:0}
+
+/* CALLOUT: WHY AI + HUMAN MARKING */
+.problem-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px}
+.problem-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;
+}
+.problem-card .kicker{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--red);margin-bottom:6px}
+.problem-card h3{font-size:.98rem;margin-bottom:6px;color:var(--ink)}
+.problem-card p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+
+/* SAMPLE BANNER */
+.sample-box{
+  margin-top:24px;background:var(--navy-soft);border:1px solid #C8D7EC;border-radius:12px;
+  padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.sample-box h3{font-size:1.05rem;color:var(--navy);margin-bottom:5px}
+.sample-box p{font-size:.92rem;color:var(--body);margin:0;max-width:520px}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.82rem;font-weight:700;margin-bottom:10px;
+}
+.step h3{font-size:.98rem;margin-bottom:6px}
+.step p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.price-card.featured{border-color:var(--navy);box-shadow:0 6px 20px rgba(27,54,93,.08)}
+.price-tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin-bottom:6px}
+.price-card h3{font-size:1.05rem;margin-bottom:8px}
+.price-amt{font-family:Georgia,"Times New Roman",serif;font-size:1.75rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.price-sub{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.price-card ul{list-style:none;margin-bottom:16px}
+.price-card li{font-size:.89rem;color:var(--body);padding:5px 0 5px 18px;position:relative}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+/* SUBJECTS */
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{
+  font-size:.84rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:5px 13px;color:var(--body);
+}
+
+/* CONTACT */
+.contact-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px;
+}
+.contact-row{display:flex;gap:14px;padding:7px 0;font-size:.96rem;flex-wrap:wrap}
+.contact-row .k{min-width:96px;color:var(--muted);font-size:.88rem}
+.note{font-size:.85rem;color:var(--muted);margin-top:16px}
+
+footer{
+  padding:30px 0 40px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.84rem;text-align:center;
+}
+
+@media(max-width:740px){
+  .hero-grid{grid-template-columns:1fr;text-align:left}
+  .portrait-wrap{display:flex;align-items:center;gap:16px;text-align:left}
+  .headshot{width:88px;height:88px}
+  .problem-grid,.steps,.pricing-grid{grid-template-columns:1fr}
+  h1{font-size:1.85rem}
+  .nav-links .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="tutoring.html">
+      <img src="logo.png" alt="Matt's Tutoring logo">
+      <span>Matt's Tutoring</span>
+    </a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#why-marking">Why Marking</a>
+      <a class="hide-sm" href="#how-it-works">How It Works</a>
+      <a href="#pricing">Rates</a>
+      <a href="index.html">Portfolio</a>
+      <a class="nav-pill" href="#enquire">Enquire</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Asynchronous Written Marking &amp; Online Tutoring</span>
+        <h1>Find the marks you lose on exams — before exam day.</h1>
+        <p class="lead">Line-by-line human marking on your maths and physics practice papers, problem sets, and proofs — returned within 48–72 hours with worked corrections and targeted practice drills. Built to complement AI study tools, not replace them.</p>
+        <div class="hero-meta">
+          <span><strong>Matthew Lukacs</strong> · Pure Mathematics &amp; Physics (ANU)</span>
+          <span><strong>Senior Dux</strong> (2022)</span>
+          <span>Canberra · Australia-wide &amp; International</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">View Sample Marked Paper (PDF)</a>
+          <a class="btn btn-secondary" href="#enquire">Submit a paper or enquire</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="headshot" src="pfp.jpg" alt="Matthew Lukacs">
+        <div class="portrait-cap">Matthew Lukacs<br>Maths &amp; Physics · Canberra</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="why-marking">
+  <div class="container">
+    <h2>Why written marking complements AI study tools</h2>
+    <p class="section-sub">Most senior students already use AI to get unstuck on homework. That is useful for hints — but relying on AI alone leaves three predictable gaps that cost 15–30% on real written exams.</p>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="kicker">Exam Trap 1</div>
+        <h3>The illusion of understanding</h3>
+        <p>Reading a clean AI solution feels effortless until you sit down with a blank page under timed conditions and stall on step one. Attempted closed-book working exposes the real gap.</p>
+      </div>
+      <div class="problem-card">
+        <div class="kicker">Exam Trap 2</div>
+        <h3>Rubric &amp; proof deductions</h3>
+        <p>Automated checkers routinely praise correct algebra while missing unwritten domain restrictions, circular induction steps, or sign/unit slips that cost 2–3 marks per question in Extension and Specialist exams.</p>
+      </div>
+      <div class="problem-card">
+        <div class="kicker">Exam Trap 3</div>
+        <h3>No targeted follow-up</h3>
+        <p>Spotting an error once does not fix it. Every marked submission includes matched drill questions pulled from my tutoring resource library targeting the exact mistakes you made.</p>
+      </div>
+    </div>
+
+    <div class="sample-box">
+      <div>
+        <h3>See exactly what you receive before booking</h3>
+        <p>Open a 3-page sample marked paper (original Calculus, Induction Proof, and Physics problems) showing line-by-line mark deductions, AI blind spots, and full-marks solutions.</p>
+      </div>
+      <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">Open Sample PDF (3 pages)</a>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="container">
+    <h2>How asynchronous written marking works</h2>
+    <p class="section-sub">No fixed weekly calendar slots, no timezone friction, and a permanent written PDF you can revise from before every assessment.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Attempt closed-book &amp; send</h3>
+        <p>Attempt a past paper, topic test, or problem set under exam-like conditions. Snap clear phone photos or export a PDF and email it through.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Line-by-line marking (48–72h)</h3>
+        <p>I mark every line against strict exam standards — identifying exact mark losses, conceptual errors, cleaner methods, and full worked corrections.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Matched drills &amp; email Q&amp;A</h3>
+        <p>You receive targeted practice questions from my subject resource bank for your specific weak points, plus written email follow-up until each step is clear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <h2>Simple, transparent formats</h2>
+    <p class="section-sub">All prices in AUD (international students welcome — invoice converted at payment). Use written marking on its own or pair it with live online sessions.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div>
+          <div class="price-tag">Most flexible · Async</div>
+          <h3>Single Paper / Problem Set</h3>
+          <div class="price-amt">A$50</div>
+          <div class="price-sub">per past paper or ~6–8 pages · 48–72h</div>
+          <ul>
+            <li>Line-by-line exam-standard marking</li>
+            <li>Clean LaTeX / annotated corrections</li>
+            <li>Matched drill sheets from resource library</li>
+            <li>Written email follow-up Q&amp;A included</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="#enquire" style="text-align:center">Submit a paper</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Exam prep · Best value</div>
+          <h3>Exam-Block 4-Pack</h3>
+          <div class="price-amt">A$175</div>
+          <div class="price-sub">4 marked papers (use at your own pace)</div>
+          <ul>
+            <li>Submit papers anytime across a term or exam block</li>
+            <li>Tracks recurring mark leaks across papers</li>
+            <li>Targeted revision drills after each paper</li>
+            <li>Zero weekly scheduling obligation</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="#enquire" style="text-align:center">Enquire about 4-pack</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Live or hybrid</div>
+          <h3>1-on-1 Sessions (Online or Canberra)</h3>
+          <div class="price-amt">From A$70</div>
+          <div class="price-sub">per hour via Google Meet, or Canberra library / home visits</div>
+          <ul>
+            <li>Live walkthroughs on tricky topics &amp; proofs</li>
+            <li>Keep all worked notes and practice sheets</li>
+            <li>Can bundle 1 fortnightly session + weekly marked papers</li>
+            <li>In-person Canberra library or home visits by arrangement</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="#enquire" style="text-align:center">Ask about sessions</a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px">
+      <strong style="font-size:.94rem">Curricula &amp; levels covered:</strong>
+      <div class="pill-row">
+        <span class="pill">Years 7–10 Maths</span>
+        <span class="pill">ACT Specialist &amp; Methods</span>
+        <span class="pill">NSW HSC Advanced, Ext 1 &amp; Ext 2</span>
+        <span class="pill">VCE Methods &amp; Specialist</span>
+        <span class="pill">QCE Methods &amp; Specialist</span>
+        <span class="pill">Senior Physics (Years 11–12)</span>
+        <span class="pill">IB HL / SL Maths &amp; Physics</span>
+        <span class="pill">UK A-Level Maths &amp; Further Maths</span>
+        <span class="pill">1st-Year University Maths &amp; Physics</span>
+      </div>
+    </div>
+    <p class="note">Academic integrity: for university and assessable school tasks, written feedback is strictly on your own attempted practice work and concept gaps — never writing graded submissions on a student's behalf.</p>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="container">
+    <h2>Start with one paper or ask a question</h2>
+    <p class="section-sub">Email with your year level, curriculum/subject, and what you're preparing for. I reply directly when taking on new work.</p>
+    <div class="contact-box">
+      <div class="contact-row"><span class="k">Email</span><a href="mailto:mattstutoringhb@gmail.com"><strong>mattstutoringhb@gmail.com</strong></a></div>
+      <div class="contact-row"><span class="k">Sample PDF</span><a href="sample-marked-paper.pdf" target="_blank" rel="noopener">sample-marked-paper.pdf (3 pages)</a></div>
+      <div class="contact-row"><span class="k">Background</span><span>Matthew Lukacs · Pure Mathematics &amp; Physics (ANU) · Senior Dux 2022</span></div>
+      <div class="contact-row"><span class="k">Location</span><span>Canberra, Australia — async written marking &amp; online sessions worldwide</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Matt's Tutoring (Matthew Lukacs) · Static single-file HTML — no trackers, no cookies · <a href="index.html">Main site</a> · <a href="privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>
