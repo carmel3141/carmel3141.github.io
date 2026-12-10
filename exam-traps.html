@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Exam-Marking Traps in Senior Maths &amp; Physics (IB, A-Level, AP, ATAR) | ClearWorkings</title>
+<meta name="description" content="Five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams that automated homework solvers miss.">
+<link rel="canonical" href="https://clearworkings.com/exam-traps.html">
+<meta property="og:title" content="5 Exam-Marking Traps in Senior Maths &amp; Physics (IB, A-Level, AP, ATAR) | ClearWorkings">
+<meta property="og:description" content="Five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams that automated homework solvers miss.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://clearworkings.com/exam-traps.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "5 Exam-Marking Traps in Senior Maths & Physics (IB, A-Level, AP, ATAR)",
+  "description": "Five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams that automated homework solvers miss.",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://clearworkings.com/exam-traps.html"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Matthew Lukacs",
+    "affiliation": "Australian National University"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ClearWorkings",
+    "url": "https://clearworkings.com/"
+  }
+}
+</script>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#FAF9F6;
+  --surface:#FFFFFF;
+  --tint:#F2EFE9;
+  --border:#E3DFD6;
+  --ink:#161C26;
+  --body:#353E4D;
+  --muted:#646F80;
+  --navy:#1B365D;
+  --navy-soft:#EEF3F9;
+  --gold:#9E7324;
+  --red:#B42318;
+  --red-soft:#FEF3F2;
+  --green:#166534;
+  --green-soft:#F0FDF4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65;
+  font-size:16px;
+}
+.container{max-width:880px;margin:0 auto;padding:0 22px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(250,249,246,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:880px;margin:0 auto;padding:12px 22px;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.96rem}
+.brand img{width:30px;height:30px;border-radius:6px;object-fit:cover}
+.nav-links{display:flex;gap:18px;font-size:.9rem;align-items:center}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+.nav-links .nav-pill{
+  background:var(--navy);color:#fff;padding:6px 14px;border-radius:7px;font-weight:600;font-size:.85rem;
+}
+.nav-links .nav-pill:hover{opacity:.92;color:#fff}
+
+header{padding:48px 0 36px}
+.eyebrow{
+  display:inline-block;font-size:.77rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--gold);background:var(--tint);border:1px solid var(--border);
+  padding:4px 11px;border-radius:999px;margin-bottom:14px;
+}
+h1{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:2.1rem;line-height:1.2;letter-spacing:-.02em;color:var(--ink);
+  margin-bottom:16px;
+}
+.lead{font-size:1.03rem;color:var(--body);max-width:740px;margin-bottom:14px}
+.meta-line{font-size:.85rem;color:var(--muted)}
+
+section{padding:38px 0;border-top:1px solid var(--border)}
+h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:1.45rem;letter-spacing:-.015em;color:var(--ink);margin-bottom:14px;
+}
+p{color:var(--body);margin-bottom:14px}
+p:last-child{margin-bottom:0}
+
+.trap-list{display:flex;flex-direction:column;gap:22px}
+.trap-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+}
+.trap-head{
+  background:var(--tint);border-bottom:1px solid var(--border);
+  padding:14px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.trap-num{
+  font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--navy);background:var(--navy-soft);border:1px solid #C8D7EC;
+  padding:3px 9px;border-radius:999px;
+}
+.trap-head h2{
+  font-size:1.22rem;margin:0;color:var(--ink);
+}
+.trap-body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.trap-block{
+  border-radius:8px;padding:13px 15px;font-size:.93rem;line-height:1.6;
+}
+.trap-block.mistake{background:var(--red-soft);border:1px solid #F3C6C2}
+.trap-block.deduction{background:var(--bg);border:1px solid var(--border)}
+.trap-block.habit{background:var(--green-soft);border:1px solid #BBF7D0}
+.trap-label{
+  display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;
+}
+.trap-block.mistake .trap-label{color:var(--red)}
+.trap-block.deduction .trap-label{color:var(--gold)}
+.trap-block.habit .trap-label{color:var(--green)}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.88em;background:rgba(22,28,38,.06);padding:1px 5px;border-radius:4px;color:var(--ink);
+}
+
+.cta-box{
+  background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--navy);
+  border-radius:12px;padding:24px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.cta-copy{max-width:520px}
+.cta-copy h2{font-size:1.35rem;margin-bottom:8px}
+.cta-copy p{font-size:.94rem;color:var(--body);margin:0}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:11px 18px;border-radius:8px;font-weight:600;font-size:.92rem;
+  border:1px solid var(--border);transition:opacity .15s ease;
+}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--border)}
+
+footer{
+  padding:30px 0 40px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.84rem;text-align:center;
+}
+
+@media(max-width:740px){
+  h1{font-size:1.75rem}
+  .nav-links .hide-sm{display:none}
+  .trap-body{padding:16px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="tutoring.html">
+      <img src="logo.png" alt="ClearWorkings logo">
+      <span>ClearWorkings</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="tutoring.html">Tutoring</a>
+      <a class="hide-sm" href="sample-marked-paper.pdf" target="_blank" rel="noopener">Sample PDF</a>
+      <a class="nav-pill" href="tutoring.html#free-diagnostic">Free Diagnostic</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <span class="eyebrow">Exam-Marking Guide · Maths &amp; Physics</span>
+    <h1>5 Exam-Marking Traps in Senior Maths &amp; Physics (IB, A-Level, AP, ATAR)</h1>
+    <p class="lead">Capable students routinely score 85 to 95% on weekly homework, then drop 15 to 30% on senior closed-book exams across IB Diploma (HL/SL Maths AA and Physics), UK A-Level and Further Maths, AP Calculus and Physics, and Australian ATAR courses (NSW HSC, VCE, QCE, and ACT). Most of those lost marks do not come from not knowing the syllabus. They come from missing proof boundaries, silent algebraic shortcuts, and habits built while checking worked examples or AI hints at home.</p>
+    <p class="meta-line">By Matthew Lukacs (Pure Mathematics &amp; Physics, ANU) · ClearWorkings · Updated December 2026</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="trap-list">
+
+      <article class="trap-card" id="trap-1">
+        <div class="trap-head">
+          <span class="trap-num">Trap 1</span>
+          <h2>Missing domain restrictions in logarithms and rational cancellations</h2>
+        </div>
+        <div class="trap-body">
+          <div class="trap-block mistake">
+            <span class="trap-label">The common mistake</span>
+            When solving <code>ln(x^2 - 4x + 3) = ln(x - 1) + ln(2)</code>, a student combines the right-hand side into <code>ln(2(x - 1))</code>, drops the logarithms to get <code>(x - 1)(x - 3) = 2(x - 1)</code>, solves <code>(x - 1)(x - 5) = 0</code>, and writes both <code>x = 1</code> and <code>x = 5</code> as solutions. In rational algebra, a student simplifies <code>(x^2 - 1) / (x - 1)</code> to <code>x + 1</code> without noting <code>x != 1</code>, or divides both sides of an equation by <code>(x - 1)</code> without checking the <code>x = 1</code> case.
+          </div>
+          <div class="trap-block deduction">
+            <span class="trap-label">Why examiners deduct marks</span>
+            Combining logarithms or dropping <code>ln</code> widens the domain of the equation. At <code>x = 1</code>, both <code>ln(x - 1)</code> and <code>ln(x^2 - 4x + 3)</code> equal <code>ln(0)</code>, which is undefined in the real numbers. Automated homework checkers often accept only the final number box, so students get into the habit of never checking validity. On paper exams, leaving an extraneous root loses the final accuracy mark (often 1 to 2 marks), and cancelling <code>(x - 1)</code> without stating <code>x != 1</code> misses removable discontinuities on curve-sketching questions or drops valid solutions when dividing by a variable expression.
+          </div>
+          <div class="trap-block habit">
+            <span class="trap-label">The clean exam habit</span>
+            Write the domain condition on line 1 before touching the algebra: <code>x - 1 &gt; 0</code> and <code>x^2 - 4x + 3 &gt; 0</code> (so <code>x &gt; 3</code>). After solving, explicitly write "<code>x = 1</code> is rejected since <code>x &gt; 3</code>, hence <code>x = 5</code> only." Whenever cancelling a factor <code>(x - a)</code> in an expression, write <code>(x != a)</code> beside the step; when solving an equation, factorise to <code>(x - a)(...) = 0</code> instead of dividing by <code>(x - a)</code>.
+          </div>
+        </div>
+      </article>
+
+      <article class="trap-card" id="trap-2">
+        <div class="trap-head">
+          <span class="trap-num">Trap 2</span>
+          <h2>Incomplete mathematical induction structure</h2>
+        </div>
+        <div class="trap-body">
+          <div class="trap-block mistake">
+            <span class="trap-label">The common mistake</span>
+            In divisibility or series induction proofs (such as proving <code>7^n - 4^n</code> is divisible by 3 for all integers <code>n &gt;= 1</code>), students verify <code>n = 1</code>, write "Assume true for <code>n = k</code>" without defining an integer variable, manipulate both sides of <code>P(k + 1)</code> at once, or finish right after factoring out <code>3</code> without stating the concluding inductive link.
+          </div>
+          <div class="trap-block deduction">
+            <span class="trap-label">Why examiners deduct marks</span>
+            Senior syllabuses (IB Maths AA HL, A-Level Further Maths, NSW Ext 1/2, VCE/QCE Specialist) mark induction as a formal logic chain, not just algebraic manipulation. Writing "assume true for all <code>k</code>" assumes the theorem itself (0 marks for the step). Omitting "for some integer <code>k &gt;= 1</code>" or leaving <code>7^(k+1) - 4^(k+1)</code> as an unlinked expression without showing how the <code>n = k</code> hypothesis enters costs method and communication marks. Stopping without the closing statement fails to connect the base case and inductive step to all <code>n &gt;= 1</code>.
+          </div>
+          <div class="trap-block habit">
+            <span class="trap-label">The clean exam habit</span>
+            Use a four-part template every time: (1) Base case: show LHS and RHS separately for <code>n = 1</code> and state that <code>P(1)</code> holds. (2) Inductive hypothesis: "Assume <code>P(k)</code> is true for some integer <code>k &gt;= 1</code>, i.e. <code>7^k - 4^k = 3M</code> for some integer <code>M</code>." (3) Inductive step: start strictly from one side of <code>P(k + 1)</code>, substitute the hypothesis clearly (e.g. <code>7^k = 3M + 4^k</code>), and reach the required form. (4) Conclusion: "Since <code>P(1)</code> is true and <code>P(k) =&gt; P(k + 1)</code>, by mathematical induction <code>P(n)</code> is true for all integers <code>n &gt;= 1</code>."
+          </div>
+        </div>
+      </article>
+
+      <article class="trap-card" id="trap-3">
+        <div class="trap-head">
+          <span class="trap-num">Trap 3</span>
+          <h2>Backwards or circular proofs in inequalities and trig identities</h2>
+        </div>
+        <div class="trap-body">
+          <div class="trap-block mistake">
+            <span class="trap-label">The common mistake</span>
+            To prove an inequality like <code>x + 1/x &gt;= 2</code> for <code>x &gt; 0</code>, or a trigonometric identity, students write the target statement on line 1, cross-multiply or square both sides until they reach <code>(x - 1)^2 &gt;= 0</code> (or <code>1 = 1</code>), and write "QED".
+          </div>
+          <div class="trap-block deduction">
+            <span class="trap-label">Why examiners deduct marks</span>
+            Starting from the statement you are asked to prove and deriving a true statement has the logical direction backwards (<code>Target =&gt; True</code> does not prove <code>True =&gt; Target</code>). For example, <code>-1 = 1</code> squared gives <code>1 = 1</code>, which is true even though the starting line is false. Unless every single step is explicitly justified as reversible, or the student reverses the chain on paper, IB, A-Level, AP, and ATAR marking schemes treat circular proofs as invalid and award partial or zero marks for the proof step.
+          </div>
+          <div class="trap-block habit">
+            <span class="trap-label">The clean exam habit</span>
+            Work backwards only on rough scratch paper to discover the algebra, then write the final proof forwards on the exam sheet. For inequalities, start from a known truth such as <code>(x - 1)^2 &gt;= 0</code> for all real <code>x</code>, expand to <code>x^2 - 2x + 1 &gt;= 0</code>, and divide by <code>x</code> (noting <code>x &gt; 0</code> so the inequality sign is preserved). For trig identities, write <code>LHS = ...</code> and transform one side step by step until it matches <code>RHS</code>, or simplify <code>LHS</code> and <code>RHS</code> separately to the same expression and state <code>LHS = RHS</code>.
+          </div>
+        </div>
+      </article>
+
+      <article class="trap-card" id="trap-4">
+        <div class="trap-head">
+          <span class="trap-num">Trap 4</span>
+          <h2>Physics mechanics and conservation shortcuts</h2>
+        </div>
+        <div class="trap-body">
+          <div class="trap-block mistake">
+            <span class="trap-label">The common mistake</span>
+            Three habits recur across mechanics papers: using <code>f = mu * mg</code> instead of resolving the normal force <code>N = mg cos(theta)</code> on an inclined plane; applying <code>1/2 m v^2</code> kinetic energy conservation to collisions where objects stick together or where elasticity is not stated; and writing final velocity or impulse values as bare numbers without direction, sign convention, or units.
+          </div>
+          <div class="trap-block deduction">
+            <span class="trap-label">Why examiners deduct marks</span>
+            Examiners look for physical justification before substitution. On an incline, friction depends on the normal reaction perpendicular to the slope, not total weight; skipping the free-body diagram hides the missing <code>cos(theta)</code> factor and breaks every downstream acceleration or work calculation. In collisions, total momentum is conserved in an isolated system, whereas kinetic energy is only conserved in elastic collisions. Assuming kinetic energy conservation on an inelastic collision is a fundamental physics error, not an arithmetic slip, and dropping vector directions or SI units typically costs 1 mark per sub-part across AP Physics, IB Physics, and Year 12 ATAR papers.
+          </div>
+          <div class="trap-block habit">
+            <span class="trap-label">The clean exam habit</span>
+            Draw a labelled free-body diagram or axis arrow before writing any equation, and explicitly state your positive sign direction (e.g. "Take down the slope as positive" or "Right is positive"). State which principle applies ("Conserving linear momentum, as no external net force acts") before substituting numbers, never assume energy conservation unless the question states the collision is elastic (or asks you to test elasticity), and finish every answer with magnitude, SI unit, and direction.
+          </div>
+        </div>
+      </article>
+
+      <article class="trap-card" id="trap-5">
+        <div class="trap-head">
+          <span class="trap-num">Trap 5</span>
+          <h2>The worked-example and AI-hint illusion</h2>
+        </div>
+        <div class="trap-body">
+          <div class="trap-block mistake">
+            <span class="trap-label">The common mistake</span>
+            Students study by reading worked solutions line by line, or by asking an AI chat tool for "just a small hint on the first step" whenever a problem stalls. Because every line looks clear once shown, they feel ready for the test, then freeze on the blank exam page when a question mixes two topics or hides which formula to pick first.
+          </div>
+          <div class="trap-block deduction">
+            <span class="trap-label">Why examiners deduct marks</span>
+            Reading a solution or accepting a single hint removes the exact skill a closed-book exam tests: choosing the starting method from a cold prompt. On a real paper, nobody confirms whether you should use integration by parts, a substitution, or a geometry sketch, and nobody flags that you forgot to test endpoints or state units. Students then burn time on dead-end algebra, rush the final questions, and leave unforced method errors across the paper.
+          </div>
+          <div class="trap-block habit">
+            <span class="trap-label">The clean exam habit</span>
+            Separate learning from testing. Do a block of past-paper questions strictly closed-book on blank paper with a timer, with no solutions or chatbots open. If you get stuck, write down what you tried and why it stalled rather than peeking immediately. Mark your work against an official rubric (or get line-by-line written feedback) so you track which first-line choices and proof habits actually cost you marks across a term.
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-copy">
+        <h2>See what line-by-line exam marking looks like</h2>
+        <p>Compare your working against real examiner deductions before your next assessment. Inspect a 3-page annotated sample PDF or try one closed-book diagnostic question marked free.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">See a 3-page annotated marking sample</a>
+        <a class="btn btn-secondary" href="tutoring.html#free-diagnostic">Try a free 1-question diagnostic</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 ClearWorkings · Matt's Tutoring (Matthew Lukacs) · Static HTML (no trackers or cookies) · <a href="index.html">Main site</a> · <a href="tutoring.html">Tutoring</a> · <a href="privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>
