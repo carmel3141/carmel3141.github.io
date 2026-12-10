@@ -382,6 +382,8 @@ footer{
           <option value="methods" selected>Year 11–12 Maths Methods / Advanced</option>
           <option value="spec">Year 11–12 Specialist Maths / Ext 1 &amp; 2</option>
           <option value="physics">Year 11–12 Physics</option>
+          <option value="ib">IB Diploma Maths AA HL</option>
+          <option value="alevel">UK A-Level / Further Maths</option>
           <option value="chembio">Year 11–12 Chemistry / Biology</option>
           <option value="english">Year 11–12 English / Literature (Essay Map)</option>
           <option value="uni">1st-Year University Maths / Physics</option>
@@ -390,7 +392,10 @@ footer{
       </div>
       <div class="diag-prompt" id="diag-prompt"></div>
       <p class="diag-note" id="diag-note"></p>
-      <a class="btn btn-primary" id="diag-mailto" href="mailto:tutoring@clearworkings.com?subject=Free%201-Question%20Diagnostic">Email my attempt for free marking</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-primary" id="diag-mailto" href="mailto:tutoring@clearworkings.com?subject=Free%201-Question%20Diagnostic">Email my attempt for free marking</a>
+        <a class="btn btn-secondary" id="diag-pdf" href="diagnostics/diagnostic_senior_methods.pdf" target="_blank" rel="noopener">Download 1-page PDF</a>
+      </div>
     </div>
   </div>
 </section>
@@ -548,22 +553,38 @@ document.getElementById("copy-email")?.addEventListener("click", async (e) => {
     y710: {
       prompt: "Years 7 to 10 Maths (3 marks): A rectangle has perimeter 46 cm. Its length is 5 cm more than twice its width. Set up an equation to find the width and length, then calculate its area (show all steps and units).",
       note: "Write your working on paper closed-book (about 5 minutes), snap a photo, and email it. I will send back annotated marking showing exact exam layout and any hidden slips.",
-      subject: "Free Diagnostic (Years 7-10 Maths)"
+      subject: "Free Diagnostic (Years 7-10 Maths)",
+      pdf: "diagnostics/diagnostic_yr9_10_maths.pdf"
     },
     methods: {
       prompt: "Year 11-12 Maths Methods / Advanced (4 marks): Solve ln(x^2 - 5x + 6) = ln(x - 2) + ln(3) for all real x, showing explicit domain checks. Then find the gradient of y = (x^2 - 5x + 6)/(x - 2) at x = 2 and explain what happens on the graph.",
       note: "Attempt closed-book on paper (about 8 minutes) and email a photo. I will mark it line by line against senior exam rubrics.",
-      subject: "Free Diagnostic (Maths Methods / Advanced)"
+      subject: "Free Diagnostic (Maths Methods / Advanced)",
+      pdf: "diagnostics/diagnostic_senior_methods.pdf"
     },
     spec: {
       prompt: "Year 11-12 Specialist Maths / Ext 1 & 2 (4 marks): Use mathematical induction to prove that 7^n - 4^n is divisible by 3 for every positive integer n >= 1. State every hypothesis and logical link clearly.",
       note: "Write out your full proof closed-book and email a photo. I will mark your proof structure, quantifier precision, and exam presentation.",
-      subject: "Free Diagnostic (Specialist / Extension Maths)"
+      subject: "Free Diagnostic (Specialist / Extension Maths)",
+      pdf: "diagnostics/diagnostic_specialist_maths.pdf"
     },
     physics: {
       prompt: "Year 11-12 Physics (4 marks): A 2.5 kg block is released from rest at the top of a rough 30-degree incline of length 4.0 m. If the constant friction force is 6.0 N, draw a labelled free-body diagram and find the speed of the block at the bottom (take g = 9.8 m/s^2).",
       note: "Show diagram, direction conventions, and significant figures. Email a photo of your working for free exam-style feedback.",
-      subject: "Free Diagnostic (Year 11-12 Physics)"
+      subject: "Free Diagnostic (Year 11-12 Physics)",
+      pdf: "diagnostics/diagnostic_senior_physics.pdf"
+    },
+    ib: {
+      prompt: "IB Diploma Maths AA HL (8 marks, 10 minutes): (a) Solve log_2(x^2 - 3x) = 2 + log_2(x - 3) for real x, stating all domain restrictions explicitly [3 marks]. (b) Using mathematical induction, prove that 5^n - 1 is divisible by 4 for all integers n >= 1 [3 marks]. (c) A curve is defined by y = ln(x)/x for x > 0; find the exact x-coordinate of its stationary point and determine whether it is a maximum or minimum [2 marks].",
+      note: "Attempt on paper closed-book for 10 minutes (or download the 1-page PDF to print), then email a photo of your working. I will mark it free with annotated feedback on domain checks, induction structure, and exam presentation.",
+      subject: "Free Diagnostic (IB Diploma Maths AA HL)",
+      pdf: "diagnostics/diagnostic_ib_maths_aa_hl.pdf"
+    },
+    alevel: {
+      prompt: "UK A-Level / Further Maths (8 marks, 10 minutes): (a) Express z = -1 + i in modulus-argument form with arg(z) in (-pi, pi], and hence use De Moivre's theorem to find z^6 in exact Cartesian form [3 marks]. (b) Solve dy/dx + 2y = 6 given that y = 1 when x = 0, expressing y explicitly in terms of x [3 marks]. (c) Prove that the matrix M = [[k, 2], [3, k - 1]] is singular if and only if k = 3 or k = -2 [2 marks].",
+      note: "Attempt on paper closed-book for 10 minutes (or download the 1-page PDF to print), then email a photo of your working. I will mark it free with annotated feedback on method marks, proof precision, and exact form.",
+      subject: "Free Diagnostic (UK A-Level / Further Maths)",
+      pdf: "diagnostics/diagnostic_alevel_further_maths.pdf"
     },
     chembio: {
       prompt: "Year 11-12 Chemistry or Biology (4 marks): Pick one short-response past-exam question (3 to 4 marks) from your current unit, OR email me your topic name and I will reply with a matched question. Write your answer closed-book and snap a photo.",
@@ -591,6 +612,7 @@ document.getElementById("copy-email")?.addEventListener("click", async (e) => {
   const pEl = document.getElementById("diag-prompt");
   const nEl = document.getElementById("diag-note");
   const aEl = document.getElementById("diag-mailto");
+  const pdfEl = document.getElementById("diag-pdf");
   if (!sel || !pEl || !nEl || !aEl) return;
 
   function render() {
@@ -598,6 +620,14 @@ document.getElementById("copy-email")?.addEventListener("click", async (e) => {
     pEl.textContent = item.prompt;
     nEl.textContent = item.note;
     aEl.href = "mailto:tutoring@clearworkings.com?subject=" + encodeURIComponent(item.subject);
+    if (pdfEl) {
+      if (item.pdf) {
+        pdfEl.href = item.pdf;
+        pdfEl.style.display = "";
+      } else {
+        pdfEl.style.display = "none";
+      }
+    }
   }
   sel.addEventListener("change", render);
   render();
