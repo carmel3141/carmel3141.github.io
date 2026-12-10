@@ -173,11 +173,14 @@ p:last-child{margin-bottom:0}
 }
 .mini-foot p{font-size:.9rem;color:var(--body);margin:0;max-width:540px}
 .pdf-preview-wrap{
-  padding:16px 20px 0;background:var(--bg);border-bottom:1px solid var(--border);
+  padding:18px 20px;background:var(--bg);border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:1.58fr 1fr;gap:16px;align-items:start;
 }
+.preview-col{display:flex;flex-direction:column;gap:7px}
+.preview-cap{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .pdf-preview-img{
   display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);
-  box-shadow:0 4px 16px rgba(22,28,38,.06);
+  box-shadow:0 4px 16px rgba(22,28,38,.06);background:#fff;
 }
 .diag-box{
   margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;
@@ -253,7 +256,7 @@ footer{
 }
 
 @media(max-width:740px){
-  .hero-grid,.mini-body,.quote-grid{grid-template-columns:1fr}
+  .hero-grid,.mini-body,.quote-grid,.pdf-preview-wrap{grid-template-columns:1fr}
   .portrait-wrap{display:flex;align-items:center;gap:16px;text-align:left}
   .headshot{width:88px;height:88px}
   .problem-grid,.steps,.pricing-grid{grid-template-columns:1fr}
@@ -340,16 +343,25 @@ footer{
 
     <div class="mini-sample">
       <div class="mini-head">
-        <span>Actual page preview from the 3-page sample marked paper</span>
-        <span>Logarithms &amp; Domain (Score: 2 / 4)</span>
+        <span>What feedback &amp; working actually look like</span>
+        <span>Typeset Exam Mark-Up &amp; Handwritten Tablet Notes</span>
       </div>
       <div class="pdf-preview-wrap">
-        <a href="sample-marked-paper.pdf" target="_blank" rel="noopener">
-          <img class="pdf-preview-img" src="sample-preview.png" alt="Preview of annotated ClearWorkings sample marked paper showing student working and detailed red-pen style exam deductions">
-        </a>
+        <div class="preview-col">
+          <span class="preview-cap">Typeset exam mark-up (3-page PDF sample)</span>
+          <a href="sample-marked-paper.pdf" target="_blank" rel="noopener">
+            <img class="pdf-preview-img" src="sample-preview.png" alt="Preview of annotated ClearWorkings sample marked paper showing student working and detailed exam deductions">
+          </a>
+        </div>
+        <div class="preview-col">
+          <span class="preview-cap">Handwritten tablet working (live screenshare &amp; stylus notes)</span>
+          <a href="tablet-notes-preview.png" target="_blank" rel="noopener">
+            <img class="pdf-preview-img" src="tablet-notes-preview.png" alt="Handwritten tablet calculus and physics derivation showing step-by-step stylus working on lined paper">
+          </a>
+        </div>
       </div>
       <div class="mini-foot">
-        <p>Submitted student work is marked either directly in handwritten stylus annotation on tablet (returned as a marked PDF) or typeset cleanly like this 3-page sample, with short narrated video/audio walkthroughs added where helpful.</p>
+        <p>Submitted work is marked directly in handwritten stylus annotation on tablet (returned as a PDF) or typeset cleanly like this 3-page sample, with short narrated video/audio walkthroughs added where helpful.</p>
         <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">Open Full 3-Page PDF</a>
       </div>
     </div>
