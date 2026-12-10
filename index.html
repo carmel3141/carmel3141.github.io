@@ -67,6 +67,9 @@ ul.plain li::before{content:"◆";position:absolute;left:2px;top:11px;color:var(
 ul.plain strong{color:var(--ink);font-weight:600}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.work-group-title{font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:24px 0 12px}
+.work-group-title:first-of-type{margin-top:0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px}
 .card h3{font-size:1rem;margin-bottom:7px;color:var(--ink)}
 .card p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
@@ -90,6 +93,9 @@ ul.plain strong{color:var(--ink);font-weight:600}
 
 footer{padding:30px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:.84rem;text-align:center}
 
+@media(max-width:720px){
+  .grid-3{grid-template-columns:1fr}
+}
 @media(max-width:680px){
   .hero-grid,.grid{grid-template-columns:1fr}
   .headshot{width:96px;height:96px}
@@ -135,13 +141,22 @@ footer{padding:30px 0 40px;border-top:1px solid var(--border);color:var(--muted)
 <section id="work">
   <div class="container">
     <h2>Projects &amp; technical tooling</h2>
-    <div class="section-sub">Python automation, data verification workflows, and mathematical software written to clear specs.</div>
+    <div class="section-sub">Pure mathematics, computational physics simulations, and local-first tools written to clear specs.</div>
+    <div class="work-group-title">Mathematics &amp; Computational Physics</div>
     <div class="grid">
       <div class="card">
         <h3>Proof by Minecraft</h3>
         <p>Team hackathon project that compiles Boolean expressions into Minecraft redstone circuits. Won Best Newcomers at the UQ Computing Society Hackathon 2025. I built the original Tkinter interface and wrote the LaTeX report. <a href="https://github.com/pajorn/proofbyminecraft">Repository</a></p>
         <span class="tag">Hackathon · Best Newcomers 2025</span>
       </div>
+      <div class="card">
+        <h3>Brownian Motion Simulation (PHYS2020)</h3>
+        <p>I built both Python simulations (NumPy/SciPy/Matplotlib random walk and an interactive Pygame hard-sphere box) and wrote the compiled REVTeX paper, extracting diffusion coefficients and Boltzmann's constant within 0.8% of NIST/Stokes-Einstein values across four 30-particle runs. <a href="https://github.com/carmel3141/Brownian-Motion-Simulation-PHYS2020">Repository</a> · <a href="https://github.com/carmel3141/Brownian-Motion-Simulation-PHYS2020/blob/main/tex/finalreport.pdf">Paper (PDF)</a></p>
+        <span class="tag">ANU PHYS2020 · Python &amp; LaTeX</span>
+      </div>
+    </div>
+    <div class="work-group-title">Local-First Finance &amp; Workflow Tools</div>
+    <div class="grid-3">
       <div class="card">
         <h3>AU ETF AMIT &amp; CGT Calculator</h3>
         <p>Browser-local Australian ETF cost-base and parcel calculator. Tracks Buy/DRP parcels, applies annual AMMA AMIT adjustments, and compares FIFO vs Minimise-CGT privately. <a href="au-cgt.html">Open tool</a></p>

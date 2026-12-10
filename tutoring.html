@@ -208,6 +208,14 @@ p:last-child{margin-bottom:0}
 .step h3{font-size:.98rem;margin-bottom:6px}
 .step p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
 
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.compare-card{
+  background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--navy);
+  border-radius:10px;padding:18px 20px;
+}
+.compare-card h3{font-size:.98rem;margin-bottom:6px;color:var(--ink)}
+.compare-card p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+
 .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .price-card{
   background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:22px;
@@ -259,7 +267,7 @@ footer{
   .hero-grid,.mini-body,.quote-grid,.pdf-preview-wrap{grid-template-columns:1fr}
   .portrait-wrap{display:flex;align-items:center;gap:16px;text-align:left}
   .headshot{width:88px;height:88px}
-  .problem-grid,.steps,.pricing-grid{grid-template-columns:1fr}
+  .problem-grid,.steps,.pricing-grid,.compare-grid{grid-template-columns:1fr}
   h1{font-size:1.85rem}
   .nav-links .hide-sm{display:none}
 }
@@ -327,7 +335,7 @@ footer{
       <div class="problem-card">
         <div class="kicker">Leak 1</div>
         <h3>Following solutions vs writing them</h3>
-        <p>Reading worked textbook solutions or checking hints with AI feels straightforward until you face a blank exam page under time pressure. Marking your closed-book working exposes the real gap.</p>
+        <p>Getting quick answers from worked solutions or AI feels smooth on homework, then falls apart on a closed-book exam page under time pressure. Marking your unaided working exposes the real gap before marks are on the line.</p>
       </div>
       <div class="problem-card">
         <div class="kicker">Leak 2</div>
@@ -408,6 +416,17 @@ footer{
         <p>Receive targeted practice sheets from my subject resource library for the topics that tripped you up, plus quick text or email Q&amp;A whenever a fast follow-up question comes up.</p>
       </div>
     </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h3>Why not just upload working to AI?</h3>
+        <p>Chatbots give fast homework hints, which creates a false sense of mastery before closed-book exams. They are overly agreeable, miss state-specific rubric and proof deductions, and do not track a student's recurring exam habits across a term.</p>
+      </div>
+      <div class="compare-card">
+        <h3>Why not only standard weekly video calls?</h3>
+        <p>In a standard 1-on-1 video call, you pay by the hour while a student thinks and writes in real time, and half the explanation fades once the call ends. Closed-book written marking plus a short replayable tablet walkthrough puts every dollar into dense examiner feedback you can rewatch before exams, with no weekly timetable clash. Save live 1-on-1 calls for learning new concepts or unsticking tough topics.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -467,8 +486,8 @@ footer{
     </div>
 
     <div class="trial-banner">
-      <p><strong>Not sure if written marking suits you?</strong> Send a clear photo of one attempted exam question and I will mark it free so you can see the exact format on your own work first.</p>
-      <a class="btn btn-secondary" href="#enquire">Send 1 free question</a>
+      <p><strong>Not sure if written marking suits you?</strong> Send a photo of 1 attempted question, or simply email your year level and subject and I will send 1 tailored 10-minute diagnostic question to try first. Returned marked free with annotated working and a short narrated video breakdown where helpful.</p>
+      <a class="btn btn-secondary" href="#enquire">Try 1 free diagnostic</a>
     </div>
 
     <div style="margin-top:26px">
@@ -503,8 +522,8 @@ footer{
       <p style="font-size:.9rem;margin-top:14px;margin-bottom:4px"><strong>Helpful details to include:</strong></p>
       <ul class="checklist">
         <li>Year level, curriculum (e.g. ACT, HSC, VCE, QCE, IB, A-Level, or Uni), and subject.</li>
-        <li>Whether you want a free 1-question diagnostic mark-up, a paper pack, or 1-on-1 sessions.</li>
-        <li>Any upcoming assessment date or specific topic that is costing marks.</li>
+        <li>For a free 1-question diagnostic: attach a photo of 1 attempted question, or ask for a tailored 10-minute question to try first (returned marked free with annotated working and a short narrated video breakdown where helpful).</li>
+        <li>Let me know whether you want a marked paper pack or 1-on-1 sessions, plus any upcoming assessment date or topic costing marks.</li>
       </ul>
     </div>
   </div>
