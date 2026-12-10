@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AU Sole Trader Tax, HISA Reserve &amp; Hnry vs DIY Calculator (2026-27) | ClearWorkings</title>
+<meta name="description" content="Free 100% browser-local Australian sole trader calculator for 2026-27. Combine PAYG salary, ABN income, HECS-HELP, Medicare, MLS, super, and WFH ($0.70/hr) to find your exact HISA tax reserve % and compare Hnry vs DIY.">
+<link rel="canonical" href="https://clearworkings.com/au-sole-trader.html">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#FAF9F6; --surface:#FFFFFF; --tint:#F2EFE9; --border:#E3DFD6;
+  --ink:#161C26; --body:#353E4D; --muted:#646F80;
+  --navy:#1B365D; --navy-soft:#EEF3F9; --gold:#9E7324;
+  --green:#166534; --green-soft:#F0FDF4; --red:#B42318; --red-soft:#FEF3F2;
+  --warn:#92400E; --warn-soft:#FFFBEB;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;font-size:15px;
+}
+.container{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto;padding:12px 20px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.95rem}
+.brand img{width:28px;height:28px;border-radius:6px}
+.nav-links{display:flex;gap:16px;font-size:.88rem;flex-wrap:wrap}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+
+header{padding:36px 0 24px}
+.eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--tint);border:1px solid var(--border);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1.18;margin-bottom:8px}
+.lead{color:var(--body);max-width:780px;font-size:.98rem;margin-bottom:16px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+button{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:7px;font-size:.85rem;font-weight:600;
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;
+}
+button:hover{background:var(--tint)}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.primary:hover{opacity:.92;background:var(--navy)}
+button.danger{color:var(--red);border-color:#F3C6C2;background:var(--red-soft)}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 20px;margin-bottom:18px}
+.panel h2{font-family:Georgia,"Times New Roman",serif;font-size:1.22rem;margin-bottom:4px}
+.panel h3{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;margin:14px 0 8px}
+.panel-sub{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.kpi.accent{border-color:var(--navy);background:var(--navy-soft)}
+.kpi.good{border-color:var(--green);background:var(--green-soft)}
+.kpi .k{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-weight:700}
+.kpi .v{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:700;margin-top:3px;color:var(--ink)}
+.kpi .s{font-size:.78rem;color:var(--body);margin-top:3px}
+
+.input-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+.form-grid.three{grid-template-columns:repeat(3,1fr)}
+.field label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field input[type="number"],.field select{
+  width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:6px;
+  font-size:.9rem;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.field input:focus,.field select:focus{outline:2px solid var(--navy);border-color:var(--navy)}
+.field-hint{font-size:.76rem;color:var(--muted);margin-top:3px}
+
+.toggle-list{display:flex;flex-direction:column;gap:10px}
+.toggle-item{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;
+  border:1px solid var(--border);border-radius:8px;background:var(--bg);cursor:pointer;
+}
+.toggle-item input[type="checkbox"]{margin-top:3px;width:16px;height:16px;accent-color:var(--navy);cursor:pointer}
+.toggle-item .t-title{font-size:.88rem;font-weight:600;color:var(--ink)}
+.toggle-item .t-desc{font-size:.78rem;color:var(--muted)}
+
+.split-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.split-card{border:1px solid var(--border);border-radius:9px;padding:13px;background:var(--bg)}
+.split-card.highlight{border-color:var(--navy);background:var(--navy-soft)}
+.split-card.net{border-color:var(--green);background:var(--green-soft)}
+.split-card .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.split-card .amt{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;font-weight:700;color:var(--ink)}
+.split-card .pct{font-size:.8rem;color:var(--body);margin-top:2px}
+
+.compare-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.compare-card{border:1px solid var(--border);border-radius:9px;padding:14px;background:var(--bg)}
+.compare-card.best{border-color:var(--green);background:var(--green-soft)}
+.compare-card .title{font-size:.78rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.compare-card.best .title{color:var(--green)}
+.compare-card .val{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:700;margin-bottom:4px}
+.compare-card .meta{font-size:.8rem;color:var(--body)}
+
+.verdict-box{
+  padding:12px 14px;border-radius:8px;border:1px solid var(--border);
+  background:var(--tint);font-size:.88rem;color:var(--ink);
+}
+.verdict-box strong{color:var(--navy)}
+
+.warn-box{
+  display:none;margin-bottom:16px;padding:12px 16px;border-radius:9px;
+  border:1px solid #FCD34D;background:var(--warn-soft);color:var(--warn);font-size:.86rem;
+}
+.warn-box.show{display:block}
+.warn-box ul{margin:6px 0 0 18px}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--bg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.total-row td{font-weight:700;background:var(--tint);border-top:2px solid var(--border)}
+tr.sub-row td{color:var(--muted)}
+
+.rates-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:10px}
+.rates-card{border:1px solid var(--border);border-radius:8px;padding:12px 14px;background:var(--bg);font-size:.83rem}
+.rates-card h4{font-family:Georgia,"Times New Roman",serif;font-size:.95rem;margin-bottom:6px;color:var(--navy)}
+.rates-card table{font-size:.8rem}
+.rates-card th,.rates-card td{padding:5px 7px}
+
+.disclaimer{font-size:.82rem;color:var(--muted);border-left:2px solid var(--gold);padding-left:12px;margin:20px 0}
+footer{padding:26px 0 36px;border-top:1px solid var(--border);color:var(--muted);font-size:.83rem;text-align:center}
+
+@media(max-width:860px){
+  .input-layout,.rates-grid{grid-template-columns:1fr}
+  .kpi-row,.split-grid{grid-template-columns:repeat(2,1fr)}
+  .compare-cards,.form-grid.three{grid-template-columns:1fr}
+}
+@media(max-width:540px){
+  .kpi-row,.split-grid,.form-grid{grid-template-columns:1fr}
+}
+@media print{
+  nav,.toolbar,button{display:none !important}
+  body{background:#fff;font-size:12px}
+  .panel,.kpi{break-inside:avoid;border-color:#ccc}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt="ClearWorkings logo"><span>ClearWorkings</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="au-cgt.html">AU ETF CGT</a>
+      <a href="gridgrab.html">GridGrab</a>
+      <a href="tutoring.html">Tutoring</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <header>
+    <span class="eyebrow">100% Browser-Local · FY 2026-27 ATO Rates · No Account</span>
+    <h1>AU Sole Trader Tax, HISA Reserve &amp; Hnry vs DIY Calculator</h1>
+    <p class="lead">Combine your PAYG salary, ABN sole trader revenue, business expenses, working-from-home hours ($0.70/hr), personal deductible super, Medicare Levy, MLS, and HECS-HELP repayments for 2026-27. Find the exact percentage to transfer into your own HISA or mortgage offset on every invoice, and compare DIY + HISA against Hnry (1% + GST, capped at $1,500 + GST).</p>
+    <div class="toolbar">
+      <button type="button" class="primary" data-preset="sidehustle">Preset: Side Hustle (PAYG $85k + ABN $18k + HECS)</button>
+      <button type="button" data-preset="fulltime">Preset: Full-Time Freelancer ($95k ABN + Super)</button>
+      <button type="button" data-preset="high">Preset: Contractor ($180k ABN + GST)</button>
+      <button type="button" id="btn-export-csv">Export Summary CSV</button>
+      <button type="button" id="btn-print">Print Summary</button>
+      <button type="button" class="danger" id="btn-reset">Reset</button>
+    </div>
+  </header>
+
+  <div id="warn-box" class="warn-box" role="alert"></div>
+
+  <!-- KPI SUMMARY -->
+  <div class="kpi-row">
+    <div class="kpi accent">
+      <div class="k">HISA Tax Reserve %</div>
+      <div class="v" id="kpi-reserve-pct">0.00%</div>
+      <div class="s" id="kpi-reserve-sub">of ex-GST ABN invoice</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Annual ABN Tax Reserve</div>
+      <div class="v" id="kpi-reserve-aud">A$0.00</div>
+      <div class="s" id="kpi-reserve-aud-sub">Incremental tax above PAYG</div>
+    </div>
+    <div class="kpi">
+      <div class="k">Combined Net Take-Home</div>
+      <div class="v" id="kpi-takehome">A$0.00</div>
+      <div class="s" id="kpi-takehome-sub">After tax, Medicare, HECS &amp; super</div>
+    </div>
+    <div class="kpi good">
+      <div class="k">DIY + HISA Advantage vs Hnry</div>
+      <div class="v" id="kpi-diy-adv">A$0.00</div>
+      <div class="s" id="kpi-diy-adv-sub">Annual after-tax saving</div>
+    </div>
+  </div>
+
+  <!-- INPUTS -->
+  <div class="input-layout">
+    <section class="panel">
+      <h2>1. Income, Deductions &amp; Super (FY 2026-27)</h2>
+      <p class="panel-sub">Enter annual figures in AUD. ABN revenue and expenses should be entered ex-GST if you are GST-registered.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="in-payg">PAYG Salary / Wages (Gross)</label>
+          <input type="number" id="in-payg" min="0" step="100" value="85000">
+          <div class="field-hint" id="hint-sg">Employer SG (12%): A$10,200.00</div>
+        </div>
+        <div class="field">
+          <label for="in-abn">Gross ABN Revenue (ex-GST)</label>
+          <input type="number" id="in-abn" min="0" step="100" value="18000">
+          <div class="field-hint" id="hint-abn-profit">Net ABN profit: A$18,000.00</div>
+        </div>
+        <div class="field">
+          <label for="in-expenses">ABN Business Expenses</label>
+          <input type="number" id="in-expenses" min="0" step="50" value="1200">
+          <div class="field-hint">Software, gear, insurance, bank fees</div>
+        </div>
+        <div class="field">
+          <label for="in-wfh">WFH Hours ($0.70/hr fixed rate)</label>
+          <input type="number" id="in-wfh" min="0" step="10" value="400">
+          <div class="field-hint" id="hint-wfh">WFH deduction: A$280.00</div>
+        </div>
+        <div class="field">
+          <label for="in-super">Personal Deductible Super</label>
+          <input type="number" id="in-super" min="0" step="100" value="0">
+          <div class="field-hint" id="hint-super-cap">Concessional used: A$10,200 / $32,500</div>
+        </div>
+        <div class="field">
+          <label for="in-invoice">Example Invoice Amount (ex-GST)</label>
+          <input type="number" id="in-invoice" min="0" step="50" value="1000">
+          <div class="field-hint">Used for the per-invoice split below</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Tax Profile, GST &amp; HISA Assumptions</h2>
+      <p class="panel-sub">Controls HECS-HELP, Medicare Levy Surcharge, GST ring-fencing, and HISA vs Hnry opportunity cost.</p>
+      <div class="toggle-list" style="margin-bottom:12px">
+        <label class="toggle-item">
+          <input type="checkbox" id="in-hecs" checked>
+          <div>
+            <div class="t-title">HECS-HELP / Study Loan</div>
+            <div class="t-desc">Applies 2026-27 marginal repayment brackets on taxable income + reportable super.</div>
+          </div>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="in-cover" checked>
+          <div>
+            <div class="t-title">Private Hospital Cover (MLS Exempt)</div>
+            <div class="t-desc">Uncheck to calculate 2026-27 Medicare Levy Surcharge (1.0% to 1.5%).</div>
+          </div>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="in-gst">
+          <div>
+            <div class="t-title">GST-Registered</div>
+            <div class="t-desc">Adds 10% GST ring-fence to invoices and claims GST back on Hnry's fee (1.0% vs 1.1%).</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="in-family">MLS Household Status</label>
+          <select id="in-family">
+            <option value="single">Single ($105,000 threshold)</option>
+            <option value="family">Family ($210,000 threshold)</option>
+          </select>
+        </div>
+        <div class="field" id="wrap-partner" style="display:none">
+          <label for="in-partner">Partner MLS Income (Optional)</label>
+          <input type="number" id="in-partner" min="0" step="500" value="0">
+          <div class="field-hint">Combined income tests the $210k family tier</div>
+        </div>
+        <div class="field">
+          <label for="in-hisa-rate">HISA / Offset Rate (% p.a.)</label>
+          <input type="number" id="in-hisa-rate" min="0" max="25" step="0.1" value="5.0">
+        </div>
+        <div class="field">
+          <label for="in-months">Avg. Reserve Holding (Months)</label>
+          <input type="number" id="in-months" min="0" max="12" step="0.5" value="7">
+          <div class="field-hint">Default 7m (steady FY earnings paid at lodgement)</div>
+        </div>
+        <div class="field">
+          <label for="in-offset">Tax Reserve Account Type</label>
+          <select id="in-offset">
+            <option value="hisa">HISA (Interest is taxable)</option>
+            <option value="offset">Mortgage Offset (Interest saved is tax-free)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PER-INVOICE HISA SPLIT -->
+  <section class="panel">
+    <h2>Per-Invoice HISA Transfer Breakdown</h2>
+    <p class="panel-sub" id="split-subtitle">Transfer these exact amounts whenever a client pays an invoice so tax, GST, and super are ring-fenced automatically.</p>
+    <div class="split-grid">
+      <div class="split-card">
+        <div class="lbl">Client Payment Received</div>
+        <div class="amt" id="inv-client">A$1,000.00</div>
+        <div class="pct" id="inv-client-sub">Ex-GST A$1,000.00</div>
+      </div>
+      <div class="split-card highlight">
+        <div class="lbl">Transfer to HISA Tax Reserve</div>
+        <div class="amt" id="inv-tax">A$0.00</div>
+        <div class="pct" id="inv-tax-sub">0.00% of ex-GST invoice</div>
+      </div>
+      <div class="split-card">
+        <div class="lbl" id="inv-gst-super-lbl">GST &amp; Voluntary Super</div>
+        <div class="amt" id="inv-gst-super">A$0.00</div>
+        <div class="pct" id="inv-gst-super-sub">GST A$0.00 | Super A$0.00</div>
+      </div>
+      <div class="split-card net">
+        <div class="lbl">Spendable / Operating Cash</div>
+        <div class="amt" id="inv-keep">A$0.00</div>
+        <div class="pct" id="inv-keep-sub">Covers expenses &amp; net profit</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HNRY VS DIY + HISA COMPARISON -->
+  <section class="panel">
+    <h2>Hnry Australia vs DIY + HISA Comparison</h2>
+    <p class="panel-sub">Hnry charges 1% + GST (1.1% incl. GST), capped at $1,500 + GST ($1,650 incl. GST) at $150,000 gross ABN income, and holds tax funds until due. DIY keeps your reserve earning interest in your own HISA or mortgage offset.</p>
+
+    <div class="compare-cards">
+      <div class="compare-card">
+        <div class="title">Hnry Out-of-Pocket Fee (After Tax)</div>
+        <div class="val" id="cmp-hnry-net">A$0.00</div>
+        <div class="meta" id="cmp-hnry-meta">Gross fee A$0.00 less A$0.00 tax deduction</div>
+      </div>
+      <div class="compare-card">
+        <div class="title">DIY HISA / Offset Interest (After Tax)</div>
+        <div class="val" id="cmp-hisa-net">A$0.00</div>
+        <div class="meta" id="cmp-hisa-meta">Gross interest A$0.00 less A$0.00 tax</div>
+      </div>
+      <div class="compare-card best">
+        <div class="title">Total Annual DIY + HISA Advantage</div>
+        <div class="val" id="cmp-advantage">A$0.00</div>
+        <div class="meta" id="cmp-adv-meta">Avoided Hnry cost + retained interest</div>
+      </div>
+    </div>
+
+    <div class="verdict-box" id="cmp-verdict"></div>
+  </section>
+
+  <!-- FULL TAX BREAKDOWN TABLE -->
+  <section class="panel">
+    <h2>Full FY 2026-27 Tax &amp; Super Breakdown</h2>
+    <p class="panel-sub">Compares your PAYG day-job baseline against your combined PAYG + ABN position to isolate the exact incremental tax caused by ABN activity.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Line Item</th>
+            <th class="num">PAYG Baseline</th>
+            <th class="num">Combined (PAYG + ABN)</th>
+            <th class="num">Incremental ABN Impact</th>
+          </tr>
+        </thead>
+        <tbody id="breakdown-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ATO RATES REFERENCE -->
+  <section class="panel">
+    <h2>2026-27 ATO Rates &amp; Parameters Used</h2>
+    <p class="panel-sub">All calculations run locally using verified 2026-27 resident rates. Note: the single Medicare Levy low-income threshold uses the 2025-26 gazetted ATO baseline ($28,011 to $35,013) pending 2026-27 finalisation.</p>
+    <div class="rates-grid">
+      <div class="rates-card">
+        <h4>Resident Income Tax (2026-27)</h4>
+        <table>
+          <thead><tr><th>Taxable Income</th><th class="num">Rate on Excess</th></tr></thead>
+          <tbody>
+            <tr><td>$0 to $18,200</td><td class="num">Nil</td></tr>
+            <tr><td>$18,201 to $45,000</td><td class="num">15c per $1 over $18,200</td></tr>
+            <tr><td>$45,001 to $135,000</td><td class="num">$4,020 + 30c per $1 over $45,000</td></tr>
+            <tr><td>$135,001 to $190,000</td><td class="num">$31,020 + 37c per $1 over $135,000</td></tr>
+            <tr><td>$190,001 and over</td><td class="num">$51,370 + 45c per $1 over $190,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rates-card">
+        <h4>HECS-HELP Marginal Repayment (2026-27)</h4>
+        <table>
+          <thead><tr><th>Repayment Income</th><th class="num">Compulsory Repayment</th></tr></thead>
+          <tbody>
+            <tr><td>$0 to $69,528</td><td class="num">Nil</td></tr>
+            <tr><td>$69,529 to $129,717</td><td class="num">15c per $1 over $69,528</td></tr>
+            <tr><td>$129,718 to $186,050</td><td class="num">$9,028 + 17c per $1 over $129,717</td></tr>
+            <tr><td>$186,051 and over</td><td class="num">10% of total repayment income</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rates-card">
+        <h4>Medicare Levy &amp; MLS (2026-27)</h4>
+        <table>
+          <thead><tr><th>Category</th><th class="num">Threshold / Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Medicare Levy (standard)</td><td class="num">2.0% of taxable income</td></tr>
+            <tr><td>Single low-income phase-in (2025-26 baseline)</td><td class="num">$28,011 ($0) to $35,013 (10% excess)</td></tr>
+            <tr><td>MLS Single (no private hospital cover)</td><td class="num">&gt;$105k (1.0%), &gt;$123k (1.25%), &gt;$164k (1.5%)</td></tr>
+            <tr><td>MLS Family (no private hospital cover)</td><td class="num">&gt;$210k (1.0%), &gt;$246k (1.25%), &gt;$328k (1.5%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rates-card">
+        <h4>Super, WFH &amp; Hnry Fee Parameters</h4>
+        <table>
+          <thead><tr><th>Item</th><th class="num">2026-27 Value</th></tr></thead>
+          <tbody>
+            <tr><td>Employer Super Guarantee (SG) on PAYG</td><td class="num">12.0%</td></tr>
+            <tr><td>Concessional Super Cap (from 1 Jul 2026)</td><td class="num">$32,500 (15% fund tax)</td></tr>
+            <tr><td>WFH Fixed Rate Deduction</td><td class="num">$0.70 per hour</td></tr>
+            <tr><td>Hnry Australia Fee</td><td class="num">1.0% + GST (cap $1,500 + GST at $150k)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="background:var(--tint)">
+    <h2>Need messy bank CSVs or receipts cleaned up before tax time?</h2>
+    <p class="panel-sub" style="margin-bottom:8px;color:var(--body)">If you run a sole trader business and have 6 to 12 months of unsorted bank exports, Stripe/PayPal logs, or missing receipts, ClearWorkings offers fixed-scope asynchronous bookkeeping cleanups and flexible-cycle reconciliations (Certificate IV in Accounting &amp; Bookkeeping, FNS40222). Output is a reconciled, accountant-ready ledger and exception list. No tax advice or BAS lodgement.</p>
+    <p style="font-size:.88rem"><a href="mailto:hello@clearworkings.com?subject=Async%20Bookkeeping%20Cleanup%20Enquiry">Email hello@clearworkings.com</a> with your approximate transaction volume and file formats.</p>
+  </section>
+
+  <p class="disclaimer"><strong>Scope note:</strong> General calculation utility for Australian individual sole traders (not personal tax, accounting, BAS, or financial advice). Does not include Low Income Tax Offset (LITO), Private Health Insurance Rebate, Division 293 super tax (over $250,000), or existing PAYG withholding / PAYG instalments already remitted during the year. Verify your final figures in ATO MyTax or with a registered tax agent. All calculations run strictly locally in your browser; zero data leaves your device.</p>
+</main>
+
+<footer>
+  <div class="container">&copy; 2026 ClearWorkings (Matthew Lukacs) &middot; Static HTML/JS (no servers, no trackers) &middot; <a href="index.html">Home</a> &middot; <a href="au-cgt.html">AU ETF CGT</a> &middot; <a href="privacy.html">Privacy</a></div>
+</footer>
+
+<script>
+/**
+ * Embedded standalone copy of products/au-sole-trader/lib/taxEngine.js (2026-27 ATO rates).
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.AuSoleTraderTaxEngine = factory();
+  }
+}(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const RATES_2026_27 = {
+    financialYear: "2026-27",
+    incomeTaxBrackets: [
+      { min: 0, max: 18200, baseTax: 0, rate: 0, over: 0, label: "$0 to $18,200" },
+      { min: 18200, max: 45000, baseTax: 0, rate: 0.15, over: 18200, label: "$18,201 to $45,000" },
+      { min: 45000, max: 135000, baseTax: 4020, rate: 0.30, over: 45000, label: "$45,001 to $135,000" },
+      { min: 135000, max: 190000, baseTax: 31020, rate: 0.37, over: 135000, label: "$135,001 to $190,000" },
+      { min: 190000, max: Infinity, baseTax: 51370, rate: 0.45, over: 190000, label: "$190,001 and over" }
+    ],
+    hecsBrackets: [
+      { min: 0, max: 69528, baseRepayment: 0, rate: 0, over: 0, flatTotalRate: false, label: "$0 to $69,528" },
+      { min: 69528, max: 129717, baseRepayment: 0, rate: 0.15, over: 69528, flatTotalRate: false, label: "$69,529 to $129,717" },
+      { min: 129717, max: 186050, baseRepayment: 9028, rate: 0.17, over: 129717, flatTotalRate: false, label: "$129,718 to $186,050" },
+      { min: 186050, max: Infinity, baseRepayment: 0, rate: 0.10, over: 0, flatTotalRate: true, label: "$186,051 and over" }
+    ],
+    medicareLevy: {
+      standardRate: 0.02,
+      singleLowerThreshold: 28011,
+      singleUpperThreshold: 35013,
+      phaseInRate: 0.10,
+      thresholdBasisNote: "2025-26 gazetted single low-income threshold pending 2026-27 finalisation"
+    },
+    mlsThresholds: {
+      single: [
+        { max: 105000, rate: 0, tier: "Tier 0 (Exempt threshold)" },
+        { max: 123000, rate: 0.01, tier: "Tier 1 (1.0%)" },
+        { max: 164000, rate: 0.0125, tier: "Tier 2 (1.25%)" },
+        { max: Infinity, rate: 0.015, tier: "Tier 3 (1.5%)" }
+      ],
+      family: [
+        { max: 210000, rate: 0, tier: "Tier 0 (Exempt threshold)" },
+        { max: 246000, rate: 0.01, tier: "Tier 1 (1.0%)" },
+        { max: 328000, rate: 0.0125, tier: "Tier 2 (1.25%)" },
+        { max: Infinity, rate: 0.015, tier: "Tier 3 (1.5%)" }
+      ]
+    },
+    superannuation: {
+      employerSgRate: 0.12,
+      concessionalCap: 32500,
+      contributionsTaxRate: 0.15
+    },
+    wfhFixedRatePerHour: 0.70,
+    hnry: {
+      rateExGst: 0.01,
+      rateInclGst: 0.011,
+      capExGst: 1500,
+      capInclGst: 1650,
+      capGrossRevenue: 150000
+    },
+    gstRate: 0.10,
+    gstThreshold: 75000
+  };
+
+  function toNonNegativeNumber(value, fallback) {
+    const n = Number(value);
+    if (!Number.isFinite(n) || n < 0) return fallback !== undefined ? fallback : 0;
+    return n;
+  }
+
+  function round2(value) {
+    return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+  }
+
+  function getMarginalTaxRate(taxableIncome) {
+    const ti = toNonNegativeNumber(taxableIncome, 0);
+    if (ti <= 18200) return 0;
+    if (ti <= 45000) return 0.15;
+    if (ti <= 135000) return 0.30;
+    if (ti <= 190000) return 0.37;
+    return 0.45;
+  }
+
+  function calcIncomeTax(taxableIncome) {
+    const ti = toNonNegativeNumber(taxableIncome, 0);
+    if (ti <= 18200) return 0;
+    if (ti <= 45000) return round2((ti - 18200) * 0.15);
+    if (ti <= 135000) return round2(4020 + (ti - 45000) * 0.30);
+    if (ti <= 190000) return round2(31020 + (ti - 135000) * 0.37);
+    return round2(51370 + (ti - 190000) * 0.45);
+  }
+
+  function calcMedicareLevy(taxableIncome) {
+    const ti = toNonNegativeNumber(taxableIncome, 0);
+    const cfg = RATES_2026_27.medicareLevy;
+    if (ti <= cfg.singleLowerThreshold) return 0;
+    if (ti <= cfg.singleUpperThreshold) {
+      return round2(Math.min((ti - cfg.singleLowerThreshold) * cfg.phaseInRate, ti * cfg.standardRate));
+    }
+    return round2(ti * cfg.standardRate);
+  }
+
+  function calcMLS(mlsIncome, optionsOrCover, familyStatusArg) {
+    const income = toNonNegativeNumber(mlsIncome, 0);
+    let hasPrivateHospitalCover = false;
+    let familyStatus = "single";
+    let partnerIncome = 0;
+
+    if (typeof optionsOrCover === "object" && optionsOrCover !== null) {
+      hasPrivateHospitalCover = Boolean(optionsOrCover.hasPrivateHospitalCover);
+      familyStatus = optionsOrCover.familyStatus === "family" || optionsOrCover.isFamily ? "family" : "single";
+      partnerIncome = toNonNegativeNumber(optionsOrCover.partnerIncome, 0);
+    } else {
+      hasPrivateHospitalCover = Boolean(optionsOrCover);
+      if (familyStatusArg === "family") familyStatus = "family";
+    }
+
+    if (hasPrivateHospitalCover || income <= 0) {
+      return {
+        rate: 0,
+        amount: 0,
+        tier: hasPrivateHospitalCover ? "Exempt (Private Hospital Cover)" : "Tier 0 (Exempt threshold)",
+        familyStatus: familyStatus,
+        thresholdTestIncome: income
+      };
+    }
+
+    const tiers = familyStatus === "family"
+      ? RATES_2026_27.mlsThresholds.family
+      : RATES_2026_27.mlsThresholds.single;
+
+    const thresholdTestIncome = familyStatus === "family" ? income + partnerIncome : income;
+    let matched = tiers[0];
+    for (let i = 0; i < tiers.length; i += 1) {
+      if (thresholdTestIncome <= tiers[i].max) {
+        matched = tiers[i];
+        break;
+      }
+    }
+
+    return {
+      rate: matched.rate,
+      amount: round2(income * matched.rate),
+      tier: matched.tier,
+      familyStatus: familyStatus,
+      thresholdTestIncome: thresholdTestIncome
+    };
+  }
+
+  function calcHecsRepayment(repaymentIncome, hasHecs) {
+    const active = hasHecs === undefined ? true : Boolean(hasHecs);
+    if (!active) return 0;
+    const ri = toNonNegativeNumber(repaymentIncome, 0);
+    if (ri <= 69528) return 0;
+    if (ri <= 129717) return round2((ri - 69528) * 0.15);
+    if (ri <= 186050) return round2(9028 + (ri - 129717) * 0.17);
+    return round2(ri * 0.10);
+  }
+
+  function calcScenarioTaxBreakdown(taxableIncome, reportableSuper, opts) {
+    const ti = toNonNegativeNumber(taxableIncome, 0);
+    const repSuper = toNonNegativeNumber(reportableSuper, 0);
+    const ri = ti + repSuper;
+    const incomeTax = calcIncomeTax(ti);
+    const medicareLevy = calcMedicareLevy(ti);
+    const mls = calcMLS(ri, {
+      hasPrivateHospitalCover: opts.hasPrivateHospitalCover,
+      familyStatus: opts.familyStatus,
+      partnerIncome: opts.partnerIncome
+    });
+    const hecsRepayment = calcHecsRepayment(ri, opts.hasHecs);
+    const totalTax = round2(incomeTax + medicareLevy + mls.amount + hecsRepayment);
+
+    return {
+      taxableIncome: round2(ti),
+      reportableSuper: round2(repSuper),
+      repaymentIncome: round2(ri),
+      incomeTax: incomeTax,
+      medicareLevy: medicareLevy,
+      mls: mls,
+      hecsRepayment: hecsRepayment,
+      totalTax: totalTax
+    };
+  }
+
+  function calculateSoleTraderPlan(rawInput) {
+    const src = rawInput || {};
+    const paygGross = toNonNegativeNumber(src.paygGross, 0);
+    const abnGross = toNonNegativeNumber(src.abnGross, 0);
+    const abnExpenses = toNonNegativeNumber(src.abnExpenses, 0);
+    const wfhHours = toNonNegativeNumber(src.wfhHours, 0);
+    const personalDeductibleRequested = toNonNegativeNumber(src.personalDeductibleSuper, 0);
+    const hasHecs = Boolean(src.hasHecs);
+    const hasPrivateHospitalCover = src.hasPrivateHospitalCover === undefined ? true : Boolean(src.hasPrivateHospitalCover);
+    const familyStatus = src.familyStatus === "family" ? "family" : "single";
+    const partnerIncome = toNonNegativeNumber(src.partnerIncome, 0);
+    const isGstRegistered = Boolean(src.isGstRegistered);
+    const hisaRate = src.hisaRate === undefined ? 0.05 : toNonNegativeNumber(src.hisaRate, 0.05);
+    const avgHoldingMonths = Math.min(12, Math.max(0, src.avgHoldingMonths === undefined ? 7 : toNonNegativeNumber(src.avgHoldingMonths, 7)));
+    const isMortgageOffset = Boolean(src.isMortgageOffset);
+    const exampleInvoiceAmount = src.exampleInvoiceAmount === undefined ? 1000 : toNonNegativeNumber(src.exampleInvoiceAmount, 1000);
+
+    const warnings = [];
+
+    const wfhDeduction = round2(wfhHours * RATES_2026_27.wfhFixedRatePerHour);
+    const totalAbnDeductions = round2(abnExpenses + wfhDeduction);
+    const netAbnProfitRaw = round2(abnGross - totalAbnDeductions);
+    const netAbnProfit = Math.max(0, netAbnProfitRaw);
+
+    if (abnGross > 0 && netAbnProfitRaw < 0) {
+      warnings.push(
+        "ABN deductions exceed gross ABN income (net loss of A$" +
+        Math.abs(netAbnProfitRaw).toFixed(2) +
+        "). Net ABN profit is floored at $0; check ATO non-commercial loss rules before offsetting PAYG income."
+      );
+    }
+
+    if (!isGstRegistered && abnGross >= RATES_2026_27.gstThreshold) {
+      warnings.push(
+        "Gross ABN revenue is A$" + abnGross.toFixed(0) +
+        " (at or above the $75,000 GST registration threshold). Check whether GST registration is required."
+      );
+    }
+
+    const employerSg = round2(paygGross * RATES_2026_27.superannuation.employerSgRate);
+    const preSuperCombinedIncome = round2(paygGross + netAbnProfit);
+    const personalDeductibleUsed = round2(Math.min(personalDeductibleRequested, preSuperCombinedIncome));
+
+    if (personalDeductibleRequested > preSuperCombinedIncome) {
+      warnings.push(
+        "Personal deductible super (A$" + personalDeductibleRequested.toFixed(2) +
+        ") exceeds assessable income (A$" + preSuperCombinedIncome.toFixed(2) +
+        "). Deduction is capped at assessable income because super contributions cannot create a tax loss."
+      );
+    }
+
+    const totalConcessional = round2(employerSg + personalDeductibleUsed);
+    const cap = RATES_2026_27.superannuation.concessionalCap;
+    const isOverCap = totalConcessional > cap;
+    const capExceededBy = isOverCap ? round2(totalConcessional - cap) : 0;
+    const capRemaining = isOverCap ? 0 : round2(cap - totalConcessional);
+    const superFundTax15 = round2(personalDeductibleUsed * RATES_2026_27.superannuation.contributionsTaxRate);
+    const netSuperAddedToFund = round2(personalDeductibleUsed - superFundTax15);
+
+    if (isOverCap) {
+      warnings.push(
+        "Concessional super cap warning: employer SG (A$" + employerSg.toFixed(2) +
+        ") plus personal deductible super (A$" + personalDeductibleUsed.toFixed(2) +
+        ") equals A$" + totalConcessional.toFixed(2) +
+        ", exceeding the 2026-27 $32,500 cap by A$" + capExceededBy.toFixed(2) +
+        " (unless unused carry-forward cap applies)."
+      );
+    }
+
+    const mlsAndHecsOpts = {
+      hasHecs: hasHecs,
+      hasPrivateHospitalCover: hasPrivateHospitalCover,
+      familyStatus: familyStatus,
+      partnerIncome: partnerIncome
+    };
+
+    const baseline = calcScenarioTaxBreakdown(paygGross, 0, mlsAndHecsOpts);
+    const combinedTaxableIncome = round2(Math.max(0, preSuperCombinedIncome - personalDeductibleUsed));
+    const combined = calcScenarioTaxBreakdown(combinedTaxableIncome, personalDeductibleUsed, mlsAndHecsOpts);
+
+    combined.marginalIncomeTaxRate = getMarginalTaxRate(combined.taxableIncome);
+    combined.effectiveTaxRateOnCombined = combined.repaymentIncome > 0
+      ? combined.totalTax / combined.repaymentIncome
+      : 0;
+    combined.netAfterTaxTakeHome = round2(
+      preSuperCombinedIncome - combined.totalTax - personalDeductibleUsed
+    );
+
+    const incomeTaxDelta = round2(combined.incomeTax - baseline.incomeTax);
+    const medicareDelta = round2(combined.medicareLevy - baseline.medicareLevy);
+    const mlsDelta = round2(combined.mls.amount - baseline.mls.amount);
+    const hecsDelta = round2(combined.hecsRepayment - baseline.hecsRepayment);
+    const totalTaxDelta = round2(combined.totalTax - baseline.totalTax);
+    const taxReserveNeeded = Math.max(0, totalTaxDelta);
+
+    const effectiveRateOnAbnGross = abnGross > 0 ? taxReserveNeeded / abnGross : 0;
+    const effectiveRateOnAbnProfit = netAbnProfit > 0 ? taxReserveNeeded / netAbnProfit : 0;
+
+    const clientGrossMultiplier = isGstRegistered ? 1 + RATES_2026_27.gstRate : 1;
+    const reservePercentOfExGstGross = round2(effectiveRateOnAbnGross * 100);
+    const gstPercentOfExGstGross = isGstRegistered ? 10 : 0;
+    const superPercentOfExGstGross = abnGross > 0 ? round2((personalDeductibleUsed / abnGross) * 100) : 0;
+
+    const reservePercentOfClientPayment = abnGross > 0
+      ? round2((taxReserveNeeded / (abnGross * clientGrossMultiplier)) * 100)
+      : 0;
+    const gstPercentOfClientPayment = isGstRegistered ? round2((0.10 / 1.10) * 100) : 0;
+    const superPercentOfClientPayment = abnGross > 0
+      ? round2((personalDeductibleUsed / (abnGross * clientGrossMultiplier)) * 100)
+      : 0;
+
+    const exGstInv = exampleInvoiceAmount;
+    const gstCollectedInv = isGstRegistered ? round2(exGstInv * RATES_2026_27.gstRate) : 0;
+    const totalClientPaysInv = round2(exGstInv + gstCollectedInv);
+    const toGstAccountInv = gstCollectedInv;
+    const toHisaTaxReserveInv = round2(exGstInv * effectiveRateOnAbnGross);
+    const toSuperFundInv = abnGross > 0 ? round2(exGstInv * (personalDeductibleUsed / abnGross)) : 0;
+    const keepSpendableCashInv = round2(totalClientPaysInv - toGstAccountInv - toHisaTaxReserveInv - toSuperFundInv);
+
+    const hnryGrossFeeExGst = round2(Math.min(abnGross * RATES_2026_27.hnry.rateExGst, RATES_2026_27.hnry.capExGst));
+    const hnryGrossFeeInclGst = round2(Math.min(abnGross * RATES_2026_27.hnry.rateInclGst, RATES_2026_27.hnry.capInclGst));
+    const hnryOutOfPocketFee = isGstRegistered ? hnryGrossFeeExGst : hnryGrossFeeInclGst;
+    const hnryCapReached = abnGross >= RATES_2026_27.hnry.capGrossRevenue;
+
+    const taxAndMedAtCombined = calcIncomeTax(combined.taxableIncome) + calcMedicareLevy(combined.taxableIncome);
+    const reducedTiForHnry = Math.max(0, combined.taxableIncome - hnryOutOfPocketFee);
+    const taxAndMedWithHnry = calcIncomeTax(reducedTiForHnry) + calcMedicareLevy(reducedTiForHnry);
+    const hnryTaxSaving = round2(Math.max(0, taxAndMedAtCombined - taxAndMedWithHnry));
+    const hnryAfterTaxCost = round2(hnryOutOfPocketFee - hnryTaxSaving);
+
+    const hisaGrossInterest = round2(taxReserveNeeded * hisaRate * (avgHoldingMonths / 12));
+    let hisaTaxCost = 0;
+    if (!isMortgageOffset && hisaGrossInterest > 0) {
+      const tiPlusInterest = combined.taxableIncome + hisaGrossInterest;
+      const taxAndMedWithInterest = calcIncomeTax(tiPlusInterest) + calcMedicareLevy(tiPlusInterest);
+      hisaTaxCost = round2(Math.max(0, taxAndMedWithInterest - taxAndMedAtCombined));
+    }
+    const hisaNetBenefit = round2(hisaGrossInterest - hisaTaxCost);
+    const diyAnnualAdvantage = round2(hnryAfterTaxCost + hisaNetBenefit);
+
+    let verdict;
+    if (abnGross <= 0) {
+      verdict = "Enter ABN revenue above $0 to compare Hnry fees against holding your own tax reserve in a HISA or offset account.";
+    } else if (diyAnnualAdvantage >= 400) {
+      verdict = "DIY + " + (isMortgageOffset ? "Offset" : "HISA") +
+        " leaves you ahead by A$" + diyAnnualAdvantage.toFixed(2) +
+        "/yr after tax. Keeping reserves in your own account and lodging via MyTax or a spreadsheet saves materially more than Hnry's convenience fee.";
+    } else {
+      verdict = "DIY + " + (isMortgageOffset ? "Offset" : "HISA") +
+        " saves A$" + diyAnnualAdvantage.toFixed(2) +
+        "/yr after tax. For smaller ABN turnover, compare that modest saving against whether you want Hnry's automated pay-as-you-go withholding.";
+    }
+
+    return {
+      ratesYear: RATES_2026_27.financialYear,
+      inputs: {
+        paygGross: paygGross,
+        abnGross: abnGross,
+        abnExpenses: abnExpenses,
+        wfhHours: wfhHours,
+        personalDeductibleSuper: personalDeductibleRequested,
+        hasHecs: hasHecs,
+        hasPrivateHospitalCover: hasPrivateHospitalCover,
+        familyStatus: familyStatus,
+        partnerIncome: partnerIncome,
+        isGstRegistered: isGstRegistered,
+        hisaRate: hisaRate,
+        avgHoldingMonths: avgHoldingMonths,
+        isMortgageOffset: isMortgageOffset,
+        exampleInvoiceAmount: exampleInvoiceAmount
+      },
+      abnSummary: {
+        abnGross: round2(abnGross),
+        abnExpenses: round2(abnExpenses),
+        wfhDeduction: wfhDeduction,
+        totalAbnDeductions: totalAbnDeductions,
+        netAbnProfitRaw: netAbnProfitRaw,
+        netAbnProfit: netAbnProfit
+      },
+      superSummary: {
+        employerSg: employerSg,
+        personalDeductibleRequested: round2(personalDeductibleRequested),
+        personalDeductibleUsed: personalDeductibleUsed,
+        totalConcessional: totalConcessional,
+        concessionalCap: cap,
+        capRemaining: capRemaining,
+        capExceededBy: capExceededBy,
+        isOverCap: isOverCap,
+        superFundTax15: superFundTax15,
+        netSuperAddedToFund: netSuperAddedToFund
+      },
+      baseline: baseline,
+      combined: combined,
+      incremental: {
+        incomeTaxDelta: incomeTaxDelta,
+        medicareDelta: medicareDelta,
+        mlsDelta: mlsDelta,
+        hecsDelta: hecsDelta,
+        totalTaxDelta: totalTaxDelta,
+        taxReserveNeeded: taxReserveNeeded,
+        effectiveRateOnAbnGross: effectiveRateOnAbnGross,
+        effectiveRateOnAbnProfit: effectiveRateOnAbnProfit
+      },
+      hisaAllocation: {
+        reservePercentOfExGstGross: reservePercentOfExGstGross,
+        gstPercentOfExGstGross: gstPercentOfExGstGross,
+        superPercentOfExGstGross: superPercentOfExGstGross,
+        reservePercentOfClientPayment: reservePercentOfClientPayment,
+        gstPercentOfClientPayment: gstPercentOfClientPayment,
+        superPercentOfClientPayment: superPercentOfClientPayment,
+        perInvoice: {
+          exGstAmount: round2(exGstInv),
+          gstCollected: gstCollectedInv,
+          totalClientPays: totalClientPaysInv,
+          toGstAccount: toGstAccountInv,
+          toHisaTaxReserve: toHisaTaxReserveInv,
+          toSuperFund: toSuperFundInv,
+          keepSpendableCash: keepSpendableCashInv
+        }
+      },
+      hnryComparison: {
+        hnryGrossFeeExGst: hnryGrossFeeExGst,
+        hnryGrossFeeInclGst: hnryGrossFeeInclGst,
+        hnryOutOfPocketFee: hnryOutOfPocketFee,
+        hnryCapReached: hnryCapReached,
+        hnryTaxSaving: hnryTaxSaving,
+        hnryAfterTaxCost: hnryAfterTaxCost,
+        hisaGrossInterest: hisaGrossInterest,
+        hisaTaxCost: hisaTaxCost,
+        hisaNetBenefit: hisaNetBenefit,
+        diyAnnualAdvantage: diyAnnualAdvantage,
+        verdict: verdict
+      },
+      warnings: warnings
+    };
+  }
+
+  return {
+    RATES_2026_27: RATES_2026_27,
+    getMarginalTaxRate: getMarginalTaxRate,
+    calcIncomeTax: calcIncomeTax,
+    calcMedicareLevy: calcMedicareLevy,
+    calcMLS: calcMLS,
+    calcHecsRepayment: calcHecsRepayment,
+    calculateSoleTraderPlan: calculateSoleTraderPlan
+  };
+}));
+
+(function () {
+  "use strict";
+
+  const engine = window.AuSoleTraderTaxEngine;
+  const STORAGE_KEY = "cw_au_sole_trader_v1";
+
+  const DEFAULTS = {
+    paygGross: 85000,
+    abnGross: 18000,
+    abnExpenses: 1200,
+    wfhHours: 400,
+    personalDeductibleSuper: 0,
+    exampleInvoiceAmount: 1000,
+    hasHecs: true,
+    hasPrivateHospitalCover: true,
+    isGstRegistered: false,
+    familyStatus: "single",
+    partnerIncome: 0,
+    hisaRatePct: 5.0,
+    avgHoldingMonths: 7,
+    isMortgageOffset: false
+  };
+
+  const PRESETS = {
+    sidehustle: {
+      paygGross: 85000,
+      abnGross: 18000,
+      abnExpenses: 1200,
+      wfhHours: 400,
+      personalDeductibleSuper: 0,
+      exampleInvoiceAmount: 1000,
+      hasHecs: true,
+      hasPrivateHospitalCover: true,
+      isGstRegistered: false,
+      familyStatus: "single",
+      partnerIncome: 0,
+      hisaRatePct: 5.0,
+      avgHoldingMonths: 7,
+      isMortgageOffset: false
+    },
+    fulltime: {
+      paygGross: 0,
+      abnGross: 95000,
+      abnExpenses: 6500,
+      wfhHours: 1400,
+      personalDeductibleSuper: 10000,
+      exampleInvoiceAmount: 2500,
+      hasHecs: false,
+      hasPrivateHospitalCover: true,
+      isGstRegistered: true,
+      familyStatus: "single",
+      partnerIncome: 0,
+      hisaRatePct: 5.0,
+      avgHoldingMonths: 7,
+      isMortgageOffset: false
+    },
+    high: {
+      paygGross: 0,
+      abnGross: 180000,
+      abnExpenses: 12000,
+      wfhHours: 1600,
+      personalDeductibleSuper: 25000,
+      exampleInvoiceAmount: 5000,
+      hasHecs: false,
+      hasPrivateHospitalCover: false,
+      isGstRegistered: true,
+      familyStatus: "single",
+      partnerIncome: 0,
+      hisaRatePct: 5.5,
+      avgHoldingMonths: 7,
+      isMortgageOffset: true
+    }
+  };
+
+  const els = {
+    payg: document.getElementById("in-payg"),
+    abn: document.getElementById("in-abn"),
+    expenses: document.getElementById("in-expenses"),
+    wfh: document.getElementById("in-wfh"),
+    superAmt: document.getElementById("in-super"),
+    invoice: document.getElementById("in-invoice"),
+    hecs: document.getElementById("in-hecs"),
+    cover: document.getElementById("in-cover"),
+    gst: document.getElementById("in-gst"),
+    family: document.getElementById("in-family"),
+    partner: document.getElementById("in-partner"),
+    wrapPartner: document.getElementById("wrap-partner"),
+    hisaRate: document.getElementById("in-hisa-rate"),
+    months: document.getElementById("in-months"),
+    offset: document.getElementById("in-offset")
+  };
+
+  function fmtAUD(n) {
+    const num = Number(n || 0);
+    const sign = num < 0 ? "-" : "";
+    return sign + "A$" + Math.abs(num).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtPct(n) {
+    return Number(n || 0).toFixed(2) + "%";
+  }
+
+  function readStateFromForm() {
+    return {
+      paygGross: Number(els.payg.value) || 0,
+      abnGross: Number(els.abn.value) || 0,
+      abnExpenses: Number(els.expenses.value) || 0,
+      wfhHours: Number(els.wfh.value) || 0,
+      personalDeductibleSuper: Number(els.superAmt.value) || 0,
+      exampleInvoiceAmount: Number(els.invoice.value) || 0,
+      hasHecs: els.hecs.checked,
+      hasPrivateHospitalCover: els.cover.checked,
+      isGstRegistered: els.gst.checked,
+      familyStatus: els.family.value === "family" ? "family" : "single",
+      partnerIncome: Number(els.partner.value) || 0,
+      hisaRatePct: Number(els.hisaRate.value) || 0,
+      avgHoldingMonths: Number(els.months.value) || 0,
+      isMortgageOffset: els.offset.value === "offset"
+    };
+  }
+
+  function writeStateToForm(state) {
+    const s = Object.assign({}, DEFAULTS, state || {});
+    els.payg.value = s.paygGross;
+    els.abn.value = s.abnGross;
+    els.expenses.value = s.abnExpenses;
+    els.wfh.value = s.wfhHours;
+    els.superAmt.value = s.personalDeductibleSuper;
+    els.invoice.value = s.exampleInvoiceAmount;
+    els.hecs.checked = Boolean(s.hasHecs);
+    els.cover.checked = Boolean(s.hasPrivateHospitalCover);
+    els.gst.checked = Boolean(s.isGstRegistered);
+    els.family.value = s.familyStatus === "family" ? "family" : "single";
+    els.partner.value = s.partnerIncome || 0;
+    els.hisaRate.value = s.hisaRatePct;
+    els.months.value = s.avgHoldingMonths;
+    els.offset.value = s.isMortgageOffset ? "offset" : "hisa";
+  }
+
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  function makeRow(label, baseVal, combVal, deltaVal, cls) {
+    const tr = document.createElement("tr");
+    if (cls) tr.className = cls;
+    const c1 = document.createElement("td");
+    c1.textContent = label;
+    const c2 = document.createElement("td");
+    c2.className = "num";
+    c2.textContent = baseVal;
+    const c3 = document.createElement("td");
+    c3.className = "num";
+    c3.textContent = combVal;
+    const c4 = document.createElement("td");
+    c4.className = "num";
+    c4.textContent = deltaVal;
+    tr.append(c1, c2, c3, c4);
+    return tr;
+  }
+
+  function computeCurrentPlan() {
+    const state = readStateFromForm();
+    saveState(state);
+    els.wrapPartner.style.display = state.familyStatus === "family" ? "block" : "none";
+
+    return engine.calculateSoleTraderPlan({
+      paygGross: state.paygGross,
+      abnGross: state.abnGross,
+      abnExpenses: state.abnExpenses,
+      wfhHours: state.wfhHours,
+      personalDeductibleSuper: state.personalDeductibleSuper,
+      exampleInvoiceAmount: state.exampleInvoiceAmount,
+      hasHecs: state.hasHecs,
+      hasPrivateHospitalCover: state.hasPrivateHospitalCover,
+      isGstRegistered: state.isGstRegistered,
+      familyStatus: state.familyStatus,
+      partnerIncome: state.partnerIncome,
+      hisaRate: state.hisaRatePct / 100,
+      avgHoldingMonths: state.avgHoldingMonths,
+      isMortgageOffset: state.isMortgageOffset
+    });
+  }
+
+  function render() {
+    const plan = computeCurrentPlan();
+
+    // Hints
+    document.getElementById("hint-sg").textContent =
+      "Employer SG (12%): " + fmtAUD(plan.superSummary.employerSg);
+    document.getElementById("hint-abn-profit").textContent =
+      "Net ABN profit: " + fmtAUD(plan.abnSummary.netAbnProfit);
+    document.getElementById("hint-wfh").textContent =
+      "WFH deduction: " + fmtAUD(plan.abnSummary.wfhDeduction);
+    document.getElementById("hint-super-cap").textContent =
+      "Concessional used: " + fmtAUD(plan.superSummary.totalConcessional) +
+      " / A$32,500.00" + (plan.superSummary.isOverCap ? " (OVER CAP)" : "");
+
+    // Warnings
+    const warnBox = document.getElementById("warn-box");
+    warnBox.replaceChildren();
+    if (plan.warnings.length > 0) {
+      const title = document.createElement("strong");
+      title.textContent = "Attention required:";
+      const ul = document.createElement("ul");
+      for (const w of plan.warnings) {
+        const li = document.createElement("li");
+        li.textContent = w;
+        ul.appendChild(li);
+      }
+      warnBox.append(title, ul);
+      warnBox.className = "warn-box show";
+    } else {
+      warnBox.className = "warn-box";
+    }
+
+    // KPI cards
+    document.getElementById("kpi-reserve-pct").textContent = fmtPct(plan.hisaAllocation.reservePercentOfExGstGross);
+    document.getElementById("kpi-reserve-sub").textContent = plan.inputs.isGstRegistered
+      ? fmtPct(plan.hisaAllocation.reservePercentOfClientPayment) + " of GST-incl. receipt (+ 9.09% GST)"
+      : "of gross ABN invoice";
+    document.getElementById("kpi-reserve-aud").textContent = fmtAUD(plan.incremental.taxReserveNeeded);
+    document.getElementById("kpi-reserve-aud-sub").textContent = plan.incremental.totalTaxDelta < 0
+      ? "Net tax refund of " + fmtAUD(Math.abs(plan.incremental.totalTaxDelta))
+      : "Incremental tax + Medicare + HECS + MLS";
+    document.getElementById("kpi-takehome").textContent = fmtAUD(plan.combined.netAfterTaxTakeHome);
+    document.getElementById("kpi-takehome-sub").textContent =
+      "Plus " + fmtAUD(plan.superSummary.employerSg + plan.superSummary.netSuperAddedToFund) + " net super added";
+    document.getElementById("kpi-diy-adv").textContent = fmtAUD(plan.hnryComparison.diyAnnualAdvantage);
+    document.getElementById("kpi-diy-adv-sub").textContent = plan.inputs.isMortgageOffset
+      ? "Annual saving using Mortgage Offset"
+      : "Annual saving using own HISA";
+
+    // Per-invoice split
+    const inv = plan.hisaAllocation.perInvoice;
+    document.getElementById("split-subtitle").textContent =
+      "Example split for a " + fmtAUD(inv.exGstAmount) + " ex-GST invoice" +
+      (plan.inputs.isGstRegistered ? " (GST-registered: client billed +10% GST)." : " (not GST-registered).");
+    document.getElementById("inv-client").textContent = fmtAUD(inv.totalClientPays);
+    document.getElementById("inv-client-sub").textContent = plan.inputs.isGstRegistered
+      ? "Ex-GST " + fmtAUD(inv.exGstAmount) + " + GST " + fmtAUD(inv.gstCollected)
+      : "No GST added";
+    document.getElementById("inv-tax").textContent = fmtAUD(inv.toHisaTaxReserve);
+    document.getElementById("inv-tax-sub").textContent =
+      fmtPct(plan.hisaAllocation.reservePercentOfExGstGross) + " of ex-GST" +
+      (plan.inputs.isGstRegistered ? " (" + fmtPct(plan.hisaAllocation.reservePercentOfClientPayment) + " of receipt)" : "");
+
+    const gstPlusSuper = inv.toGstAccount + inv.toSuperFund;
+    document.getElementById("inv-gst-super").textContent = fmtAUD(gstPlusSuper);
+    document.getElementById("inv-gst-super-sub").textContent =
+      "GST " + fmtAUD(inv.toGstAccount) + " | Voluntary Super " + fmtAUD(inv.toSuperFund) +
+      " (" + fmtPct(plan.hisaAllocation.superPercentOfExGstGross) + ")";
+    document.getElementById("inv-keep").textContent = fmtAUD(inv.keepSpendableCash);
+    document.getElementById("inv-keep-sub").textContent =
+      inv.totalClientPays > 0
+        ? fmtPct((inv.keepSpendableCash / inv.totalClientPays) * 100) + " of client payment"
+        : "No invoice amount";
+
+    // Hnry vs DIY comparison
+    const cmp = plan.hnryComparison;
+    document.getElementById("cmp-hnry-net").textContent = fmtAUD(cmp.hnryAfterTaxCost);
+    document.getElementById("cmp-hnry-meta").textContent =
+      (plan.inputs.isGstRegistered ? "Ex-GST fee " : "Incl. GST fee ") +
+      fmtAUD(cmp.hnryOutOfPocketFee) +
+      (cmp.hnryCapReached ? " (capped)" : "") +
+      " less " + fmtAUD(cmp.hnryTaxSaving) + " tax saving";
+
+    document.getElementById("cmp-hisa-net").textContent = fmtAUD(cmp.hisaNetBenefit);
+    document.getElementById("cmp-hisa-meta").textContent = plan.inputs.isMortgageOffset
+      ? "Gross offset interest saved " + fmtAUD(cmp.hisaGrossInterest) + " (tax-free)"
+      : "Gross interest " + fmtAUD(cmp.hisaGrossInterest) + " less " + fmtAUD(cmp.hisaTaxCost) + " tax";
+
+    document.getElementById("cmp-advantage").textContent = fmtAUD(cmp.diyAnnualAdvantage);
+    document.getElementById("cmp-adv-meta").textContent =
+      "Hnry after-tax cost (" + fmtAUD(cmp.hnryAfterTaxCost) + ") + net interest (" + fmtAUD(cmp.hisaNetBenefit) + ")";
+
+    const verdictEl = document.getElementById("cmp-verdict");
+    verdictEl.replaceChildren();
+    const vStrong = document.createElement("strong");
+    vStrong.textContent = "Verdict: ";
+    const vText = document.createTextNode(cmp.verdict);
+    verdictEl.append(vStrong, vText);
+
+    // Full breakdown table
+    const tbody = document.getElementById("breakdown-body");
+    tbody.replaceChildren(
+      makeRow("PAYG Gross Salary", fmtAUD(plan.inputs.paygGross), fmtAUD(plan.inputs.paygGross), fmtAUD(0)),
+      makeRow("Gross ABN Revenue (ex-GST)", fmtAUD(0), fmtAUD(plan.abnSummary.abnGross), fmtAUD(plan.abnSummary.abnGross)),
+      makeRow("Less: ABN Business Expenses", fmtAUD(0), "-" + fmtAUD(plan.abnSummary.abnExpenses), "-" + fmtAUD(plan.abnSummary.abnExpenses), "sub-row"),
+      makeRow("Less: WFH Deduction ($0.70/hr)", fmtAUD(0), "-" + fmtAUD(plan.abnSummary.wfhDeduction), "-" + fmtAUD(plan.abnSummary.wfhDeduction), "sub-row"),
+      makeRow("Less: Personal Deductible Super", fmtAUD(0), "-" + fmtAUD(plan.superSummary.personalDeductibleUsed), "-" + fmtAUD(plan.superSummary.personalDeductibleUsed), "sub-row"),
+      makeRow("Taxable Income", fmtAUD(plan.baseline.taxableIncome), fmtAUD(plan.combined.taxableIncome), fmtAUD(plan.combined.taxableIncome - plan.baseline.taxableIncome), "total-row"),
+      makeRow("HECS & MLS Repayment Income (+ Reportable Super)", fmtAUD(plan.baseline.repaymentIncome), fmtAUD(plan.combined.repaymentIncome), fmtAUD(plan.combined.repaymentIncome - plan.baseline.repaymentIncome)),
+      makeRow("Income Tax (2026-27)", fmtAUD(plan.baseline.incomeTax), fmtAUD(plan.combined.incomeTax), fmtAUD(plan.incremental.incomeTaxDelta)),
+      makeRow("Medicare Levy (2% / Low-Income Threshold)", fmtAUD(plan.baseline.medicareLevy), fmtAUD(plan.combined.medicareLevy), fmtAUD(plan.incremental.medicareDelta)),
+      makeRow("Medicare Levy Surcharge (MLS: " + plan.combined.mls.tier + ")", fmtAUD(plan.baseline.mls.amount), fmtAUD(plan.combined.mls.amount), fmtAUD(plan.incremental.mlsDelta)),
+      makeRow("HECS-HELP Compulsory Repayment", fmtAUD(plan.baseline.hecsRepayment), fmtAUD(plan.combined.hecsRepayment), fmtAUD(plan.incremental.hecsDelta)),
+      makeRow("Total Personal Tax Payable", fmtAUD(plan.baseline.totalTax), fmtAUD(plan.combined.totalTax), fmtAUD(plan.incremental.totalTaxDelta), "total-row"),
+      makeRow("Super Fund 15% Tax on Personal Deductible Super (Informational)", fmtAUD(0), fmtAUD(plan.superSummary.superFundTax15), fmtAUD(plan.superSummary.superFundTax15), "sub-row"),
+      makeRow("Net After-Tax Cash Take-Home", fmtAUD(plan.inputs.paygGross - plan.baseline.totalTax), fmtAUD(plan.combined.netAfterTaxTakeHome), fmtAUD(plan.combined.netAfterTaxTakeHome - (plan.inputs.paygGross - plan.baseline.totalTax)), "total-row")
+    );
+  }
+
+  // Event wiring
+  const inputsToWatch = [
+    els.payg, els.abn, els.expenses, els.wfh, els.superAmt, els.invoice,
+    els.hecs, els.cover, els.gst, els.family, els.partner, els.hisaRate, els.months, els.offset
+  ];
+  for (const el of inputsToWatch) {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  }
+
+  document.querySelectorAll("[data-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-preset");
+      if (PRESETS[key]) {
+        writeStateToForm(PRESETS[key]);
+        render();
+      }
+    });
+  });
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    writeStateToForm(DEFAULTS);
+    render();
+  });
+
+  document.getElementById("btn-print").addEventListener("click", () => {
+    window.print();
+  });
+
+  document.getElementById("btn-export-csv").addEventListener("click", () => {
+    const plan = computeCurrentPlan();
+    const esc = (v) => {
+      const s = String(v === null || v === undefined ? "" : v);
+      const safe = /^[\s\t\r]*[=+\-@]/.test(s) ? "'" + s : s;
+      return /[",\n\r]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
+    };
+    const rows = [
+      ["Metric", "PAYG Baseline (AUD)", "Combined (AUD)", "Incremental ABN Impact (AUD)"],
+      ["PAYG Gross Salary", plan.inputs.paygGross, plan.inputs.paygGross, 0],
+      ["Gross ABN Revenue (ex-GST)", 0, plan.abnSummary.abnGross, plan.abnSummary.abnGross],
+      ["ABN Business Expenses", 0, plan.abnSummary.abnExpenses, plan.abnSummary.abnExpenses],
+      ["WFH Deduction ($0.70/hr)", 0, plan.abnSummary.wfhDeduction, plan.abnSummary.wfhDeduction],
+      ["Personal Deductible Super", 0, plan.superSummary.personalDeductibleUsed, plan.superSummary.personalDeductibleUsed],
+      ["Taxable Income", plan.baseline.taxableIncome, plan.combined.taxableIncome, plan.combined.taxableIncome - plan.baseline.taxableIncome],
+      ["HECS/MLS Repayment Income", plan.baseline.repaymentIncome, plan.combined.repaymentIncome, plan.combined.repaymentIncome - plan.baseline.repaymentIncome],
+      ["Income Tax (2026-27)", plan.baseline.incomeTax, plan.combined.incomeTax, plan.incremental.incomeTaxDelta],
+      ["Medicare Levy", plan.baseline.medicareLevy, plan.combined.medicareLevy, plan.incremental.medicareDelta],
+      ["Medicare Levy Surcharge", plan.baseline.mls.amount, plan.combined.mls.amount, plan.incremental.mlsDelta],
+      ["HECS-HELP Repayment", plan.baseline.hecsRepayment, plan.combined.hecsRepayment, plan.incremental.hecsDelta],
+      ["Total Personal Tax", plan.baseline.totalTax, plan.combined.totalTax, plan.incremental.totalTaxDelta],
+      ["HISA Reserve % of ex-GST ABN Gross", "", "", plan.hisaAllocation.reservePercentOfExGstGross + "%"],
+      ["Hnry After-Tax Cost", "", "", plan.hnryComparison.hnryAfterTaxCost],
+      ["DIY HISA/Offset Net Interest", "", "", plan.hnryComparison.hisaNetBenefit],
+      ["DIY + HISA Annual Advantage", "", "", plan.hnryComparison.diyAnnualAdvantage]
+    ];
+    const csv = rows.map((r) => r.map(esc).join(",")).join("\r\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "clearworkings-au-sole-trader-2026-27.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  const saved = loadState();
+  if (saved) writeStateToForm(saved);
+  render();
+}());
+</script>
+</body>
+</html>
