@@ -172,6 +172,28 @@ p:last-child{margin-bottom:0}
   display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
 }
 .mini-foot p{font-size:.9rem;color:var(--body);margin:0;max-width:540px}
+.pdf-preview-wrap{
+  padding:16px 20px 0;background:var(--bg);border-bottom:1px solid var(--border);
+}
+.pdf-preview-img{
+  display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--border);
+  box-shadow:0 4px 16px rgba(22,28,38,.06);
+}
+.diag-box{
+  margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:22px 24px;
+}
+.diag-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.diag-head h3{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;color:var(--ink);margin:0}
+.diag-select{
+  font-size:.92rem;padding:8px 12px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg);color:var(--ink);font-weight:600;max-width:100%;
+}
+.diag-prompt{
+  background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--navy);
+  border-radius:8px;padding:14px 16px;margin:12px 0;font-size:.93rem;color:var(--ink);line-height:1.6;
+}
+.diag-note{font-size:.86rem;color:var(--muted);margin-bottom:14px}
 
 .steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 .step{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}
@@ -318,25 +340,37 @@ footer{
 
     <div class="mini-sample">
       <div class="mini-head">
-        <span>Quick excerpt from the 3-page sample marked paper</span>
+        <span>Actual page preview from the 3-page sample marked paper</span>
         <span>Logarithms &amp; Domain (Score: 2 / 4)</span>
       </div>
-      <div class="mini-body">
-        <div class="mini-pane attempt">
-          <div class="mini-label">Student attempt</div>
-          <p style="margin:0">ln(x² - 4x + 3) = ln(x - 1) + ln(2)<br>
-          x² - 4x + 3 = 2x - 2 &rArr; (x - 1)(x - 5) = 0<br>
-          Therefore <strong>x = 1, 5</strong>.</p>
-        </div>
-        <div class="mini-pane feedback">
-          <div class="mini-label">Marker feedback (-1 mark)</div>
-          <p style="margin:0">Algebra is clean, but <strong>x = 1 is invalid</strong> because ln(0) is undefined. Domain requires x &gt; 3 before combining logs. Only <strong>x = 5</strong> survives. Write the domain constraint on Line 0 before manipulating logs.</p>
-        </div>
+      <div class="pdf-preview-wrap">
+        <a href="sample-marked-paper.pdf" target="_blank" rel="noopener">
+          <img class="pdf-preview-img" src="sample-preview.png" alt="Preview of annotated ClearWorkings sample marked paper showing student working and detailed red-pen style exam deductions">
+        </a>
       </div>
       <div class="mini-foot">
-        <p>Read the full 3-page annotated sample (Calculus, Mathematical Induction Proof, and Physics Dynamics) with full-marks solutions and summary plan.</p>
-        <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">Open Full Sample PDF</a>
+        <p>Submitted student work is marked either directly in handwritten stylus annotation on tablet (returned as a marked PDF) or typeset cleanly like this 3-page sample, with short narrated video/audio walkthroughs added where helpful.</p>
+        <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">Open Full 3-Page PDF</a>
       </div>
+    </div>
+
+    <div class="diag-box" id="free-diagnostic">
+      <div class="diag-head">
+        <h3>Try a free 1-question diagnostic (no past paper needed)</h3>
+        <select id="diag-level" class="diag-select" aria-label="Choose your year level or subject">
+          <option value="y710">Years 7 to 10 Maths</option>
+          <option value="methods" selected>Year 11–12 Maths Methods / Advanced</option>
+          <option value="spec">Year 11–12 Specialist Maths / Ext 1 &amp; 2</option>
+          <option value="physics">Year 11–12 Physics</option>
+          <option value="chembio">Year 11–12 Chemistry / Biology</option>
+          <option value="english">Year 11–12 English / Literature (Essay Map)</option>
+          <option value="uni">1st-Year University Maths / Physics</option>
+          <option value="postmortem">Already have a graded test or PSMT/IA draft?</option>
+        </select>
+      </div>
+      <div class="diag-prompt" id="diag-prompt"></div>
+      <p class="diag-note" id="diag-note"></p>
+      <a class="btn btn-primary" id="diag-mailto" href="mailto:tutoring@clearworkings.com?subject=Free%201-Question%20Diagnostic">Email my attempt for free marking</a>
     </div>
   </div>
 </section>
@@ -374,17 +408,17 @@ footer{
       <div class="price-card featured">
         <div>
           <div class="price-tag">Flexible · Async</div>
-          <h3>Single Paper / Draft</h3>
+          <h3>Single Paper / Draft / Post-Mortem</h3>
           <div class="price-amt">A$50</div>
-          <div class="price-sub">per past paper or ~6 to 8 pages (48 to 72h)</div>
+          <div class="price-sub">per past paper, graded test post-mortem, or PSMT/IA/essay draft (48 to 72h)</div>
           <ul>
-            <li>Detailed exam-standard marking</li>
-            <li>Annotated PDF + short video/audio walkthroughs where needed</li>
+            <li>Detailed exam-standard or rubric marking</li>
+            <li>Annotated PDF + short recorded video/audio recap where needed</li>
             <li>Matched practice sheets from resource library</li>
-            <li>Quick text/email Q&amp;A follow-up included</li>
+            <li>Detailed written notes + quick follow-up Q&amp;A included</li>
           </ul>
         </div>
-        <a class="btn btn-primary" href="#enquire" style="text-align:center">Submit a paper</a>
+        <a class="btn btn-primary" href="#enquire" style="text-align:center">Submit a paper or draft</a>
       </div>
 
       <div class="price-card">
@@ -392,12 +426,12 @@ footer{
           <div class="price-tag">Exam prep · Bundle</div>
           <h3>Exam-Block 4-Pack</h3>
           <div class="price-amt">A$175</div>
-          <div class="price-sub">4 marked papers (use at your own pace)</div>
+          <div class="price-sub">4 marked papers or drafts (use at your own pace)</div>
           <ul>
-            <li>Submit papers anytime across a term or exam block</li>
-            <li>Tracks recurring mark leaks across papers</li>
-            <li>Annotated PDFs + video/audio explanations on tough questions</li>
-            <li>Quick text/email Q&amp;A between papers, no weekly call required</li>
+            <li>Submit papers or drafts anytime across a term or exam block</li>
+            <li>Tracks recurring mark leaks across submissions</li>
+            <li>Annotated PDFs + video/audio walkthroughs on tough concepts</li>
+            <li>Optional 15-minute live wrap-up call (or recorded strategy overview) on recurring patterns</li>
           </ul>
         </div>
         <a class="btn btn-secondary" href="#enquire" style="text-align:center">Enquire about 4-pack</a>
@@ -476,6 +510,66 @@ document.getElementById("copy-email")?.addEventListener("click", async (e) => {
     setTimeout(() => { e.target.textContent = "Copy email"; }, 1800);
   } catch (_) {}
 });
+
+(() => {
+  const PROMPTS = {
+    y710: {
+      prompt: "Years 7 to 10 Maths (3 marks): A rectangle has perimeter 46 cm. Its length is 5 cm more than twice its width. Set up an equation to find the width and length, then calculate its area (show all steps and units).",
+      note: "Write your working on paper closed-book (about 5 minutes), snap a photo, and email it. I will send back annotated marking showing exact exam layout and any hidden slips.",
+      subject: "Free Diagnostic (Years 7-10 Maths)"
+    },
+    methods: {
+      prompt: "Year 11-12 Maths Methods / Advanced (4 marks): Solve ln(x^2 - 5x + 6) = ln(x - 2) + ln(3) for all real x, showing explicit domain checks. Then find the gradient of y = (x^2 - 5x + 6)/(x - 2) at x = 2 and explain what happens on the graph.",
+      note: "Attempt closed-book on paper (about 8 minutes) and email a photo. I will mark it line by line against senior exam rubrics.",
+      subject: "Free Diagnostic (Maths Methods / Advanced)"
+    },
+    spec: {
+      prompt: "Year 11-12 Specialist Maths / Ext 1 & 2 (4 marks): Use mathematical induction to prove that 7^n - 4^n is divisible by 3 for every positive integer n >= 1. State every hypothesis and logical link clearly.",
+      note: "Write out your full proof closed-book and email a photo. I will mark your proof structure, quantifier precision, and exam presentation.",
+      subject: "Free Diagnostic (Specialist / Extension Maths)"
+    },
+    physics: {
+      prompt: "Year 11-12 Physics (4 marks): A 2.5 kg block is released from rest at the top of a rough 30-degree incline of length 4.0 m. If the constant friction force is 6.0 N, draw a labelled free-body diagram and find the speed of the block at the bottom (take g = 9.8 m/s^2).",
+      note: "Show diagram, direction conventions, and significant figures. Email a photo of your working for free exam-style feedback.",
+      subject: "Free Diagnostic (Year 11-12 Physics)"
+    },
+    chembio: {
+      prompt: "Year 11-12 Chemistry or Biology (4 marks): Pick one short-response past-exam question (3 to 4 marks) from your current unit, OR email me your topic name and I will reply with a matched question. Write your answer closed-book and snap a photo.",
+      note: "I check key scientific terminology, cause-and-effect links, and exact syllabus marking criteria.",
+      subject: "Free Diagnostic (Chemistry / Biology)"
+    },
+    english: {
+      prompt: "Year 11-12 English / Literature (Free Essay Map + Paragraph Check): Email your assignment prompt, essay question, or research question along with either (a) one analytical body paragraph you drafted, or (b) your working thesis and 3 dot-point ideas.",
+      note: "I will send back annotated feedback on analysis and clarity plus a structured essay map linking your argument back to the prompt (feedback and structure only; I never write graded essays).",
+      subject: "Free Diagnostic (English / Literature Essay Map)"
+    },
+    uni: {
+      prompt: "1st-Year University Maths / Physics (4 marks): Prove from the epsilon-delta definition that lim_{x -> 3} (x^2 - 2x) = 3, OR email one practice tutorial proof you attempted closed-book.",
+      note: "I mark quantifier order, delta bounds, and proof rigour the way university markers grade exams.",
+      subject: "Free Diagnostic (1st-Year Uni Maths/Physics)"
+    },
+    postmortem: {
+      prompt: "Already have a marked school test, past paper, or PSMT/IA task sheet? Email photos of 1 question where you lost marks (or your investigation task sheet + rough plan) and I will send back a free mini diagnosis of what cost marks and how to fix it.",
+      note: "Zero extra exam sitting required. Great way to spot whether marks are going to conceptual gaps, rubric wording, or exam technique.",
+      subject: "Free Diagnostic (Test Post-Mortem / Draft Check)"
+    }
+  };
+
+  const sel = document.getElementById("diag-level");
+  const pEl = document.getElementById("diag-prompt");
+  const nEl = document.getElementById("diag-note");
+  const aEl = document.getElementById("diag-mailto");
+  if (!sel || !pEl || !nEl || !aEl) return;
+
+  function render() {
+    const item = PROMPTS[sel.value] || PROMPTS.methods;
+    pEl.textContent = item.prompt;
+    nEl.textContent = item.note;
+    aEl.href = "mailto:tutoring@clearworkings.com?subject=" + encodeURIComponent(item.subject);
+  }
+  sel.addEventListener("change", render);
+  render();
+})();
 </script>
 </body>
 </html>
