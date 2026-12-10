@@ -117,6 +117,22 @@ h1{
 }
 .portrait-cap{font-size:.82rem;color:var(--muted);margin-top:10px;line-height:1.4}
 
+.quote-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:24px}
+.quote-card{
+  background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--gold);
+  border-radius:10px;padding:20px 22px;
+}
+.quote-card blockquote{
+  font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.65;color:var(--ink);
+  margin:0 0 10px;
+}
+.quote-meta{font-size:.82rem;color:var(--muted);font-weight:600}
+.ethos-card{
+  background:var(--tint);border:1px solid var(--border);border-radius:10px;padding:20px 22px;
+}
+.ethos-card h3{font-size:.98rem;color:var(--navy);margin-bottom:8px}
+.ethos-card p{font-size:.9rem;color:var(--body);margin:0;line-height:1.6}
+
 section{padding:46px 0;border-top:1px solid var(--border)}
 h2{
   font-family:Georgia,"Times New Roman",serif;
@@ -215,7 +231,7 @@ footer{
 }
 
 @media(max-width:740px){
-  .hero-grid,.mini-body{grid-template-columns:1fr}
+  .hero-grid,.mini-body,.quote-grid{grid-template-columns:1fr}
   .portrait-wrap{display:flex;align-items:center;gap:16px;text-align:left}
   .headshot{width:88px;height:88px}
   .problem-grid,.steps,.pricing-grid{grid-template-columns:1fr}
@@ -261,6 +277,17 @@ footer{
       <div class="portrait-wrap">
         <img class="headshot" src="pfp.jpg" alt="Matthew Lukacs">
         <div class="portrait-cap">Matthew Lukacs<br>Canberra &amp; Online</div>
+      </div>
+    </div>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <blockquote>"Words cannot express the depth of my gratitude for Matt's work with me in Methods, Physics, and English. Not only does Matt have exceptional expertise in a range of subjects, he is intuitive, a great communicator, knows how to restore confidence, and he went above and beyond for me. Thank you, Matt!"</blockquote>
+        <div class="quote-meta">Nic, Year 12 graduate (Mathematical Methods, Physics &amp; English)</div>
+      </div>
+      <div class="ethos-card">
+        <h3>How I actually teach</h3>
+        <p>Good results should not require burning out or giving up sport, music, or the rest of your life. I slow things down step by step using active recall, spaced repetition, and honest exam-style feedback so students understand the material properly and walk into exams calm and confident.</p>
       </div>
     </div>
   </div>
