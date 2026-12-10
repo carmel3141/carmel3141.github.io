@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Australian ETF AMIT &amp; CGT Parcel Calculator | ClearWorkings</title>
+<meta name="description" content="Free browser-local Australian ETF cost-base and CGT calculator. Track buy and DRP parcels, apply annual AMMA AMIT adjustments, and compare FIFO vs Minimise-CGT parcel selection privately.">
+<link rel="canonical" href="https://clearworkings.com/au-cgt.html">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#FAF9F6; --surface:#FFFFFF; --tint:#F2EFE9; --border:#E3DFD6;
+  --ink:#161C26; --body:#353E4D; --muted:#646F80;
+  --navy:#1B365D; --navy-soft:#EEF3F9; --gold:#9E7324;
+  --green:#166534; --green-soft:#F0FDF4; --red:#B42318; --red-soft:#FEF3F2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.55;font-size:15px;
+}
+.container{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1040px;margin:0 auto;padding:12px 20px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.95rem}
+.brand img{width:28px;height:28px;border-radius:6px}
+.nav-links{display:flex;gap:16px;font-size:.88rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+
+header{padding:36px 0 24px}
+.eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--tint);border:1px solid var(--border);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;line-height:1.18;margin-bottom:8px}
+.lead{color:var(--body);max-width:740px;font-size:.98rem;margin-bottom:16px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+button,.file-label{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:7px;font-size:.86rem;font-weight:600;
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;
+}
+button:hover,.file-label:hover{background:var(--tint)}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.primary:hover{opacity:.92;background:var(--navy)}
+button.danger{color:var(--red);border-color:#F3C6C2;background:var(--red-soft)}
+input[type="file"]{display:none}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 20px;margin-bottom:18px}
+.panel h2{font-family:Georgia,"Times New Roman",serif;font-size:1.22rem;margin-bottom:4px}
+.panel-sub{font-size:.86rem;color:var(--muted);margin-bottom:14px}
+
+.form-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.field label{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field input,.field select{
+  width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:6px;
+  font-size:.88rem;background:var(--bg);color:var(--ink);
+}
+.sim-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;margin-bottom:14px}
+.sim-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sim-card{border:1px solid var(--border);border-radius:9px;padding:14px;background:var(--bg)}
+.sim-card.best{border-color:var(--green);background:var(--green-soft)}
+.sim-card .title{font-size:.8rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.sim-card.best .title{color:var(--green)}
+.sim-card .val{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;font-weight:700;margin-bottom:4px}
+.sim-card .meta{font-size:.8rem;color:var(--body)}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.kpi .k{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.kpi .v{font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:700;margin-top:3px}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--bg)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:999px}
+.badge.ok{background:var(--green-soft);color:var(--green);border:1px solid #BBF7D0}
+.badge.wait{background:var(--tint);color:var(--muted);border:1px solid var(--border)}
+.badge.buy{background:var(--navy-soft);color:var(--navy)}
+.badge.amit{background:#FEF9C3;color:#854D0E}
+.badge.sell{background:var(--red-soft);color:var(--red)}
+.del-btn{padding:3px 8px;font-size:.75rem}
+
+.msg{font-size:.86rem;padding:10px 14px;border-radius:8px;margin-bottom:14px;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--red-soft);color:var(--red);border:1px solid #F3C6C2}
+.msg.ok{background:var(--green-soft);color:var(--green);border:1px solid #BBF7D0}
+
+.disclaimer{font-size:.82rem;color:var(--muted);border-left:2px solid var(--gold);padding-left:12px;margin:20px 0}
+footer{padding:26px 0 36px;border-top:1px solid var(--border);color:var(--muted);font-size:.83rem;text-align:center}
+
+@media(max-width:820px){
+  .form-grid,.sim-grid{grid-template-columns:1fr 1fr}
+  .kpi-row,.sim-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt="ClearWorkings logo"><span>ClearWorkings</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="gridgrab.html">GridGrab</a>
+      <a href="tutoring.html">Tutoring</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <header>
+    <span class="eyebrow">100% Browser-Local · No Account · No Uploads</span>
+    <h1>Australian ETF AMIT &amp; CGT Parcel Calculator</h1>
+    <p class="lead">Track ASX ETF buy and DRP parcels, apply annual AMMA AMIT cost-base increases or decreases, compare FIFO vs Minimise-CGT parcel selection before selling, and produce Australian financial-year CGT summaries privately inside your browser.</p>
+    <div class="toolbar">
+      <button type="button" class="primary" id="btn-demo">Load realistic IVV / VAS / AMIT example</button>
+      <label class="file-label" for="csv-input">Import Broker CSV</label>
+      <input type="file" id="csv-input" accept=".csv,text/csv">
+      <button type="button" id="btn-export-csv">Export FY Summary CSV</button>
+      <button type="button" id="btn-save-json">Save Local JSON Backup</button>
+      <label class="file-label" for="json-input">Load JSON Backup</label>
+      <input type="file" id="json-input" accept=".json,application/json">
+      <button type="button" class="danger" id="btn-clear">Clear All</button>
+    </div>
+  </header>
+
+  <div id="status-msg" class="msg"></div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="k">Active Parcels</div><div class="v" id="kpi-parcels">0</div></div>
+    <div class="kpi"><div class="k">Total Adjusted Cost Base</div><div class="v" id="kpi-cost">A$0.00</div></div>
+    <div class="kpi"><div class="k">Cumulative AMIT Net Adj.</div><div class="v" id="kpi-amit">A$0.00</div></div>
+    <div class="kpi"><div class="k">Parcels Eligible for 50% Discount</div><div class="v" id="kpi-disc">0</div></div>
+  </div>
+
+  <!-- ADD EVENT -->
+  <section class="panel">
+    <h2>Add Transaction or Annual AMIT Adjustment</h2>
+    <p class="panel-sub">For AMIT adjustments from your July AMMA statement: enter a negative number for a cost-base net decrease (most common) or a positive number for a cost-base net increase.</p>
+    <form id="event-form" class="form-grid">
+      <div class="field">
+        <label for="f-type">Event Type</label>
+        <select id="f-type">
+          <option value="BUY">BUY</option>
+          <option value="DRP">DRP (Reinvestment)</option>
+          <option value="AMIT">AMIT (Annual AMMA Adj.)</option>
+          <option value="SELL">SELL</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-date">Date</label>
+        <input type="date" id="f-date" required>
+      </div>
+      <div class="field">
+        <label for="f-ticker">ASX Ticker</label>
+        <input type="text" id="f-ticker" placeholder="e.g. IVV" required>
+      </div>
+      <div class="field" id="wrap-units">
+        <label for="f-units">Units</label>
+        <input type="number" id="f-units" step="any" min="0" placeholder="100">
+      </div>
+      <div class="field" id="wrap-price">
+        <label for="f-price" id="lbl-price">Unit Price (AUD)</label>
+        <input type="number" id="f-price" step="any" placeholder="60.00">
+      </div>
+      <div class="field" id="wrap-brok">
+        <label for="f-brok">Brokerage (AUD)</label>
+        <input type="number" id="f-brok" step="any" min="0" value="0">
+      </div>
+      <div class="field" id="wrap-method" style="display:none">
+        <label for="f-method">Parcel Method</label>
+        <select id="f-method">
+          <option value="MIN_CGT">Minimise CGT</option>
+          <option value="FIFO">FIFO</option>
+          <option value="LIFO">LIFO</option>
+        </select>
+      </div>
+      <div class="field">
+        <button type="submit" class="primary" style="width:100%;justify-content:center">Add Event</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PRE-TRADE WHAT-IF SIMULATOR -->
+  <section class="panel">
+    <h2>Pre-Trade "What-If Sell" Parcel Simulator</h2>
+    <p class="panel-sub">Compare estimated taxable capital gain across FIFO, LIFO, and Minimise-CGT before placing a sell order. Does not modify your ledger.</p>
+    <form id="sim-form" class="sim-grid">
+      <div class="field">
+        <label for="s-ticker">Held Ticker</label>
+        <select id="s-ticker"></select>
+      </div>
+      <div class="field">
+        <label for="s-date">Planned Sale Date</label>
+        <input type="date" id="s-date" required>
+      </div>
+      <div class="field">
+        <label for="s-units">Units to Sell</label>
+        <input type="number" id="s-units" step="any" min="0" placeholder="50" required>
+      </div>
+      <div class="field">
+        <label for="s-price">Expected Price (AUD)</label>
+        <input type="number" id="s-price" step="any" min="0" placeholder="72.00" required>
+      </div>
+      <div class="field">
+        <button type="submit" class="primary" style="width:100%;justify-content:center">Compare Methods</button>
+      </div>
+    </form>
+    <div id="sim-results" class="sim-cards"></div>
+  </section>
+
+  <!-- ACTIVE PARCELS -->
+  <section class="panel">
+    <h2>Parcel Cost-Base Register</h2>
+    <p class="panel-sub">Each Buy and DRP parcel keeps its own acquisition date and proportional share of annual AMIT adjustments. Discount eligibility follows the ATO &gt;12-month rule (excluding acquisition and disposal dates).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Parcel</th><th>Ticker</th><th>Type</th><th>Acquired</th>
+            <th class="num">Rem. Units</th><th class="num">Orig. Cost Base</th>
+            <th class="num">AMIT Adj.</th><th class="num">Adj. Cost Base</th>
+            <th class="num">Cost / Unit</th><th>50% Discount Today</th>
+          </tr>
+        </thead>
+        <tbody id="parcels-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FY CGT SUMMARY -->
+  <section class="panel">
+    <h2>Australian Financial Year CGT Summary (1 July to 30 June)</h2>
+    <p class="panel-sub">Follows ATO ordering: capital losses offset undiscounted gains first, then discountable gains before applying the 50% individual CGT discount. Remaining losses carry forward.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Financial Year</th><th class="num">Gross &gt;12m Gains</th>
+            <th class="num">Gross &lt;=12m Gains</th><th class="num">Current Losses</th>
+            <th class="num">Losses Applied</th><th class="num">50% Discount</th>
+            <th class="num">Net Taxable Gain</th><th class="num">Carried Loss</th>
+          </tr>
+        </thead>
+        <tbody id="fy-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EVENTS LOG -->
+  <section class="panel">
+    <h2>Recorded Events</h2>
+    <p class="panel-sub">Broker CSV import accepts standard headers (Date/Trade Date, Type/Side, Ticker/ASX Code, Units/Quantity, Price, Brokerage, AMIT Adjustment) with DD/MM/YYYY or YYYY-MM-DD dates.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Type</th><th>Ticker</th><th class="num">Units</th>
+            <th class="num">Price / AMIT Adj.</th><th class="num">Brokerage</th><th>Method / Note</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="disclaimer"><strong>Scope note:</strong> General calculation utility for Australian individual investors (not personal tax, accounting, or financial advice). Complex corporate actions (demergers, return of capital outside AMIT, wash-sale rules, foreign currency broker accounts) require checking against official ATO guidance or a registered tax agent. All calculations run strictly locally in your browser; no data leaves your device.</p>
+</main>
+
+<footer>
+  <div class="container">© 2026 ClearWorkings (Matthew Lukacs) · Static HTML/JS (no servers, no trackers) · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></div>
+</footer>
+
+<script type="module">
+import { runCgtLedger, simulateSale, isDiscountEligible } from "./js/cgt_engine.js";
+import { importBrokerCsv } from "./js/csv_parser.js";
+
+const STORAGE_KEY = "cw_au_etf_cgt_events_v1";
+let events = [];
+
+const todayISO = new Date().toISOString().slice(0, 10);
+document.getElementById("f-date").value = todayISO;
+document.getElementById("s-date").value = todayISO;
+
+const statusEl = document.getElementById("status-msg");
+function showMsg(text, kind = "ok") {
+  statusEl.textContent = text;
+  statusEl.className = `msg show ${kind}`;
+}
+
+function fmtAUD(n) {
+  const num = Number(n || 0);
+  const sign = num < 0 ? "-" : "";
+  return `${sign}A$${Math.abs(num).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString("en-AU", { maximumFractionDigits: 4 });
+}
+
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(events)); } catch (_) {}
+}
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) events = JSON.parse(raw);
+  } catch (_) {}
+}
+
+function td(text, cls = "") {
+  const el = document.createElement("td");
+  if (cls) el.className = cls;
+  el.textContent = text;
+  return el;
+}
+
+function badgeTd(text, cls) {
+  const el = document.createElement("td");
+  const span = document.createElement("span");
+  span.className = `badge ${cls}`;
+  span.textContent = text;
+  el.appendChild(span);
+  return el;
+}
+
+function render() {
+  saveLocal();
+  const parcelsBody = document.getElementById("parcels-body");
+  const fyBody = document.getElementById("fy-body");
+  const eventsBody = document.getElementById("events-body");
+  const simSelect = document.getElementById("s-ticker");
+  parcelsBody.replaceChildren();
+  fyBody.replaceChildren();
+  eventsBody.replaceChildren();
+
+  let ledger;
+  try {
+    ledger = runCgtLedger(events);
+  } catch (e) {
+    showMsg(e.message, "err");
+    return;
+  }
+
+  if (ledger.warnings.length > 0) {
+    showMsg(ledger.warnings.join(" | "), "err");
+  }
+
+  const activeParcels = ledger.parcels.filter((p) => p.remainingUnits > 1e-7);
+  const totalCost = activeParcels.reduce((s, p) => s + p.adjustedCostBase, 0);
+  const totalAmit = ledger.parcels.reduce((s, p) => s + p.amitAdjustmentsTotal, 0);
+  const discCount = activeParcels.filter((p) => isDiscountEligible(p.acquiredDate, todayISO)).length;
+
+  document.getElementById("kpi-parcels").textContent = String(activeParcels.length);
+  document.getElementById("kpi-cost").textContent = fmtAUD(totalCost);
+  document.getElementById("kpi-amit").textContent = fmtAUD(totalAmit);
+  document.getElementById("kpi-disc").textContent = `${discCount} / ${activeParcels.length}`;
+
+  // Simulator ticker options
+  const prevTicker = simSelect.value;
+  simSelect.replaceChildren();
+  const heldTickers = [...new Set(activeParcels.map((p) => p.ticker))].sort();
+  if (heldTickers.length === 0) {
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "(no held ETFs)";
+    simSelect.appendChild(opt);
+  } else {
+    for (const t of heldTickers) {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      simSelect.appendChild(opt);
+    }
+    if (heldTickers.includes(prevTicker)) simSelect.value = prevTicker;
+  }
+
+  // Parcels table
+  if (ledger.parcels.length === 0) {
+    const tr = document.createElement("tr");
+    const cell = td("No parcels yet. Click 'Load realistic IVV / VAS / AMIT example' or add your first Buy.");
+    cell.colSpan = 10;
+    tr.appendChild(cell);
+    parcelsBody.appendChild(tr);
+  } else {
+    for (const p of ledger.parcels) {
+      const tr = document.createElement("tr");
+      const elig = isDiscountEligible(p.acquiredDate, todayISO);
+      const cbPerUnit = p.remainingUnits > 1e-7 ? p.adjustedCostBase / p.remainingUnits : 0;
+      tr.append(
+        td(p.id),
+        td(p.ticker),
+        badgeTd(p.sourceType, "buy"),
+        td(p.acquiredDate),
+        td(fmtNum(p.remainingUnits), "num"),
+        td(fmtAUD(p.originalCostBase), "num"),
+        td(fmtAUD(p.amitAdjustmentsTotal), "num"),
+        td(fmtAUD(p.adjustedCostBase), "num"),
+        td(p.remainingUnits > 1e-7 ? fmtAUD(cbPerUnit) : "Sold", "num"),
+        badgeTd(p.remainingUnits <= 1e-7 ? "Depleted" : elig ? "Eligible (>12m)" : "Under 12m", elig && p.remainingUnits > 1e-7 ? "ok" : "wait")
+      );
+      parcelsBody.appendChild(tr);
+    }
+  }
+
+  // FY CGT table
+  if (ledger.fySummaries.length === 0) {
+    const tr = document.createElement("tr");
+    const cell = td("No realised disposals or E10 events yet.");
+    cell.colSpan = 8;
+    tr.appendChild(cell);
+    fyBody.appendChild(tr);
+  } else {
+    for (const f of ledger.fySummaries) {
+      const tr = document.createElement("tr");
+      tr.append(
+        td(f.fy),
+        td(fmtAUD(f.grossDiscountableGain), "num"),
+        td(fmtAUD(f.grossUndiscountedGain), "num"),
+        td(fmtAUD(f.currentYearLoss), "num"),
+        td(fmtAUD(f.lossesApplied), "num"),
+        td(fmtAUD(f.cgtDiscountAmount), "num"),
+        td(fmtAUD(f.netTaxableCapitalGain), "num"),
+        td(fmtAUD(f.carriedForwardLoss), "num")
+      );
+      fyBody.appendChild(tr);
+    }
+  }
+
+  // Events table
+  if (events.length === 0) {
+    const tr = document.createElement("tr");
+    const cell = td("No recorded events.");
+    cell.colSpan = 8;
+    tr.appendChild(cell);
+    eventsBody.appendChild(tr);
+  } else {
+    events.forEach((ev, idx) => {
+      const tr = document.createElement("tr");
+      const kindCls = ev.type === "SELL" ? "sell" : ev.type === "AMIT" ? "amit" : "buy";
+      const actCell = document.createElement("td");
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del-btn";
+      del.textContent = "Remove";
+      del.addEventListener("click", () => {
+        events.splice(idx, 1);
+        statusEl.className = "msg";
+        render();
+      });
+      actCell.appendChild(del);
+
+      tr.append(
+        td(ev.date),
+        badgeTd(ev.type, kindCls),
+        td(ev.ticker),
+        td(ev.type === "AMIT" ? "-" : fmtNum(ev.units), "num"),
+        td(ev.type === "AMIT" ? fmtAUD(ev.netAdjustment) : fmtAUD(ev.unitPrice), "num"),
+        td(ev.type === "AMIT" ? "-" : fmtAUD(ev.brokerage || 0), "num"),
+        td(ev.type === "SELL" ? `${ev.method || "FIFO"} ${ev.note || ""}`.trim() : ev.note || ""),
+        actCell
+      );
+      eventsBody.appendChild(tr);
+    });
+  }
+}
+
+// Toggle form fields for AMIT vs BUY/DRP/SELL
+const fType = document.getElementById("f-type");
+function syncFormFields() {
+  const t = fType.value;
+  document.getElementById("wrap-units").style.display = t === "AMIT" ? "none" : "block";
+  document.getElementById("wrap-brok").style.display = t === "AMIT" ? "none" : "block";
+  document.getElementById("wrap-method").style.display = t === "SELL" ? "block" : "none";
+  document.getElementById("lbl-price").textContent = t === "AMIT" ? "Net AMIT Adj. (AUD)" : "Unit Price (AUD)";
+}
+fType.addEventListener("change", syncFormFields);
+syncFormFields();
+
+document.getElementById("event-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  statusEl.className = "msg";
+  const type = fType.value;
+  const date = document.getElementById("f-date").value;
+  const ticker = document.getElementById("f-ticker").value.trim().toUpperCase();
+  if (!date || !ticker) return;
+
+  if (type === "AMIT") {
+    const netAdjustment = Number(document.getElementById("f-price").value);
+    if (!Number.isFinite(netAdjustment)) { showMsg("Enter a valid AMIT adjustment amount.", "err"); return; }
+    events.push({ type: "AMIT", date, ticker, netAdjustment, note: "AMMA statement" });
+  } else {
+    const units = Number(document.getElementById("f-units").value);
+    const unitPrice = Number(document.getElementById("f-price").value);
+    const brokerage = Number(document.getElementById("f-brok").value || 0);
+    if (!(units > 0) || !(unitPrice >= 0)) { showMsg("Enter valid Units and Unit Price.", "err"); return; }
+    const ev = { type, date, ticker, units, unitPrice, brokerage };
+    if (type === "SELL") ev.method = document.getElementById("f-method").value;
+    events.push(ev);
+  }
+  render();
+  showMsg(`Added ${type} event for ${ticker}.`, "ok");
+});
+
+document.getElementById("sim-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const out = document.getElementById("sim-results");
+  out.replaceChildren();
+  const ticker = document.getElementById("s-ticker").value;
+  const date = document.getElementById("s-date").value;
+  const units = Number(document.getElementById("s-units").value);
+  const unitPrice = Number(document.getElementById("s-price").value);
+  if (!ticker || !(units > 0) || !(unitPrice >= 0)) return;
+
+  try {
+    const sim = simulateSale(events, { date, ticker, units, unitPrice, brokerage: 0 });
+    const minVal = Math.min(
+      sim.FIFO.estimatedTaxableForThisSale,
+      sim.LIFO.estimatedTaxableForThisSale,
+      sim.MIN_CGT.estimatedTaxableForThisSale
+    );
+    const labels = { FIFO: "FIFO (Oldest First)", LIFO: "LIFO (Newest First)", MIN_CGT: "Minimise CGT (Optimal)" };
+
+    for (const key of ["FIFO", "LIFO", "MIN_CGT"]) {
+      const r = sim[key];
+      const card = document.createElement("div");
+      card.className = `sim-card${r.estimatedTaxableForThisSale === minVal ? " best" : ""}`;
+
+      const t = document.createElement("div");
+      t.className = "title";
+      t.textContent = labels[key] + (r.estimatedTaxableForThisSale === minVal ? " (Lowest)" : "");
+
+      const v = document.createElement("div");
+      v.className = "val";
+      v.textContent = fmtAUD(r.estimatedTaxableForThisSale);
+
+      const m = document.createElement("div");
+      m.className = "meta";
+      const parcelList = r.matchedParcels.map((p) => `${p.parcelId} (${fmtNum(p.unitsSold)}u)`).join(", ");
+      m.textContent = `Gross gain: ${fmtAUD(r.grossGain)} · Parcels: ${parcelList}`;
+
+      card.append(t, v, m);
+      out.appendChild(card);
+    }
+  } catch (err) {
+    showMsg(err.message, "err");
+  }
+});
+
+document.getElementById("btn-demo").addEventListener("click", () => {
+  events = [
+    { type: "BUY", date: "2024-07-15", ticker: "IVV", units: 60, unitPrice: 54.2, brokerage: 3, note: "Initial parcel" },
+    { type: "DRP", date: "2025-01-18", ticker: "IVV", units: 1.5, unitPrice: 60.4, brokerage: 0, note: "Jan DRP" },
+    { type: "AMIT", date: "2025-06-30", ticker: "IVV", netAdjustment: -38.4, note: "FY25 AMMA decrease" },
+    { type: "BUY", date: "2026-08-12", ticker: "IVV", units: 45, unitPrice: 66.5, brokerage: 3, note: "Top-up parcel" },
+    { type: "BUY", date: "2025-03-10", ticker: "VAS", units: 30, unitPrice: 98.0, brokerage: 3, note: "AU index parcel" },
+    { type: "AMIT", date: "2025-06-30", ticker: "VAS", netAdjustment: -24.0, note: "FY25 AMMA decrease" },
+  ];
+  document.getElementById("s-units").value = "40";
+  document.getElementById("s-price").value = "72.00";
+  render();
+  showMsg("Loaded realistic IVV + VAS + AMIT example. Try clicking 'Compare Methods' in the What-If Sell Simulator.", "ok");
+});
+
+document.getElementById("csv-input").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const { events: imported, errors } = importBrokerCsv(text);
+    events = events.concat(imported);
+    render();
+    showMsg(`Imported ${imported.length} events${errors.length ? ` (${errors.length} skipped: ${errors[0]})` : ""}.`, errors.length ? "err" : "ok");
+  } catch (err) {
+    showMsg(err.message, "err");
+  }
+  e.target.value = "";
+});
+
+document.getElementById("btn-save-json").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(events, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `clearworkings-au-cgt-${todayISO}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.getElementById("json-input").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!Array.isArray(parsed)) throw new Error("Backup JSON must be an array of events.");
+    events = parsed;
+    render();
+    showMsg(`Loaded ${events.length} events from local JSON backup.`, "ok");
+  } catch (err) {
+    showMsg(err.message, "err");
+  }
+  e.target.value = "";
+});
+
+document.getElementById("btn-export-csv").addEventListener("click", () => {
+  const ledger = runCgtLedger(events);
+  const esc = (v) => {
+    const s = String(v ?? "");
+    const safe = /^[\s\t\r]*[=+\-@]/.test(s) ? `'${s}` : s;
+    return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+  };
+  const lines = [
+    ["Financial Year", "Gross >12m Gains", "Gross <=12m Gains", "Current Losses", "Losses Applied", "50% Discount", "Net Taxable Gain", "Carried Loss"].join(","),
+    ...ledger.fySummaries.map((f) =>
+      [f.fy, f.grossDiscountableGain, f.grossUndiscountedGain, f.currentYearLoss, f.lossesApplied, f.cgtDiscountAmount, f.netTaxableCapitalGain, f.carriedForwardLoss].map(esc).join(",")
+    ),
+  ].join("\r\n");
+  const blob = new Blob(["\uFEFF" + lines], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `clearworkings-fy-cgt-summary-${todayISO}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.getElementById("btn-clear").addEventListener("click", () => {
+  events = [];
+  document.getElementById("sim-results").replaceChildren();
+  statusEl.className = "msg";
+  render();
+});
+
+loadLocal();
+render();
+</script>
+</body>
+</html>
