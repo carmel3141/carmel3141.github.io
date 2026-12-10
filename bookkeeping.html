@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="5o-cync7pZ9TCkLiFQROSTggCOWokZoj3xjGIvXw2EQ" />
+<meta name="google-site-verification" content="D5X_A5uB1K72RaUt-dfMg8WPJUKh8UnDLoeZW6gZKAc" />
+<title>Async Bookkeeping &amp; Financial Data Cleanup | ClearWorkings</title>
+<meta name="description" content="Asynchronous bookkeeping, bank and CSV reconciliation, expense categorisation, receipt matching, and accountant-ready workpapers for Australian sole traders, micro-businesses, and tax or BAS practices. Certificate IV (FNS40222), remote from Canberra.">
+<link rel="canonical" href="https://clearworkings.com/bookkeeping.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Asynchronous Bookkeeping & Pre-EOFY Data Cleanup",
+  "serviceType": "Bookkeeping and Financial Data Cleanup",
+  "url": "https://clearworkings.com/bookkeeping.html",
+  "provider": {
+    "@type": "Person",
+    "name": "Matthew Lukacs",
+    "affiliation": "Australian National University"
+  },
+  "areaServed": ["Canberra", "Australia"],
+  "description": "Remote asynchronous bookkeeping, bank and CSV reconciliation, expense categorisation, receipt matching, and accountant-ready workpapers for Australian sole traders, micro-businesses, and accounting or BAS practices. No tax advice, BAS/IAS lodgement, or payroll/STP lodgement."
+}
+</script>
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#FAF9F6; --surface:#FFFFFF; --tint:#F2EFE9; --border:#E3DFD6;
+  --ink:#161C26; --body:#353E4D; --muted:#646F80;
+  --navy:#1B365D; --navy-soft:#EEF3F9; --gold:#9E7324;
+  --green:#166534;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65; font-size:16px;
+}
+.container{max-width:860px;margin:0 auto;padding:0 22px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(250,249,246,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;max-width:860px;margin:0 auto;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.96rem}
+.brand img{width:30px;height:30px;border-radius:6px;object-fit:cover}
+.nav-links{display:flex;gap:18px;font-size:.9rem;align-items:center}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+
+header{padding:60px 0 48px}
+.eyebrow{
+  display:inline-block;font-size:.77rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--gold);background:var(--tint);border:1px solid var(--border);
+  padding:4px 11px;border-radius:999px;margin-bottom:14px;
+}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;letter-spacing:-.02em;line-height:1.18;margin-bottom:14px;max-width:720px}
+.lead{color:var(--body);font-size:1.03rem;max-width:660px;margin-bottom:24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.94rem;border:1px solid var(--border);transition:opacity .15s ease}
+.btn:hover{opacity:.92;text-decoration:none}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-ghost{background:var(--surface);color:var(--ink)}
+
+section{padding:48px 0;border-top:1px solid var(--border)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;letter-spacing:-.015em;margin-bottom:6px}
+.section-sub{color:var(--muted);font-size:.95rem;margin-bottom:24px;max-width:680px}
+p{color:var(--body);margin-bottom:14px}
+p:last-child{margin-bottom:0}
+
+ul.plain{list-style:none;margin:0 0 14px}
+ul.plain li{color:var(--body);padding:10px 0 10px 24px;position:relative;border-bottom:1px solid var(--border)}
+ul.plain li:last-child{border-bottom:none}
+ul.plain li::before{content:"◆";position:absolute;left:2px;top:11px;color:var(--gold);font-size:.66rem}
+ul.plain strong{color:var(--ink);font-weight:600}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px}
+.card h3{font-size:1rem;margin-bottom:7px;color:var(--ink)}
+.card p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+.card .tag{
+  display:inline-block;font-size:.73rem;color:var(--navy);background:var(--navy-soft);
+  border:1px solid #C8D7EC;border-radius:999px;padding:2px 10px;margin-top:12px;font-weight:600;
+}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.price-card.featured{border-color:var(--navy);box-shadow:0 6px 20px rgba(27,54,93,.08)}
+.price-tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin-bottom:6px}
+.price-card h3{font-size:1.02rem;margin-bottom:8px;color:var(--ink)}
+.price-amt{font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:4px}
+.price-sub{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.price-card ul{list-style:none;margin-bottom:4px}
+.price-card li{font-size:.89rem;color:var(--body);padding:5px 0 5px 18px;position:relative;line-height:1.5}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.82rem;font-weight:700;margin-bottom:10px;
+}
+.step h3{font-size:.98rem;margin-bottom:6px;color:var(--ink)}
+.step p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+
+.scope-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:22px;
+}
+.scope{color:var(--body);font-size:.92rem;border-left:3px solid var(--gold);padding-left:14px;margin:0 0 14px;line-height:1.6}
+.scope:last-child{margin-bottom:0}
+.scope strong{color:var(--ink)}
+
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.contact-line{display:flex;gap:12px;align-items:baseline;font-size:.96rem;padding:6px 0;flex-wrap:wrap}
+.contact-line .k{color:var(--muted);min-width:86px;font-size:.88rem}
+.checklist{margin:14px 0 0 20px;color:var(--body);font-size:.92rem}
+.checklist li{margin-bottom:6px}
+.note{color:var(--muted);font-size:.85rem;margin-top:16px}
+
+footer{padding:30px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:.84rem;text-align:center}
+
+@media(max-width:740px){
+  .grid-3,.pricing-grid,.steps{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:1.85rem}
+  .nav-links{gap:13px;font-size:.85rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="ClearWorkings logo">
+      <span>ClearWorkings</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="au-sole-trader.html">Tools</a>
+      <a href="tutoring.html">Tutoring</a>
+      <a href="#enquire">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <span class="eyebrow">Certificate IV in Accounting &amp; Bookkeeping (FNS40222) · Remote Australia-Wide</span>
+    <h1>Asynchronous Bookkeeping &amp; Pre-EOFY Data Cleanup</h1>
+    <p class="lead">Plain, verifiable financial data preparation for Australian sole traders, micro-businesses, and small accounting practices. Send your messy bank CSVs, Stripe or PayPal logs, and unsorted receipts; receive clean, reconciled, accountant-ready ledgers by email without meetings or phone tag.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#enquire">Request a cleanup quote</a>
+      <a class="btn btn-ghost" href="au-sole-trader.html">Free AU Sole Trader Calculator</a>
+    </div>
+  </div>
+</header>
+
+<section id="who-it-is-for">
+  <div class="container">
+    <h2>Who this is for</h2>
+    <div class="section-sub">Focused on file cleanup, reconciliation, and structured workpapers rather than software lock-in or weekly catch-up calls.</div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Sole traders &amp; freelancers</h3>
+        <p>Ideal if you have 6 to 12 months of unsorted bank CSVs, foreign-currency software charges, or missing receipts ahead of MyTax or tax-agent lodgement.</p>
+        <span class="tag">Pre-EOFY Cleanup</span>
+      </div>
+      <div class="card">
+        <h3>Micro-businesses leaving Xero/MYOB</h3>
+        <p>For small operators wanting a clean, verifiable ledger and flexible-cycle monthly or quarterly reconciliations without ongoing software bloat.</p>
+        <span class="tag">Ledger &amp; Reconciliation</span>
+      </div>
+      <div class="card">
+        <h3>Tax accountants &amp; registered BAS agents</h3>
+        <p>Overflow batch cleanup of messy client CSVs and shoebox receipts, delivered as verified workpapers ready for your review and lodgement.</p>
+        <span class="tag">Practice Overflow</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2>Services &amp; flat-fee guide</h2>
+    <div class="section-sub">Fixed quotes confirmed upfront once you share transaction counts and export formats. All amounts in AUD.</div>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div>
+          <div class="price-tag">One-Off Backlog</div>
+          <h3>Sole Trader Cleanup</h3>
+          <div class="price-amt">A$250 to A$600 flat</div>
+          <div class="price-sub">5 to 7 business day async turnaround</div>
+          <ul>
+            <li>Up to 250 transactions: A$250</li>
+            <li>250 to 750 transactions: A$400</li>
+            <li>750 to 1,500 transactions: A$600</li>
+            <li>Bank, card, Stripe, and PayPal exports normalised</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Monthly or Quarterly</div>
+          <h3>Flexible-Cycle Ongoing Bookkeeping</h3>
+          <div class="price-amt">A$150 to A$350 / period</div>
+          <div class="price-sub">Completed within the agreed cycle window</div>
+          <ul>
+            <li>Monthly or quarterly bank and card reconciliation</li>
+            <li>Consistent expense categorisation</li>
+            <li>Receipt matching and gap flagging</li>
+            <li>No fixed weekly meeting schedule</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-tag">B2B Overflow</div>
+          <h3>Accountant &amp; BAS Agent Overflow</h3>
+          <div class="price-amt">A$120 to A$300 / file</div>
+          <div class="price-sub">Repeat batch rates available</div>
+          <ul>
+            <li>Fixed-fee batch normalisation for messy client files</li>
+            <li>Shoebox receipts matched to bank lines</li>
+            <li>Exception and duplicate flagging</li>
+            <li>Workpapers structured for agent review</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deliverables">
+  <div class="container">
+    <h2>What you receive</h2>
+    <div class="section-sub">Every engagement ends with clean files you own outright, formatted for direct inspection or handover to your tax agent.</div>
+    <ul class="plain">
+      <li><strong>Reconciled, accountant-ready ledger (.csv and .xlsx):</strong> Normalised dates, AUD amounts, FX notes on foreign-currency charges, and internal account transfers separated from income and expenses.</li>
+      <li><strong>ATO-aligned expense category summary:</strong> Category totals with transaction counts, gross AUD figures, a GST column where applicable, and business-use deductible totals calculated clearly.</li>
+      <li><strong>Exception &amp; missing-receipt audit report:</strong> A concise list flagging pending settlements, uncategorised items, potential duplicate entries, and transactions missing a vendor tax invoice.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="container">
+    <h2>How it works</h2>
+    <div class="section-sub">Three asynchronous steps from raw exports to verified workpapers.</div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Send your CSV exports and receipt folder</h3>
+        <p>Email your bank or payment-platform CSV exports alongside a folder or archive of receipts, plus a brief note on your business activity.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Python-assisted reconciliation and manual verification</h3>
+        <p>Exports are parsed and normalised programmatically for arithmetic consistency, then reviewed line by line for categorisation, transfers, FX entries, and receipt matches.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Receive your reconciled ledger and exception list</h3>
+        <p>You receive the reconciled CSV/XLSX ledger, category summary, and any flagged items requiring your confirmation before tax-agent or MyTax lodgement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="container">
+    <h2>Scope &amp; compliance</h2>
+    <div class="section-sub">Credentials, working boundaries, and registration details stated plainly.</div>
+    <div class="scope-box">
+      <p class="scope"><strong>Credentials &amp; registration:</strong> Certificate IV in Accounting &amp; Bookkeeping (FNS40222, TAFE, conferred March 2025); Pure Mathematics and Physics at the Australian National University (ANU); ABN 76 803 758 015.</p>
+      <p class="scope"><strong>Service boundaries:</strong> Work is strictly limited to bookkeeping, bank and CSV reconciliation, expense categorisation, receipt matching, data cleanup, and accountant-ready workpapers. ClearWorkings does not provide tax advice and does not lodge BAS, IAS, or payroll/STP returns. Deliverables are prepared to hand straight to your registered tax agent, registered BAS agent, or MyTax.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="container">
+    <h2>Free browser-local Australian tools</h2>
+    <div class="section-sub">Static HTML calculators that run entirely in your browser with no server uploads or tracking.</div>
+    <div class="grid">
+      <div class="card">
+        <h3>AU Sole Trader Tax &amp; HISA Calculator</h3>
+        <p>Browser-local FY 2026-27 ATO sole trader calculator. Combines PAYG and ABN income, HECS, Medicare/MLS, Super, and WFH to estimate per-invoice HISA reserve % and compare Hnry vs DIY. <a href="au-sole-trader.html">Open tool</a></p>
+        <span class="tag">Web Tool · FY 2026-27</span>
+      </div>
+      <div class="card">
+        <h3>AU ETF AMIT &amp; CGT Calculator</h3>
+        <p>Browser-local Australian ETF cost-base and parcel calculator. Tracks Buy and DRP parcels, applies annual AMMA AMIT adjustments, and compares FIFO vs Minimise-CGT privately. <a href="au-cgt.html">Open tool</a></p>
+        <span class="tag">Web Tool · Local-Only</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="container">
+    <h2>Enquire by email</h2>
+    <div class="section-sub">Send the outline below for a fixed-fee quote and current turnaround window.</div>
+    <div class="contact-box">
+      <div class="contact-line"><span class="k">Email</span><a href="mailto:hello@clearworkings.com?subject=Bookkeeping%20%26%20Data%20Cleanup%20Enquiry">hello@clearworkings.com</a></div>
+      <div class="contact-line"><span class="k">Location</span><span>Canberra, Australia (remote across Australia)</span></div>
+      <div class="contact-line"><span class="k">ABN</span><span>76 803 758 015</span></div>
+      <p class="note">To help quote quickly without back-and-forth, please include:</p>
+      <ul class="checklist">
+        <li>Approximate number of transactions or months covered</li>
+        <li>Bank or platform export formats (such as CommBank, Up, Stripe, or PayPal)</li>
+        <li>Your target timeframe</li>
+        <li>Whether you are a sole trader, micro-business, or an accounting/BAS practice</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 ClearWorkings (Matthew Lukacs) · ABN 76 803 758 015 · Static HTML (no trackers or cookies) · <a href="privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>
