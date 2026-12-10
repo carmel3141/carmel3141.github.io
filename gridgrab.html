@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GridGrab | Local Web Table &amp; Grid Exporter for Chrome (CSV / XLSX)</title>
+<meta name="description" content="Export HTML tables, ARIA grids, and modern CSS div tables locally to CSV, Excel (.xlsx), Markdown, or clipboard. Zero cloud tracking and built-in Excel formula-injection protection.">
+<link rel="canonical" href="https://clearworkings.com/gridgrab.html">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+:root{
+  --bg:#FAF9F6; --surface:#FFFFFF; --tint:#F2EFE9; --border:#E3DFD6;
+  --ink:#161C26; --body:#353E4D; --muted:#646F80;
+  --navy:#1B365D; --navy-soft:#EEF3F9; --gold:#9E7324; --green:#166534;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65;font-size:16px;
+}
+.container{max-width:860px;margin:0 auto;padding:0 22px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:10;background:rgba(250,249,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:860px;margin:0 auto;padding:12px 22px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.96rem}
+.brand img{width:30px;height:30px;border-radius:6px}
+.nav-links{display:flex;gap:18px;font-size:.9rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+header{padding:54px 0 42px}
+.eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--tint);border:1px solid var(--border);padding:4px 11px;border-radius:999px;margin-bottom:14px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.15rem;line-height:1.18;margin-bottom:12px}
+.lead{font-size:1.04rem;color:var(--body);max-width:640px;margin-bottom:22px}
+section{padding:42px 0;border-top:1px solid var(--border)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+.card h3{font-size:1rem;margin-bottom:6px}
+.card p{font-size:.9rem;color:var(--body);margin:0}
+ul.sec{list-style:none;margin-top:10px}
+ul.sec li{padding:7px 0 7px 22px;position:relative;color:var(--body);font-size:.94rem}
+ul.sec li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+footer{padding:28px 0 38px;border-top:1px solid var(--border);color:var(--muted);font-size:.84rem;text-align:center}
+@media(max-width:680px){.grid{grid-template-columns:1fr}h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="logo.png" alt="ClearWorkings logo"><span>ClearWorkings</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="tutoring.html">Tutoring</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <span class="eyebrow">Chrome Extension · 100% Local · Manifest V3</span>
+    <h1>GridGrab: Local Table &amp; Grid Exporter</h1>
+    <p class="lead">Extract standard HTML tables, ARIA grids, and modern CSS div tables directly to CSV, native Excel (.xlsx), Markdown, or clipboard. Runs entirely inside your browser tab with no cloud uploads or account required.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>What it handles</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>HTML, ARIA, and CSS div grids</h3>
+        <p>Handles merged colspan and rowspan cells without shifting columns, plus modern dashboard tables built with role="grid" or repeating flex/grid divs.</p>
+      </div>
+      <div class="card">
+        <h3>Native .xlsx, CSV, TSV, Markdown</h3>
+        <p>Exports clean RFC-4180 CSV (with UTF-8 BOM for Excel), native .xlsx workbooks with typed numeric cells, Markdown tables, or direct clipboard paste.</p>
+      </div>
+      <div class="card">
+        <h3>Currency &amp; number cleanup</h3>
+        <p>Optionally converts formatted amounts like $1,250.50 or ($420.25) into real Excel numbers while keeping leading-zero IDs and ISO dates intact.</p>
+      </div>
+      <div class="card">
+        <h3>Multi-page &amp; scroll batching</h3>
+        <p>Capture page 1, advance pagination or scroll, and append batches cleanly with automatic duplicate header removal and overlap deduplication.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Security &amp; privacy architecture</h2>
+    <ul class="sec">
+      <li><strong>No network requests:</strong> Enforced by Manifest V3 Content Security Policy (<code>connect-src 'none'</code>). Table data never leaves your machine.</li>
+      <li><strong>Minimal permissions:</strong> Uses <code>activeTab</code> only (no global "read all websites" host permission). Only reads the current tab after you click the toolbar icon.</li>
+      <li><strong>Spreadsheet formula-injection protection:</strong> On by default. Neutralises hostile cell strings starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> while preserving real negative numbers.</li>
+      <li><strong>Zero tracking or accounts:</strong> No analytics, no cookies, no sign-in wall.</li>
+    </ul>
+    <p style="margin-top:16px;font-size:.9rem;color:var(--muted)">Support: <a href="mailto:support@clearworkings.com">support@clearworkings.com</a> · <a href="privacy.html">Privacy policy</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 ClearWorkings (Matthew Lukacs) · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>
