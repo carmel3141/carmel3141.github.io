@@ -33,6 +33,10 @@ header{padding:54px 0 42px}
 .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);background:var(--tint);border:1px solid var(--border);padding:4px 11px;border-radius:999px;margin-bottom:14px}
 h1{font-family:Georgia,"Times New Roman",serif;font-size:2.15rem;line-height:1.18;margin-bottom:12px}
 .lead{font-size:1.04rem;color:var(--body);max-width:650px;margin-bottom:22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;font-size:.94rem;border:1px solid var(--border);transition:opacity .15s ease}
+.btn:hover{opacity:.92;text-decoration:none}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
 section{padding:42px 0;border-top:1px solid var(--border)}
 h2{font-family:Georgia,"Times New Roman",serif;font-size:1.45rem;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -64,6 +68,9 @@ footer{padding:28px 0 38px;border-top:1px solid var(--border);color:var(--muted)
     <span class="eyebrow">Chrome Extension · 100% Local · Manifest V3</span>
     <h1>ThreadTeX: AI Chat to Markdown, LaTeX &amp; PDF</h1>
     <p class="lead">Export technical conversations from ChatGPT, Claude, and Gemini (plus universal fallback for other web chats) into clean Markdown, compilable LaTeX (.tex), print-ready PDF HTML, or JSON without breaking equations or code blocks.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/threadtex-ai-chat-to-mark/khjnkbhmjhflcbkaabljfeeihmbgmfpc" target="_blank" rel="noopener">Install from Chrome Web Store</a>
+    </div>
   </div>
 </header>
 
@@ -100,7 +107,7 @@ footer{padding:28px 0 38px;border-top:1px solid var(--border);color:var(--muted)
       <li><strong>XSS-safe popup &amp; print output:</strong> Popup renders with zero <code>innerHTML</code>; exported HTML escapes untrusted tags and strips <code>javascript:</code> links.</li>
       <li><strong>Zero accounts or subscriptions:</strong> No sign-in wall, no cloud sync, no analytics.</li>
     </ul>
-    <p style="margin-top:16px;font-size:.9rem;color:var(--muted)">Support: <a href="mailto:support@clearworkings.com">support@clearworkings.com</a> · <a href="privacy.html">Privacy policy</a></p>
+    <p style="margin-top:16px;font-size:.9rem;color:var(--muted)"><a href="https://chromewebstore.google.com/detail/threadtex-ai-chat-to-mark/khjnkbhmjhflcbkaabljfeeihmbgmfpc" target="_blank" rel="noopener">Chrome Web Store listing</a> · Support: <a href="mailto:support@clearworkings.com">support@clearworkings.com</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
 </section>
 
