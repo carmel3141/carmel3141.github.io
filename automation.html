@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="5o-cync7pZ9TCkLiFQROSTggCOWokZoj3xjGIvXw2EQ" />
+<meta name="google-site-verification" content="D5X_A5uB1K72RaUt-dfMg8WPJUKh8UnDLoeZW6gZKAc" />
+<title>Spreadsheet, CSV &amp; Python Automation for Small Businesses | ClearWorkings</title>
+<meta name="description" content="Fixed-scope Python, Excel and Google Sheets automation from Canberra: bank statement PDF or CSV exports reshaped into Xero import format, spreadsheet cleanup, Apps Script, and scientific Python. Quoted from A$300.">
+<link rel="canonical" href="https://clearworkings.com/automation.html">
+<meta property="og:title" content="Spreadsheet, CSV &amp; Python Automation for Small Businesses | ClearWorkings">
+<meta property="og:description" content="Fixed-scope Python, Excel and Google Sheets automation: bank statement PDF or CSV to clean Excel, Xero import CSV preparation, Apps Script, and scientific Python. Quoted from A$300.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clearworkings.com/automation.html">
+<meta property="og:image" content="https://clearworkings.com/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Spreadsheet, CSV and Python Automation",
+  "serviceType": "Fixed-scope spreadsheet, CSV and Python automation",
+  "url": "https://clearworkings.com/automation.html",
+  "provider": {"@type": "Person", "name": "Matthew Lukacs"},
+  "areaServed": ["Canberra", "Australia"],
+  "description": "Fixed-scope Python, Excel and Google Sheets automation for Australian small businesses, accountants and researchers: bank statement PDF or CSV to clean Excel, Xero import CSV preparation, macro replacement, Google Sheets Apps Script, batch client-file processing, and scientific Python."
+}
+</script>
+<style>
+:root{
+  --bg:#FAF9F6; --surface:#FFFFFF; --tint:#F2EFE9; --border:#E3DFD6;
+  --ink:#161C26; --body:#353E4D; --muted:#646F80;
+  --navy:#1B365D; --navy-soft:#EEF3F9; --gold:#9E7324;
+  --green:#166534;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.65; font-size:16px;
+}
+.container{max-width:860px;margin:0 auto;padding:0 22px}
+a{color:var(--navy);text-decoration:none}
+a:hover{text-decoration:underline}
+
+nav{
+  position:sticky;top:0;z-index:10;
+  background:rgba(250,249,246,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;max-width:860px;margin:0 auto;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:.96rem}
+.brand img{width:30px;height:30px;border-radius:6px;object-fit:cover}
+.nav-links{display:flex;gap:18px;font-size:.9rem;align-items:center}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none}
+
+header{padding:60px 0 48px}
+.eyebrow{
+  display:inline-block;font-size:.77rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--gold);background:var(--tint);border:1px solid var(--border);
+  padding:4px 11px;border-radius:999px;margin-bottom:14px;
+}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;letter-spacing:-.02em;line-height:1.18;margin-bottom:14px;max-width:720px}
+.lead{color:var(--body);font-size:1.03rem;max-width:660px;margin-bottom:24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;font-weight:600;font-size:.94rem;border:1px solid var(--border);transition:opacity .15s ease}
+.btn:hover{opacity:.92;text-decoration:none}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-ghost{background:var(--surface);color:var(--ink)}
+
+section{padding:48px 0;border-top:1px solid var(--border)}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;letter-spacing:-.015em;margin-bottom:6px}
+.section-sub{color:var(--muted);font-size:.95rem;margin-bottom:24px;max-width:680px}
+p{color:var(--body);margin-bottom:14px}
+p:last-child{margin-bottom:0}
+
+ul.plain{list-style:none;margin:0 0 14px}
+ul.plain li{color:var(--body);padding:10px 0 10px 24px;position:relative;border-bottom:1px solid var(--border)}
+ul.plain li:last-child{border-bottom:none}
+ul.plain li::before{content:"◆";position:absolute;left:2px;top:11px;color:var(--gold);font-size:.66rem}
+ul.plain strong{color:var(--ink);font-weight:600}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px}
+.card h3{font-size:1rem;margin-bottom:7px;color:var(--ink)}
+.card p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+.card .tag{
+  display:inline-block;font-size:.73rem;color:var(--navy);background:var(--navy-soft);
+  border:1px solid #C8D7EC;border-radius:999px;padding:2px 10px;margin-top:12px;font-weight:600;
+}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:22px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.price-card.featured{border-color:var(--navy);box-shadow:0 6px 20px rgba(27,54,93,.08)}
+.price-tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);margin-bottom:6px}
+.price-card h3{font-size:1.02rem;margin-bottom:8px;color:var(--ink)}
+.price-amt{font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:4px}
+.price-sub{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.price-card ul{list-style:none;margin-bottom:4px}
+.price-card li{font-size:.89rem;color:var(--body);padding:5px 0 5px 18px;position:relative;line-height:1.5}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:20px}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:.82rem;font-weight:700;margin-bottom:10px;
+}
+.step h3{font-size:.98rem;margin-bottom:6px;color:var(--ink)}
+.step p{font-size:.9rem;color:var(--body);margin:0;line-height:1.55}
+
+.scope-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:22px;
+}
+.scope{color:var(--body);font-size:.92rem;border-left:3px solid var(--gold);padding-left:14px;margin:0 0 14px;line-height:1.6}
+.scope:last-child{margin-bottom:0}
+.scope strong{color:var(--ink)}
+
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.contact-line{display:flex;gap:12px;align-items:baseline;font-size:.96rem;padding:6px 0;flex-wrap:wrap}
+.contact-line .k{color:var(--muted);min-width:86px;font-size:.88rem}
+.checklist{margin:14px 0 0 20px;color:var(--body);font-size:.92rem}
+.checklist li{margin-bottom:6px}
+.note{color:var(--muted);font-size:.85rem;margin-top:16px}
+
+footer{padding:30px 0 40px;border-top:1px solid var(--border);color:var(--muted);font-size:.84rem;text-align:center}
+
+@media(max-width:740px){
+  .grid-3,.pricing-grid,.steps{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .grid{grid-template-columns:1fr}
+  h1{font-size:1.85rem}
+  .nav-links{gap:13px;font-size:.85rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="ClearWorkings logo">
+      <span>ClearWorkings</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="bookkeeping.html">Bookkeeping</a>
+      <a href="tutoring.html">Tutoring</a>
+      <a href="#enquire">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="container">
+    <span class="eyebrow">Fixed-Scope Automation · Canberra · Remote Australia-Wide</span>
+    <h1>Spreadsheet, CSV and Python automation</h1>
+    <p class="lead">Fixed-scope scripts and tools for Australian small businesses, accountants and researchers: bank and platform exports reshaped into Xero import format, manual spreadsheet processes replaced with scripts, Google Sheets Apps Script, and scientific Python. Fixed quotes from A$300 once the inputs and outputs are clear.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#enquire">Enquire about a script</a>
+      <a class="btn btn-ghost" href="index.html#work">Profile projects</a>
+    </div>
+  </div>
+</header>
+<section id="examples">
+  <div class="container">
+    <h2>What a fixed-scope script can do</h2>
+    <div class="section-sub">Each job is quoted upfront: send one sample input file and describe the output you want, and get a fixed price and turnaround before any work starts.</div>
+    <div class="grid">
+      <div class="card">
+        <h3>Bank statement PDF or CSV to clean Excel</h3>
+        <p>Turn bank statement PDFs or platform exports into clean CSV or Excel with consistent dates, AUD amounts, readable descriptions, and duplicate rows marked.</p>
+        <span class="tag">Bank Statement to CSV</span>
+      </div>
+      <div class="card">
+        <h3>Xero import CSV preparation</h3>
+        <p>Reshape bank, card, Stripe, PayPal, Square or Afterpay exports into Xero import CSV format, with internal transfers separated and categories ready for review.</p>
+        <span class="tag">Xero Import CSV Format</span>
+      </div>
+      <div class="card">
+        <h3>Excel macro replacement</h3>
+        <p>Replace fragile VBA macros or manual copy-paste routines with a documented script or a simpler workbook formula setup.</p>
+        <span class="tag">Excel Automation</span>
+      </div>
+      <div class="card">
+        <h3>Google Sheets Apps Script</h3>
+        <p>Custom menus, scheduled imports, formatting, and cross-sheet reconciliation inside your own Google account.</p>
+        <span class="tag">Google Sheets Script</span>
+      </div>
+      <div class="card">
+        <h3>Batch client-file processing for practices</h3>
+        <p>Rename, split, merge, validate and summarise a whole folder of client exports in one pass, with a short log of exceptions.</p>
+        <span class="tag">For Accountants</span>
+      </div>
+      <div class="card">
+        <h3>Scientific Python for researchers</h3>
+        <p>Simulations, data analysis, plotting and compiled LaTeX report output with NumPy, SciPy and Matplotlib.</p>
+        <span class="tag">Python Scripting</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="how-it-works">
+  <div class="container">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>Send a sample input and the output you want</h3>
+        <p>One file is enough to scope most jobs. Mask or strip anything sensitive before sending.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Fixed quote and written scope</h3>
+        <p>You get a fixed price, what the script will do, and the turnaround before anything starts.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Script, test, and hand over</h3>
+        <p>The script is tested on your sample, then handed over with the source code, a sample output, and plain-English run instructions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <h2>How pricing works</h2>
+    <div class="section-sub">Fixed quotes in AUD, confirmed before work starts. No subscriptions and no lock-in.</div>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div>
+          <div class="price-tag">Small Utility Script</div>
+          <h3>One input, one output</h3>
+          <div class="price-amt">from A$300</div>
+          <div class="price-sub">Typical turnaround 3 to 7 business days</div>
+          <ul>
+            <li>One input format and one output file</li>
+            <li>Tested on your sample data</li>
+            <li>Source code and run instructions included</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Recurring or Batch</div>
+          <h3>Scheduled or multi-file runs</h3>
+          <div class="price-amt">Fixed quote</div>
+          <div class="price-sub">Quoted once the input files are seen</div>
+          <ul>
+            <li>Folder-wide or scheduled runs</li>
+            <li>Exception log for rows needing a human check</li>
+            <li>Handover notes for whoever runs it next</li>
+          </ul>
+        </div>
+      </div>
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Research &amp; Technical</div>
+          <h3>Scientific Python tooling</h3>
+          <div class="price-amt">Fixed quote</div>
+          <div class="price-sub">For students, researchers and labs</div>
+          <ul>
+            <li>Simulations, analysis and plotting</li>
+            <li>Compiled LaTeX report output where needed</li>
+            <li>Source code and reproducibility notes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="note">Scripts run on your machine or in your own Google account; data is not uploaded to any third-party service. Bookkeeping and BAS-adjacent data work stays within non-BAS scope: no tax advice or BAS lodgement.</p>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="container">
+    <h2>Enquire about a script</h2>
+    <div class="section-sub">Email the outline below for a fixed quote and turnaround.</div>
+    <div class="contact-box">
+      <div class="contact-line"><span class="k">Email</span><a href="mailto:hello@clearworkings.com?subject=Automation%20enquiry">hello@clearworkings.com</a></div>
+      <div class="contact-line"><span class="k">Location</span><span>Canberra, Australia (remote across Australia)</span></div>
+      <div class="contact-line"><span class="k">ABN</span><span>76 803 758 015</span></div>
+      <p class="note">To help quote quickly without back-and-forth, please include:</p>
+      <ul class="checklist">
+        <li>What the input is (bank PDF, CSV, Excel workbook, Google Sheet, or API export)</li>
+        <li>What you want out (CSV or XLSX, monthly report, automated email, plotted figure)</li>
+        <li>Whether it runs once or on a schedule</li>
+        <li>A sample file if you have one, with sensitive details masked or stripped</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 ClearWorkings (Matthew Lukacs) · ABN 76 803 758 015 · <a href="bookkeeping.html">Bookkeeping</a> · <a href="practice-overflow.html">Practice overflow</a> · Static HTML (no trackers or cookies) · <a href="privacy.html">Privacy</a></div>
+</footer>
+</body>
+</html>

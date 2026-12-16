@@ -2,13 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://clearworkings.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://clearworkings.com/tutoring.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://clearworkings.com/bookkeeping.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clearworkings.com/automation.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clearworkings.com/practice-overflow.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://clearworkings.com/au-sole-trader.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://clearworkings.com/au-cgt.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://clearworkings.com/sample-marked-paper.pdf</loc>
@@ -27,27 +52,22 @@
   </url>
   <url>
     <loc>https://clearworkings.com/gridgrab.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://clearworkings.com/threadtex.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://clearworkings.com/au-cgt.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.9</priority>
+    <loc>https://clearworkings.com/sample-bookkeeping/sample-audit-report.pdf</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://clearworkings.com/au-sole-trader.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://clearworkings.com/bookkeeping.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <priority>0.9</priority>
+    <loc>https://clearworkings.com/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.2</priority>
   </url>
 </urlset>
