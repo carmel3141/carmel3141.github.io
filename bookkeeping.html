@@ -356,5 +356,13 @@ footer{padding:30px 0 40px;border-top:1px solid var(--border);color:var(--muted)
 <footer>
   <div class="container">© 2026 ClearWorkings (Matthew Lukacs) · ABN 76 803 758 015 · <a href="practice-overflow.html">Practice overflow</a> · <a href="automation.html">Automation</a> · Static HTML (no trackers or cookies) · <a href="privacy.html">Privacy</a></div>
 </footer>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest('a[href^="mailto:"]');
+  if (a && typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", { event_category: "contact", event_label: a.getAttribute("href").split("?")[0] });
+  }
+});
+</script>
 </body>
 </html>

@@ -655,6 +655,12 @@ document.getElementById("copy-email")?.addEventListener("click", async (e) => {
   sel.addEventListener("change", render);
   render();
 })();
+document.addEventListener("click", function (e) {
+  var a = e.target.closest('a[href^="mailto:"]');
+  if (a && typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", { event_category: "contact", event_label: a.getAttribute("href").split("?")[0] });
+  }
+});
 </script>
 </body>
 </html>
