@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5 Maths &amp; Physics Exam-Marking Traps (IB, A-Level, ATAR)</title>
-<meta name="description" content="Five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams that automated homework solvers miss.">
+<title>Exam-Marking Traps &amp; Interactive Proof Debugger (IB, A-Level, ATAR)</title>
+<meta name="description" content="Interactive KaTeX proof and exam-slip debugger plus five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams.">
 <link rel="canonical" href="https://clearworkings.com/exam-traps.html">
-<meta property="og:title" content="5 Exam-Marking Traps in Senior Maths &amp; Physics (IB, A-Level, AP, ATAR) | ClearWorkings">
-<meta property="og:description" content="Five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams that automated homework solvers miss.">
+<meta property="og:title" content="Exam-Marking Traps &amp; Interactive Proof Debugger (IB, A-Level, AP, ATAR) | ClearWorkings">
+<meta property="og:description" content="Spot the broken step in worked maths and physics solutions with exact IB, A-Level, AP, and ATAR mark deductions and rigorous fixes.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://clearworkings.com/exam-traps.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "5 Exam-Marking Traps in Senior Maths & Physics (IB, A-Level, AP, ATAR)",
-  "description": "Five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams that automated homework solvers miss.",
+  "headline": "Exam-Marking Traps and Interactive Proof Debugger (IB, A-Level, AP, ATAR)",
+  "description": "Interactive KaTeX proof and exam-slip debugger plus five real exam-marking deductions in IB Maths AA, UK A-Level Further Maths, AP Calculus/Physics, and Australian ATAR exams.",
   "datePublished": "2026-12-10",
-  "dateModified": "2026-12-10",
+  "dateModified": "2026-12-17",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://clearworkings.com/exam-traps.html"
@@ -35,6 +35,8 @@
 }
 </script>
 <link rel="icon" href="logo.png" type="image/png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 <style>
 :root{
   --bg:#FAF9F6;
@@ -163,10 +165,142 @@ footer{
   color:var(--muted);font-size:.84rem;text-align:center;
 }
 
+:where(a, button):focus-visible{
+  outline:2px solid var(--navy);
+  outline-offset:3px;
+}
+
+.debugger-top{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;
+}
+.debugger-top p{margin:0;color:var(--muted);font-size:.93rem}
+.debugger-score{
+  font-size:.82rem;font-weight:700;color:var(--navy);background:var(--navy-soft);
+  border:1px solid #C8D7EC;border-radius:999px;padding:5px 12px;white-space:nowrap;
+}
+.debugger-tabs{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;
+}
+.tab-btn{
+  appearance:none;background:var(--surface);color:var(--body);
+  border:1px solid var(--border);border-radius:8px;padding:8px 13px;min-height:40px;
+  font:inherit;font-size:.87rem;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background-color .15s ease,border-color .15s ease,scale .12s ease;
+}
+.tab-btn:hover{border-color:var(--navy);color:var(--ink)}
+.tab-btn:active{scale:.98}
+.tab-btn[aria-pressed="true"]{
+  background:var(--navy);color:#fff;border-color:var(--navy);
+}
+.tab-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;
+}
+.tab-btn[aria-pressed="true"] .tab-dot{background:rgba(255,255,255,.45)}
+.tab-btn.is-solved .tab-dot{background:var(--green)}
+.tab-btn[aria-pressed="true"].is-solved .tab-dot{background:#86EFAC}
+
+.debugger-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+}
+.debugger-head{
+  background:var(--tint);border-bottom:1px solid var(--border);
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.debugger-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.debugger-head h3{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem;margin:0;color:var(--ink)}
+.marks-pill{
+  font-size:.78rem;font-weight:700;color:var(--gold);background:var(--surface);
+  border:1px solid var(--border);border-radius:999px;padding:3px 10px;
+}
+.debugger-body{padding:20px;display:flex;flex-direction:column;gap:16px}
+.debugger-prompt{
+  background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:13px 15px;
+  font-size:.96rem;color:var(--ink);
+}
+.prompt-label{
+  font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);display:block;margin-bottom:4px;
+}
+.debugger-hint{font-size:.86rem;color:var(--muted);margin:0}
+
+.proof-lines{display:flex;flex-direction:column;gap:8px}
+.proof-line{
+  appearance:none;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--border);border-radius:9px;padding:12px 14px;min-height:48px;
+  font:inherit;color:var(--ink);cursor:pointer;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+  transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease,scale .12s ease;
+}
+.proof-line:hover{border-color:var(--navy);box-shadow:0 2px 8px rgba(22,28,38,.06)}
+.proof-line:active{scale:.992}
+.proof-line.is-active{box-shadow:0 0 0 2px rgba(27,54,93,.18)}
+.proof-line.is-valid{background:var(--green-soft);border-color:#86EFAC}
+.proof-line.is-broken{background:var(--red-soft);border-color:#F3C6C2}
+
+.line-num{
+  font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--muted);white-space:nowrap;
+}
+.line-math{overflow-x:auto;padding:2px 0;font-size:1.02rem;line-height:1.5}
+.line-math .katex-display{margin:0;text-align:left}
+.line-badge{
+  font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--border);color:var(--muted);background:var(--bg);white-space:nowrap;
+}
+.proof-line.is-valid .line-badge{color:var(--green);border-color:#BBF7D0;background:#fff}
+.proof-line.is-broken .line-badge{color:var(--red);border-color:#F3C6C2;background:#fff}
+
+.debugger-feedback{
+  border-radius:9px;padding:15px 16px;border:1px solid var(--border);background:var(--bg);
+  font-size:.93rem;line-height:1.6;
+}
+.debugger-feedback.state-valid{background:var(--green-soft);border-color:#BBF7D0}
+.debugger-feedback.state-broken{background:var(--red-soft);border-color:#F3C6C2}
+.fb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.fb-status{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.state-valid .fb-status{color:var(--green)}
+.state-broken .fb-status{color:var(--red)}
+.fb-deduction{
+  font-size:.79rem;font-weight:700;color:var(--red);background:#fff;
+  border:1px solid #F3C6C2;border-radius:999px;padding:2px 10px;
+}
+.fb-explain{color:var(--body);margin:0}
+.fix-box{
+  margin-top:12px;background:#fff;border:1px solid #BBF7D0;border-left:4px solid var(--green);
+  border-radius:7px;padding:12px 14px;
+}
+.fix-label{
+  display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--green);margin-bottom:6px;
+}
+.fix-math{overflow-x:auto;font-size:1rem;color:var(--ink);margin-bottom:6px}
+.fix-note{font-size:.89rem;color:var(--body);margin:0}
+
+.debugger-actions{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding-top:4px;
+}
+.debugger-actions-left{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sm{padding:8px 14px;font-size:.86rem;border-radius:7px;cursor:pointer;font-family:inherit}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+
+.debugger-subcta{
+  margin-top:14px;background:var(--navy-soft);border:1px solid #C8D7EC;border-radius:10px;
+  padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:.9rem;color:var(--body);
+}
+.debugger-subcta strong{color:var(--ink)}
+.debugger-subcta-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
 @media(max-width:740px){
   h1{font-size:1.75rem}
   .nav-links .hide-sm{display:none}
-  .trap-body{padding:16px}
+  .trap-body,.debugger-body{padding:16px}
+  .proof-line{grid-template-columns:1fr auto;gap:8px 12px}
+  .line-num{grid-column:1 / 2}
+  .line-badge{grid-column:2 / 3;grid-row:1 / 2}
+  .line-math{grid-column:1 / -1}
 }
 </style>
 </head>
@@ -188,14 +322,65 @@ footer{
 
 <header>
   <div class="container">
-    <span class="eyebrow">Exam-Marking Guide · Maths &amp; Physics</span>
+    <span class="eyebrow">Interactive Proof Debugger &amp; Marking Guide · Maths &amp; Physics</span>
     <h1>5 Exam-Marking Traps in Senior Maths &amp; Physics (IB, A-Level, AP, ATAR)</h1>
-    <p class="lead">Capable students routinely score 85 to 95% on weekly homework, then drop 15 to 30% on senior closed-book exams across IB Diploma (HL/SL Maths AA and Physics), UK A-Level and Further Maths, AP Calculus and Physics, and Australian ATAR courses (NSW HSC, VCE, QCE, and ACT). Most of those lost marks do not come from not knowing the syllabus. They come from missing proof boundaries, silent algebraic shortcuts, and habits built while checking worked examples or AI hints at home.</p>
+    <p class="lead">Capable students routinely score 85 to 95% on weekly homework, then drop 15 to 30% on senior closed-book exams across IB Diploma (HL/SL Maths AA and Physics), UK A-Level and Further Maths, AP Calculus and Physics, and Australian ATAR courses (NSW HSC, VCE, QCE, and ACT). Most of those lost marks come from missing proof boundaries, silent algebraic shortcuts, and habits built while checking worked examples or AI hints at home.</p>
     <p class="meta-line">By Matthew Lukacs (Pure Mathematics &amp; Physics, ANU) · ClearWorkings · Updated December 2026</p>
   </div>
 </header>
 
-<section>
+<main>
+<section id="debugger">
+  <div class="container">
+    <div class="debugger-top">
+      <div>
+        <h2>Spot the Proof or Exam Slip</h2>
+        <p>Each solution below looks neat at a glance, then drops real marks on senior papers. Click any line to inspect whether it is valid or the broken step.</p>
+      </div>
+      <div class="debugger-score" id="debugger-score" aria-live="polite">0 of 5 slips found</div>
+    </div>
+
+    <div class="debugger-tabs" id="debugger-tabs" role="group" aria-label="Choose a worked solution"></div>
+
+    <div class="debugger-card" id="debugger-card">
+      <div class="debugger-head">
+        <div class="debugger-head-left">
+          <span class="trap-num" id="dbg-curriculum"></span>
+          <h3 id="dbg-title"></h3>
+        </div>
+        <span class="marks-pill" id="dbg-marks"></span>
+      </div>
+      <div class="debugger-body">
+        <div class="debugger-prompt">
+          <span class="prompt-label">Exam question</span>
+          <div id="dbg-question"></div>
+        </div>
+        <p class="debugger-hint">Click any line in the student's working below to check it against IB, A-Level, AP, and ATAR marking rubrics:</p>
+        <div class="proof-lines" id="dbg-lines"></div>
+        <div class="debugger-feedback" id="dbg-feedback" aria-live="polite">
+          <p class="fb-explain">Select any line above to see whether it is valid or where examiners deduct marks.</p>
+        </div>
+        <div class="debugger-actions">
+          <div class="debugger-actions-left">
+            <button type="button" class="btn btn-secondary btn-sm" id="dbg-reset">Reset question</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="dbg-reveal">Reveal broken step</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="dbg-next">Next question -&gt;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="debugger-subcta">
+      <div><strong>Want your own working checked line by line?</strong> Send 1 question for a free diagnostic mark-up, or submit a full paper for A$40-A$50 written marking (48 to 72h turnaround).</div>
+      <div class="debugger-subcta-links">
+        <a class="btn btn-primary btn-sm" href="tutoring.html#free-diagnostic">Free 1-question diagnostic</a>
+        <a class="btn btn-secondary btn-sm" href="tutoring.html#pricing">Written marking (A$40-A$50)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="traps">
   <div class="container">
     <div class="trap-list">
 
@@ -313,18 +498,454 @@ footer{
     <div class="cta-box">
       <div class="cta-copy">
         <h2>See what line-by-line exam marking looks like</h2>
-        <p>Compare your working against real examiner deductions before your next assessment. Inspect a 3-page annotated sample PDF, print the <a href="proof-checklist.html">1-page proof &amp; exam-rubric checklist</a>, or try one closed-book diagnostic question marked free.</p>
+        <p>Compare your working against real examiner deductions before your next assessment. Inspect the 3-page annotated sample PDF, print the <a href="proof-checklist.html">1-page proof &amp; exam-rubric checklist</a>, try a free 1-question diagnostic, or book written paper marking (A$40 for active 1-on-1 students, A$50 standalone).</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">See a 3-page annotated marking sample</a>
-        <a class="btn btn-secondary" href="tutoring.html#free-diagnostic">Try a free 1-question diagnostic</a>
+        <a class="btn btn-primary" href="tutoring.html#free-diagnostic">Try a free 1-question diagnostic</a>
+        <a class="btn btn-secondary" href="tutoring.html#pricing">Written marking (A$40-A$50)</a>
+        <a class="btn btn-secondary" href="sample-marked-paper.pdf" target="_blank" rel="noopener">Sample marked PDF</a>
       </div>
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="container">© 2026 ClearWorkings · Matt's Tutoring (Matthew Lukacs) · Static HTML (no trackers or cookies) · <a href="index.html">Main site</a> · <a href="tutoring.html">Tutoring</a> · <a href="proof-checklist.html">Proof checklist</a> · <a href="privacy.html">Privacy</a></div>
 </footer>
+
+<script>
+(function () {
+  const PROBLEMS = [
+    {
+      id: "log-domain",
+      tabLabel: "1. Log Domain",
+      curriculum: "IB AA HL · ATAR Methods · A-Level",
+      title: "Logarithm equation and extraneous root",
+      marks: "4 marks",
+      questionParts: [
+        { type: "text", value: "Solve " },
+        { type: "math", tex: "\\ln(x^2 - 4x + 3) = \\ln(x - 1) + \\ln(2)", fallback: "ln(x^2 - 4x + 3) = ln(x - 1) + ln(2)" },
+        { type: "text", value: " for all real " },
+        { type: "math", tex: "x", fallback: "x" },
+        { type: "text", value: "." }
+      ],
+      brokenIndex: 3,
+      deduction: "-1 mark (final accuracy mark A1 withheld: 3/4)",
+      whyBroken: "Combining logarithms or dropping ln widens the equation's domain. At x = 1, both ln(x - 1) and ln(x^2 - 4x + 3) evaluate to ln(0), which is undefined in the real numbers. IB Maths AA, ATAR Methods (VCE/HSC/ACT), and A-Level Pure markschemes require explicitly rejecting x = 1.",
+      fixTex: "\\text{Domain: } x - 1 > 0 \\text{ and } (x-1)(x-3) > 0 \\implies x > 3. \\quad \\therefore x = 1 \\text{ is rejected, giving } x = 5 \\text{ only.}",
+      fixFallback: "Domain: x - 1 > 0 and (x - 1)(x - 3) > 0 => x > 3. Therefore x = 1 is rejected, giving x = 5 only.",
+      fixNote: "Write the domain inequality on line 1 before touching the algebra, then explicitly reject invalid candidate roots at the end.",
+      lines: [
+        {
+          tex: "\\ln(x^2 - 4x + 3) = \\ln(2(x - 1))",
+          fallback: "ln(x^2 - 4x + 3) = ln(2(x - 1))",
+          validReason: "Valid log law on the shared domain (x > 3): ln(A) + ln(B) = ln(AB). Keep going to see where the domain check is missed."
+        },
+        {
+          tex: "x^2 - 4x + 3 = 2x - 2",
+          fallback: "x^2 - 4x + 3 = 2x - 2",
+          validReason: "Valid: ln is strictly increasing (one-to-one) on (0, infinity), so equal logarithms imply equal arguments wherever both sides are defined."
+        },
+        {
+          tex: "x^2 - 6x + 5 = 0 \\implies (x - 1)(x - 5) = 0",
+          fallback: "x^2 - 6x + 5 = 0 => (x - 1)(x - 5) = 0",
+          validReason: "Valid algebra: collecting all terms onto one side and factorising gives the two candidate roots x = 1 and x = 5."
+        },
+        {
+          tex: "\\text{Therefore } x = 1 \\text{ or } x = 5.",
+          fallback: "Therefore x = 1 or x = 5."
+        }
+      ]
+    },
+    {
+      id: "induction-circular",
+      tabLabel: "2. Induction",
+      curriculum: "IB AA HL · A-Level Further · Specialist",
+      title: "Induction step assuming the conclusion",
+      marks: "5 marks",
+      questionParts: [
+        { type: "text", value: "Prove by mathematical induction that " },
+        { type: "math", tex: "\\sum_{r=1}^{n} r(r+1) = \\frac{n(n+1)(n+2)}{3}", fallback: "sum_{r=1}^n r(r+1) = n(n+1)(n+2)/3" },
+        { type: "text", value: " for all integers " },
+        { type: "math", tex: "n \\ge 1", fallback: "n >= 1" },
+        { type: "text", value: "." }
+      ],
+      brokenIndex: 2,
+      deduction: "-3 marks (0 for inductive step and reasoning mark withheld: 2/5)",
+      whyBroken: "Line 3 writes the unproved P(k + 1) target equation as an equality before proving it. Working from both sides of the target statement assumes the conclusion you are asked to prove. Senior rubrics (IB AA HL, A-Level Further Maths, NSW Ext 1/2, VCE/QCE Specialist) award 0 marks for a circular inductive step.",
+      fixTex: "\\text{LHS}_{k+1} = \\sum_{r=1}^{k} r(r+1) + (k+1)(k+2) = \\frac{k(k+1)(k+2)}{3} + (k+1)(k+2) = \\frac{(k+1)(k+2)(k+3)}{3} = \\text{RHS}_{k+1}",
+      fixFallback: "LHS_{k+1} = sum_{r=1}^k r(r+1) + (k+1)(k+2) = k(k+1)(k+2)/3 + (k+1)(k+2) = (k+1)(k+2)(k+3)/3 = RHS_{k+1}",
+      fixNote: "Start strictly from LHS alone, substitute P(k) clearly, and factorise until you reach RHS.",
+      lines: [
+        {
+          tex: "\\text{Base case } n = 1:\\; \\text{LHS} = 1(2) = 2,\\; \\text{RHS} = \\frac{1(2)(3)}{3} = 2.\\; P(1)\\text{ holds.}",
+          fallback: "Base case n = 1: LHS = 1(2) = 2, RHS = 1(2)(3)/3 = 2. P(1) holds.",
+          validReason: "Valid base case: LHS and RHS are evaluated separately at n = 1 and shown to be equal."
+        },
+        {
+          tex: "\\text{Assume } P(k) \\text{ holds for some } k \\in \\mathbb{Z}^+:\\; \\sum_{r=1}^{k} r(r+1) = \\frac{k(k+1)(k+2)}{3}.",
+          fallback: "Assume P(k) holds for some k >= 1: sum_{r=1}^k r(r+1) = k(k+1)(k+2)/3.",
+          validReason: "Valid inductive hypothesis: it fixes a specific positive integer k >= 1 rather than assuming P(k) for all k."
+        },
+        {
+          tex: "\\text{For } n = k+1:\\; \\sum_{r=1}^{k} r(r+1) + (k+1)(k+2) = \\frac{(k+1)(k+2)(k+3)}{3}",
+          fallback: "For n = k+1: sum_{r=1}^k r(r+1) + (k+1)(k+2) = (k+1)(k+2)(k+3)/3"
+        },
+        {
+          tex: "\\frac{k(k+1)(k+2)}{3} + (k+1)(k+2) = (k+1)(k+2)\\!\\left(\\frac{k}{3} + 1\\right) = \\frac{(k+1)(k+2)(k+3)}{3}",
+          fallback: "k(k+1)(k+2)/3 + (k+1)(k+2) = (k+1)(k+2)(k/3 + 1) = (k+1)(k+2)(k+3)/3",
+          validReason: "The algebraic factorisation on this line is true, which is why the proof looks convincing. The logical error happened on Line 3, where the k + 1 equality was assumed before simplifying."
+        },
+        {
+          tex: "\\text{Since } P(1) \\text{ holds and } P(k) \\implies P(k+1),\\; P(n) \\text{ is true for all } n \\in \\mathbb{Z}^+.",
+          fallback: "Since P(1) holds and P(k) => P(k+1), P(n) is true for all integers n >= 1.",
+          validReason: "Valid closing statement linking the base case and inductive step to all integers n >= 1 (once Line 3 is written one-sidedly)."
+        }
+      ]
+    },
+    {
+      id: "incline-normal",
+      tabLabel: "3. Incline Friction",
+      curriculum: "IB Physics · AP Physics · ATAR Physics",
+      title: "Normal force omitted on an inclined plane",
+      marks: "4 marks",
+      questionParts: [
+        { type: "text", value: "A " },
+        { type: "math", tex: "4.0\\text{ kg}", fallback: "4.0 kg" },
+        { type: "text", value: " block slides down a rough ramp inclined at " },
+        { type: "math", tex: "30^\\circ", fallback: "30 degrees" },
+        { type: "text", value: " with " },
+        { type: "math", tex: "\\mu_k = 0.25", fallback: "mu_k = 0.25" },
+        { type: "text", value: " (" },
+        { type: "math", tex: "g = 9.8\\text{ m s}^{-2}", fallback: "g = 9.8 m/s^2" },
+        { type: "text", value: "). Taking down the slope as positive, find its acceleration " },
+        { type: "math", tex: "a", fallback: "a" },
+        { type: "text", value: "." }
+      ],
+      brokenIndex: 1,
+      deduction: "-2 marks (wrong normal force expression and downstream value: 2/4)",
+      whyBroken: "On an inclined plane, the normal reaction perpendicular to the surface is N = mg cos(30 deg), not mg. Using f_k = mu_k mg skips resolving forces perpendicular to the slope and drops the cos(30 deg) factor. Examiners deduct 1 mark for the incorrect friction force and 1 accuracy mark downstream (sometimes allowing 1 follow-through mark).",
+      fixTex: "N = mg\\cos 30^\\circ \\implies f_k = \\mu_k mg\\cos 30^\\circ \\approx 8.49\\text{ N},\\quad a = g(\\sin 30^\\circ - \\mu_k\\cos 30^\\circ) \\approx 2.78\\text{ m s}^{-2}\\text{ down slope.}",
+      fixFallback: "N = mg cos(30) => f_k = mu_k mg cos(30) = 8.49 N, so a = g(sin 30 - mu_k cos 30) = 2.78 m/s^2 down the slope.",
+      fixNote: "Sketch a labelled free-body diagram and write sum(F_perp) = 0 -> N = mg cos(theta) before computing friction.",
+      lines: [
+        {
+          tex: "F_{g,\\parallel} = mg\\sin 30^\\circ = 4.0(9.8)(0.5) = 19.6\\text{ N}",
+          fallback: "F_{g,||} = mg sin(30) = 4.0(9.8)(0.5) = 19.6 N",
+          validReason: "Valid: the component of weight parallel to the incline (down the slope) is mg sin(30 deg) = 19.6 N."
+        },
+        {
+          tex: "f_k = \\mu_k m g = 0.25(4.0)(9.8) = 9.8\\text{ N}",
+          fallback: "f_k = mu_k m g = 0.25(4.0)(9.8) = 9.8 N"
+        },
+        {
+          tex: "F_{\\text{net}} = F_{g,\\parallel} - f_k = 19.6 - 9.8 = 9.8\\text{ N}",
+          fallback: "F_net = F_{g,||} - f_k = 19.6 - 9.8 = 9.8 N",
+          validReason: "The sign convention here is consistent (down-slope minus opposing friction), though the 9.8 N friction number was inherited from the missing cos(30 deg) on Line 2."
+        },
+        {
+          tex: "a = \\frac{F_{\\text{net}}}{m} = \\frac{9.8}{4.0} = 2.45\\text{ m s}^{-2}\\text{ down the slope}",
+          fallback: "a = F_net / m = 9.8 / 4.0 = 2.45 m/s^2 down the slope",
+          validReason: "Applying a = F_net / m with SI units and direction is good exam technique; the final value is only off because of the normal-force error on Line 2."
+        }
+      ]
+    },
+    {
+      id: "improper-integral",
+      tabLabel: "4. Improper Integral",
+      curriculum: "AP Calc BC · A-Level Further · 1st-Year Uni",
+      title: "Applying FTC across an infinite discontinuity",
+      marks: "3 marks",
+      questionParts: [
+        { type: "text", value: "Evaluate " },
+        { type: "math", tex: "\\int_{-1}^{2} \\frac{1}{x^2}\\,dx", fallback: "integral_{-1}^2 (1/x^2) dx" },
+        { type: "text", value: " or state if it diverges." }
+      ],
+      brokenIndex: 1,
+      deduction: "-2 to -3 marks (invalid FTC across x = 0: 0/3 or 1/3 for antiderivative only)",
+      whyBroken: "The integrand 1/x^2 has a vertical asymptote at x = 0 inside [-1, 2], so it is not continuous on the closed interval. The Fundamental Theorem of Calculus cannot be applied directly across [-1, 2]. AP Calculus BC, A-Level Further Maths, and university calculus rubrics award at most 1 mark for the antiderivative -1/x and 0 for plugging in [-1, 2].",
+      fixTex: "\\int_{-1}^{2} x^{-2}\\,dx = \\lim_{a\\to 0^-}\\left[-\\frac{1}{x}\\right]_{-1}^{a} + \\lim_{b\\to 0^+}\\left[-\\frac{1}{x}\\right]_{b}^{2} = \\lim_{a\\to 0^-}\\left(-\\frac{1}{a} - 1\\right) + \\cdots = +\\infty\\;\\text{(diverges)}",
+      fixFallback: "Split at x = 0: lim_{a->0^-} [-1/x]_{-1}^a + lim_{b->0^+} [-1/x]_b^2. Since lim_{a->0^-} (-1/a - 1) = +infinity, the integral diverges.",
+      fixNote: "Always scan the interval of integration for zeros in the denominator before writing F(b) - F(a). Also check physical sanity: 1/x^2 >= 0 cannot integrate to a negative number.",
+      lines: [
+        {
+          tex: "\\text{Antiderivative (for } x \\ne 0\\text{): } \\int x^{-2}\\,dx = -\\frac{1}{x} + C",
+          fallback: "Antiderivative (for x != 0): integral x^(-2) dx = -1/x + C",
+          validReason: "Valid antiderivative on any interval not containing x = 0."
+        },
+        {
+          tex: "\\int_{-1}^{2} \\frac{1}{x^2}\\,dx = \\left[-\\frac{1}{x}\\right]_{-1}^{2}",
+          fallback: "integral_{-1}^2 (1/x^2) dx = [-1/x]_{-1}^2"
+        },
+        {
+          tex: "= \\left(-\\frac{1}{2}\\right) - \\left(1\\right) = -\\frac{3}{2}",
+          fallback: "= (-1/2) - (1) = -3/2",
+          validReason: "The endpoint subtraction itself is arithmetically right, and getting -3/2 for a positive integrand 1/x^2 > 0 is the warning sign that Line 2 applied FTC illegally across the asymptote at x = 0."
+        }
+      ]
+    },
+    {
+      id: "trig-division",
+      tabLabel: "5. Trig Factoring",
+      curriculum: "IB AA · A-Level Pure · ATAR Methods",
+      title: "Dividing by a variable expression (lost roots)",
+      marks: "4 marks",
+      questionParts: [
+        { type: "text", value: "Solve " },
+        { type: "math", tex: "\\sin(2x) = \\sin(x)", fallback: "sin(2x) = sin(x)" },
+        { type: "text", value: " for " },
+        { type: "math", tex: "x \\in [0, 2\\pi]", fallback: "x in [0, 2pi]" },
+        { type: "text", value: "." }
+      ],
+      brokenIndex: 1,
+      deduction: "-2 marks (1 method/division mark + 1 accuracy mark for missing roots: 2/4)",
+      whyBroken: "Dividing both sides by sin(x) silently assumes sin(x) is non-zero, discarding every solution where sin(x) = 0 (namely x = 0, pi, 2pi). Across IB AA, A-Level Pure, and ATAR Methods, cancelling a variable factor in an equation loses both the method check and the accuracy mark for the omitted roots.",
+      fixTex: "2\\sin x\\cos x - \\sin x = 0 \\implies \\sin x(2\\cos x - 1) = 0 \\implies x \\in \\left\\{0,\\; \\frac{\\pi}{3},\\; \\pi,\\; \\frac{5\\pi}{3},\\; 2\\pi\\right\\}",
+      fixFallback: "2 sin(x) cos(x) - sin(x) = 0 => sin(x)(2 cos(x) - 1) = 0 => x in {0, pi/3, pi, 5pi/3, 2pi}",
+      fixNote: "Never divide an equation by a variable expression unless you prove it cannot be zero. Bring all terms to one side and factorise instead.",
+      lines: [
+        {
+          tex: "2\\sin(x)\\cos(x) = \\sin(x)",
+          fallback: "2 sin(x) cos(x) = sin(x)",
+          validReason: "Valid double-angle identity: sin(2x) = 2 sin(x) cos(x)."
+        },
+        {
+          tex: "2\\cos(x) = 1 \\quad \\text{(dividing both sides by } \\sin x\\text{)}",
+          fallback: "2 cos(x) = 1 (dividing both sides by sin x)"
+        },
+        {
+          tex: "\\cos(x) = \\frac{1}{2}",
+          fallback: "cos(x) = 1/2",
+          validReason: "Valid rearrangement of Line 2, though it only keeps the cos(x) = 1/2 branch and misses sin(x) = 0."
+        },
+        {
+          tex: "x = \\frac{\\pi}{3},\\; \\frac{5\\pi}{3}",
+          fallback: "x = pi/3, 5pi/3",
+          validReason: "These two roots are valid solutions on [0, 2pi], but x = 0, pi, and 2pi were already dropped on Line 2."
+        }
+      ]
+    }
+  ];
+
+  const tabsEl = document.getElementById("debugger-tabs");
+  const scoreEl = document.getElementById("debugger-score");
+  const curriculumEl = document.getElementById("dbg-curriculum");
+  const titleEl = document.getElementById("dbg-title");
+  const marksEl = document.getElementById("dbg-marks");
+  const questionEl = document.getElementById("dbg-question");
+  const linesEl = document.getElementById("dbg-lines");
+  const feedbackEl = document.getElementById("dbg-feedback");
+  const resetBtn = document.getElementById("dbg-reset");
+  const revealBtn = document.getElementById("dbg-reveal");
+  const nextBtn = document.getElementById("dbg-next");
+
+  let activeIndex = 0;
+  const solvedIds = new Set();
+  const checkedByProblem = {};
+
+  function renderMathInto(el, tex, fallback) {
+    if (window.katex && typeof window.katex.render === "function") {
+      try {
+        window.katex.render(tex, el, { displayMode: false, throwOnError: false });
+        el.dataset.katexDone = "1";
+        return;
+      } catch (e) {}
+    }
+    el.textContent = fallback;
+    el.dataset.katexDone = "0";
+    el.dataset.tex = tex;
+    el.dataset.fallback = fallback;
+  }
+
+  function refreshPendingKatex() {
+    if (!window.katex || typeof window.katex.render !== "function") return;
+    document.querySelectorAll("[data-katex-done='0']").forEach(function (el) {
+      renderMathInto(el, el.dataset.tex || "", el.dataset.fallback || "");
+    });
+  }
+
+  function updateScore() {
+    scoreEl.textContent = solvedIds.size + " of " + PROBLEMS.length + " slips found";
+  }
+
+  function renderTabs() {
+    tabsEl.textContent = "";
+    PROBLEMS.forEach(function (prob, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tab-btn" + (solvedIds.has(prob.id) ? " is-solved" : "");
+      btn.setAttribute("aria-pressed", idx === activeIndex ? "true" : "false");
+
+      const dot = document.createElement("span");
+      dot.className = "tab-dot";
+      dot.setAttribute("aria-hidden", "true");
+      btn.appendChild(dot);
+
+      const label = document.createTextNode(prob.tabLabel);
+      btn.appendChild(label);
+
+      btn.addEventListener("click", function () {
+        activeIndex = idx;
+        renderProblem();
+      });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function renderFeedback(prob, lineIdx) {
+    feedbackEl.textContent = "";
+    feedbackEl.className = "debugger-feedback";
+
+    if (lineIdx === null || lineIdx === undefined) {
+      const p = document.createElement("p");
+      p.className = "fb-explain";
+      p.textContent = "Select any line above to see whether it is valid or where examiners deduct marks.";
+      feedbackEl.appendChild(p);
+      return;
+    }
+
+    const isBroken = lineIdx === prob.brokenIndex;
+    feedbackEl.classList.add(isBroken ? "state-broken" : "state-valid");
+
+    const top = document.createElement("div");
+    top.className = "fb-top";
+
+    const status = document.createElement("span");
+    status.className = "fb-status";
+    status.textContent = isBroken
+      ? "Broken step found (Line " + (lineIdx + 1) + ")"
+      : "Line " + (lineIdx + 1) + " is valid";
+    top.appendChild(status);
+
+    if (isBroken) {
+      const ded = document.createElement("span");
+      ded.className = "fb-deduction";
+      ded.textContent = "Deduction: " + prob.deduction;
+      top.appendChild(ded);
+    }
+    feedbackEl.appendChild(top);
+
+    const explain = document.createElement("p");
+    explain.className = "fb-explain";
+    explain.textContent = isBroken ? prob.whyBroken : prob.lines[lineIdx].validReason;
+    feedbackEl.appendChild(explain);
+
+    if (isBroken) {
+      const fixBox = document.createElement("div");
+      fixBox.className = "fix-box";
+
+      const fixLabel = document.createElement("span");
+      fixLabel.className = "fix-label";
+      fixLabel.textContent = "Rigorous exam fix";
+      fixBox.appendChild(fixLabel);
+
+      const fixMath = document.createElement("div");
+      fixMath.className = "fix-math";
+      renderMathInto(fixMath, prob.fixTex, prob.fixFallback);
+      fixBox.appendChild(fixMath);
+
+      const fixNote = document.createElement("p");
+      fixNote.className = "fix-note";
+      fixNote.textContent = prob.fixNote;
+      fixBox.appendChild(fixNote);
+
+      feedbackEl.appendChild(fixBox);
+    }
+  }
+
+  function renderProblem() {
+    const prob = PROBLEMS[activeIndex];
+    const state = checkedByProblem[prob.id] || { checked: new Set(), selected: null };
+    checkedByProblem[prob.id] = state;
+
+    renderTabs();
+    updateScore();
+
+    curriculumEl.textContent = prob.curriculum;
+    titleEl.textContent = prob.title;
+    marksEl.textContent = prob.marks;
+
+    questionEl.textContent = "";
+    prob.questionParts.forEach(function (part) {
+      if (part.type === "text") {
+        questionEl.appendChild(document.createTextNode(part.value));
+      } else {
+        const span = document.createElement("span");
+        renderMathInto(span, part.tex, part.fallback);
+        questionEl.appendChild(span);
+      }
+    });
+
+    linesEl.textContent = "";
+    prob.lines.forEach(function (line, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "proof-line";
+      const isChecked = state.checked.has(idx);
+      const isBroken = idx === prob.brokenIndex;
+
+      if (state.selected === idx) btn.classList.add("is-active");
+      if (isChecked) btn.classList.add(isBroken ? "is-broken" : "is-valid");
+
+      const num = document.createElement("span");
+      num.className = "line-num";
+      num.textContent = "Line " + (idx + 1);
+      btn.appendChild(num);
+
+      const math = document.createElement("span");
+      math.className = "line-math";
+      renderMathInto(math, "\\displaystyle " + line.tex, line.fallback);
+      btn.appendChild(math);
+
+      const badge = document.createElement("span");
+      badge.className = "line-badge";
+      badge.textContent = isChecked ? (isBroken ? "Broken step" : "Valid") : "Check";
+      btn.appendChild(badge);
+
+      btn.addEventListener("click", function () {
+        state.checked.add(idx);
+        state.selected = idx;
+        if (idx === prob.brokenIndex) {
+          solvedIds.add(prob.id);
+        }
+        renderProblem();
+      });
+
+      linesEl.appendChild(btn);
+    });
+
+    revealBtn.disabled = solvedIds.has(prob.id);
+    renderFeedback(prob, state.selected);
+  }
+
+  resetBtn.addEventListener("click", function () {
+    const prob = PROBLEMS[activeIndex];
+    checkedByProblem[prob.id] = { checked: new Set(), selected: null };
+    solvedIds.delete(prob.id);
+    renderProblem();
+  });
+
+  revealBtn.addEventListener("click", function () {
+    const prob = PROBLEMS[activeIndex];
+    const state = checkedByProblem[prob.id] || { checked: new Set(), selected: null };
+    state.checked.add(prob.brokenIndex);
+    state.selected = prob.brokenIndex;
+    checkedByProblem[prob.id] = state;
+    solvedIds.add(prob.id);
+    renderProblem();
+  });
+
+  nextBtn.addEventListener("click", function () {
+    activeIndex = (activeIndex + 1) % PROBLEMS.length;
+    renderProblem();
+  });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderProblem();
+  });
+  window.addEventListener("load", refreshPendingKatex);
+})();
+</script>
 </body>
 </html>
